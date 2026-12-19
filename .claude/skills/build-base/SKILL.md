@@ -1,13 +1,45 @@
 ---
 name: build-base
-description: 全機能のテンプレから、共通で触るもの（migration、モデルの関連、routes、レイアウト、ヘッダー・サイドバーの SP 時の形、ブレークポイント、共通 partial、Gemfile、locale）を先にまとめて作り、機能ごとの git worktree と進める順番を決める。全機能のテンプレが埋まったあと、機能の実装を始める前に使う。「ベースを作って」「並列開発の準備をして」と頼まれたときに使う。
+description: 全機能のテンプレから、共通で触るもの（migration、モデルの関連、routes、レイアウト、ヘッダー・サイドバーの SP 時の形、ブレークポイント、共通 partial、Gemfile、locale）を先にまとめて作り、機能ごとの git worktree と進める順番を決める。土台（Rails アプリ・設定・テストの土台・migration）は、テーブル定義が確定したらすぐ作り、残りは「先に答えるもの」の答えがそろってから作る。「rails new して」「土台を作って」「テーブルを作って」「ベースを作って」「並列開発の準備をして」と頼まれたときに使う。
 ---
 
 # ベース作り（並列開発の準備）
 
 各機能を別の worktree で並列に進めると、複数の機能が同じファイル（`db/schema.rb`・`config/routes.rb`・レイアウト・`ja.yml`・`Gemfile`）を触ってぶつかる。そこで、**共通で触るものを先に main に全部作り**、機能のブランチはそれらを触らないようにする。
 
-2段階で進める。A で計画（`docs/base.md`）を書いて止まり、人が「？」を埋めてから、B で作る。
+3段階で進める。
+
+| 段階 | 作るもの | 要るもの |
+|---|---|---|
+| S. 土台 | Rails アプリ、Gemfile、設定、DB、テストの土台、migration、本番と CI | アプリ名と、確定した `docs/schema.md` だけ |
+| A. 計画 | `docs/base.md` の残り（関連・routes・役割・レイアウト・共通 partial・locale・進める順番） | `questions.md` の「機能の分け方」「先に答えるもの」の答え |
+| B. 残りを作る | A で計画したもの、worktree | `docs/base.md` に「？」が無いこと |
+
+S は、人が質問に答えるのを待たずに始める。人は、S を作っている間に `questions.md` に答える。
+
+## S. 土台を先に作る
+
+### S-1. 入口の確認
+
+1. アプリ名（英小文字とアンダースコア）が渡されているか。無ければ、それだけを聞いて止まる
+2. `docs/schema.md` の状態が「確定」で、「？」が無いか。違えば、それを返して止まる
+3. `questions.md` の答えは見ない（S には要らない）
+
+### S-2. 作る（main の上で）
+
+`docs/base.md` を作り、状態を「土台まで作成済み（YYYY/MM/DD）」にして、「1. Rails アプリ」「2. Gemfile」「3. migration」「10. テストの土台」「11. worktree の DB」だけを書く（ほかの節は見出しだけ置き、「A で書く」とする）。画像を使うかは、`docs/schema.md` に Active Storage の添付があるかで決める。
+
+B-2 の表のうち、順 1〜5 と 12 を、その表のとおりに作る。
+
+- migration は `docs/schema.md` から作る。表にあるカラム・制約だけを書き、足さない（外部キーは B-5）。テーブルを作る順は、外部キーの向きから決める
+- モデルのファイル・ファクトリ・routes・Controller・レイアウトは、ここでは作らない（B で作る）
+
+### S-3. 確かめて報告する
+
+1. `bundle exec rspec`・`bin/rubocop` が通る。`bin/rails db:migrate` → `db:rollback STEP=<数>` → `db:migrate` で往復できる
+2. `db/schema.rb` を `docs/schema.md` と突き合わせ、テーブル・カラム・型・NULL・既定値・制約が同じことを確かめる。違いがあれば、直さずに挙げる
+3. 作ったファイルの一覧を `docs/base.md` の末尾に「## 13. ベースで作ったファイル」として書く
+4. 報告して止まる：作ったもの、確かめた結果、コミットしてよいか。残りの A・B に要る答え（`questions.md` の「機能の分け方」「先に答えるもの」のうち、まだ空のもの）
 
 ## A. ベースの計画を書く
 
@@ -36,7 +68,7 @@ description: 全機能のテンプレから、共通で触るもの（migration�
 ```markdown
 # ベース
 
-- 状態：下書き ／ 記入済み（YYYY/MM/DD） ／ 作成済み（YYYY/MM/DD）
+- 状態：土台まで作成済み（YYYY/MM/DD） ／ 下書き ／ 記入済み（YYYY/MM/DD） ／ 作成済み（YYYY/MM/DD）
 
 ## 1. Rails アプリ
 - アプリ名（英小文字とアンダースコア）：
@@ -49,7 +81,7 @@ description: 全機能のテンプレから、共通で触るもの（migration�
 | gem | group | 何に使うか |
 
 ## 3. migration
-テーブルごとに、カラム・型・NULL・既定値・制約。作る順（外部キーの向き）。
+`docs/schema.md` のとおり（ここに書き写さない）。作る順（外部キーの向き）だけを書く。
 
 ## 4. モデルの関連
 | モデル | 関連 |
@@ -75,7 +107,7 @@ description: 全機能のテンプレから、共通で触るもの（migration�
 `config/locales/ja.yml` に入れるキー。
 
 ## 10. テストの土台
-`spec/rails_helper.rb`・`spec/support/`・`spec/architecture_spec.rb`・ファクトリ（全モデル分）。
+`spec/rails_helper.rb`・`spec/support/`・ファクトリ（全モデル分）。
 
 ## 11. worktree の DB
 `docs/patterns.md` の I-3 のとおり。
@@ -123,7 +155,7 @@ description: 全機能のテンプレから、共通で触るもの（migration�
 | 1 | Rails アプリ（無いとき）。パターン I-1。`compose.yaml`（I-2）を書き、`docker compose up -d` | `bin/rails -v`、`docker compose ps` |
 | 2 | Gemfile（I-5 と 2 の表）。`bundle install`。`config/application.rb`（I-4）、`.rubocop.yml`（I-6） | `bin/rubocop` |
 | 3 | `config/database.yml`（I-3） | `bin/rails db:prepare` |
-| 4 | テストの土台（10、I-7）。`spec/architecture_spec.rb` は、この Skill のフォルダの `architecture_spec.rb` を写す | `bundle exec rspec` が動く |
+| 4 | テストの土台（10、I-7） | `bundle exec rspec` が動く |
 | 5 | migration（3）。全テーブル。`docs/patterns.md` の B-5 | `bin/rails db:migrate` → `db:rollback STEP=<数>` → `db:migrate` で往復できる |
 | 6 | モデルのファイル（関連だけ。4）。バリデーション・scope・メソッドは書かない（各機能が書く）。ファクトリ（NULL 不可のカラムだけ） | |
 | 7 | routes（5）。全機能分 | `bin/rails routes` が `docs/base.md` と同じ |
@@ -133,9 +165,9 @@ description: 全機能のテンプレから、共通で触るもの（migration�
 | 11 | locale（9） | |
 | 12 | 本番と CI（I-8、I-9）。`.gitignore` に `.claude/worktrees/` を足す | `bin/ci` |
 
+- S で作成済みのもの（順 1〜5、12）は飛ばす
 - 書くのは `docs/base.md` にあるものだけ。足さない
 - 途中でテンプレにも `docs/base.md` にもパターン集にもない判断が要ったら、書かずに止まって返す（AGENTS.md「止まるルール」）
-- routes を先に全部書くと、コントローラーがまだ無いルートができる。`spec/architecture_spec.rb` はルートの定義だけを見るので通る
 
 ### B-3. 確かめる
 

@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: hirudoki
+    runtime: docker
+    region: singapore
+    plan: 0.5c-512mb
+    healthCheckPath: /up
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: hirudoki-db
+          property: connectionString
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      - key: HTTP_PORT
+        value: 10000
+    disk:
+      name: storage
+      mountPath: /rails/storage
+      sizeGB: 1
+
+databases:
+  - name: hirudoki-db
+    region: singapore
+    plan: 0.1c-256mb
+    postgresMajorVersion: "17"
+    diskSizeGB: 5
+    ipAllowList: []

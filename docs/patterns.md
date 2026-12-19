@@ -1262,6 +1262,21 @@ Style/Documentation:
 
 Style/FrozenStringLiteralComment:
   Enabled: false
+
+# migration は、テーブルのカラムを1つのメソッドに並べるので長くなる。
+# Rails が作る migration（Active Storage）もそのまま置く
+Metrics/MethodLength:
+  Exclude:
+    - "db/migrate/*"
+
+Metrics/AbcSize:
+  Exclude:
+    - "db/migrate/*"
+
+# 環境ごとの設定は、Rails が作った1つのブロックに設定を並べる形のまま使う
+Metrics/BlockLength:
+  Exclude:
+    - "config/environments/*"
 ```
 
   ほかのルールを外すときは、理由をコメントに書き、人に確認してから外す

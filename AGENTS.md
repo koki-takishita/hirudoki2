@@ -62,9 +62,10 @@ Rails（ERB＋Hotwire）、RSpec。仕様の正本は仕様書（PDF）。アプ
 |---|---|---|---|
 | 1 | 仕様書からテーブル定義の案を出す（人が直して確定する） | `spec-to-templates`（A） | `docs/schema.md` |
 | 2 | 確定したテーブル定義を使って機能テンプレを下書き | `spec-to-templates`（B） | `docs/features/*.md`、`docs/features/questions.md`（「？」の一覧。先に答えるものと、機能を作るときに答えるものに分ける） |
-| 3 | 共通部分を先に作る | `build-base` | `docs/base.md`、ベースのコード、worktree の割り当て |
-| 4 | 機能を1つ作る（1機能＝1セッション＝1 worktree）。頼むときに作り方を指定する。AI は指定で埋まらない「？」だけを聞く | `implement-feature` | コード、ファイルとパターン ID の対応表 |
-| 5 | 抜け漏れを確かめる（実装後に必ず） | `check-feature` | ○×の表、SP 幅で見る画面の一覧 |
+| 3 | 土台を作る（テーブル定義が確定したらすぐ。人はその間に「？」に答える） | `build-base`（S） | Rails アプリ、設定、テストの土台、migration、`docs/base.md` |
+| 4 | 共通部分の残りを作る（「先に答えるもの」の答えがそろってから） | `build-base`（A・B） | `docs/base.md`、ベースのコード、worktree の割り当て |
+| 5 | 機能を1つ作る（1機能＝1セッション＝1 worktree）。頼むときに作り方を指定する。AI は指定で埋まらない「？」だけを聞く | `implement-feature` | コード、ファイルとパターン ID の対応表 |
+| 6 | 抜け漏れを確かめる（実装後に必ず） | `check-feature` | ○×の表、SP 幅で見る画面の一覧 |
 
 
 ## 課題ごとに作るもの
