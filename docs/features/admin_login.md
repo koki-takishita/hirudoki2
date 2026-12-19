@@ -83,7 +83,7 @@ end
 |---|---|---|---|---|
 | `app/views/admin/sessions/new.html.erb` | 見出し ？Q35、メールアドレス、パスワード、ログインボタン ？Q35。モデルの無いフォームの書き方は ？Q34 | ログイン失敗：flash の alert（FL-4） | ラベルは欄の上、欄は幅 100%（U-6） | B-13、F-3、U-2、U-6、LY-5、LY-6 |
 
-使う共通 partial・CSS の部品（ベースで作ったもの）：`application/_flash`（FL-4）、`.field`（U-6）、`.button`（U-2）
+使う共通 partial・CSS の部品（ベースで作ったもの）：`application/_flash`（FL-4）、`application/_password_field`（目のマークで表示を切り替えるパスワード欄。U-15）、`.field`（U-6）、`.button`（U-2）
 
 ## 5. rspec
 

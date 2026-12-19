@@ -1289,6 +1289,12 @@ Style/ClassAndModuleChildren:
 # 日本語だけのアプリなので、文言が処理の隣にあるほうが読める
 Rails/I18nLocaleTexts:
   Enabled: false
+
+# system spec は、画面の操作（入力・クリック）を it の中に並べる（docs/patterns.md T-2、T-4）。
+# 入力欄が4つあれば、それだけで5行を超える
+RSpec/ExampleLength:
+  Exclude:
+    - "spec/system/**/*"
 ```
 
   ほかのルールを外すときは、理由をコメントに書き、人に確認してから外す

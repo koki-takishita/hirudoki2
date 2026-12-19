@@ -114,8 +114,8 @@ resources :daily_menus, only: %i[index show]
 
 | ファイル | 新規 ／ 変更 |
 |---|---|
-| `app/controllers/daily_menus_controller.rb` | 新規 |
-| `app/views/daily_menus/index.html.erb` | 新規 |
+| `app/controllers/daily_menus_controller.rb` | 変更（ベースに見出しだけの仮の画面がある） |
+| `app/views/daily_menus/index.html.erb` | 変更（ベースに見出しだけの仮の画面がある） |
 | `app/views/daily_menus/show.html.erb` | 新規 |
 | `app/models/daily_menu.rb` | 変更 |
 | `app/models/bento.rb` | 変更 |

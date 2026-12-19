@@ -3,3 +3,6 @@
 
 .field-errors { display: grid; gap: var(--space-1); }
 .field-error { margin: 0; color: var(--color-danger); }
+
+.form-box { display: grid; gap: var(--space-4); }
+.field-hint { margin: 0; color: var(--color-muted); }

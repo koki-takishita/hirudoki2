@@ -78,7 +78,7 @@ resource :session, only: %i[new create destroy]
 |---|---|---|---|---|
 | `app/views/sessions/new.html.erb` | 見出し ？Q34、メールアドレス、パスワード、ログインボタン ？Q34。モデルの無いフォームの書き方は ？Q34（B-13 に view の例が無い） | ログイン失敗：flash の alert（FL-4） | ラベルは欄の上、欄は幅 100%（U-6） | B-13、F-3、U-2、U-6、LY-5 |
 
-使う共通 partial・CSS の部品（ベースで作ったもの）：`application/_flash`（FL-4）、`.field`（U-6）、`.button`（U-2）
+使う共通 partial・CSS の部品（ベースで作ったもの）：`application/_flash`（FL-4）、`application/_password_field`（目のマークで表示を切り替えるパスワード欄。U-15）、`.field`（U-6）、`.button`（U-2）
 
 ## 5. rspec
 

@@ -108,7 +108,9 @@ end
 |---|---|---|---|
 | `app/views/application/_flash.html.erb`、`components/flash.css` | notice・alert | 全機能 | FL-4 |
 | `app/views/application/_field_errors.html.erb` | 項目ごとのエラー | フォームのある機能 | V-5 |
-| `components/field.css`（`.field`） | ラベルと入力欄 | フォームのある機能 | U-6 |
+| `components/field.css`（`.field`、`.form-box`、`.field-hint`） | ラベルと入力欄、フォーム全体の間隔、欄の下の案内 | フォームのある機能 | U-6、F-1 |
+| `app/views/application/_password_field.html.erb`、`app/javascript/controllers/password_visibility_controller.js`、`components/password_field.css` | 目のマークで表示を切り替えるパスワード欄（引数は `form`・`autocomplete`・`minlength`） | user_registration、user_login、admin_login | U-15 |
+| `app/controllers/daily_menus_controller.rb`、`app/views/daily_menus/index.html.erb` | 見出しだけの仮の画面（`/` に移る機能のテストのため。中身は menus が書く） | menus | なし |
 | `components/button.css`（`.button`、`.button-danger`） | ボタン・リンク、削除やキャンセルのボタン | 全機能 | U-2、F-5 |
 | `app/assets/stylesheets/tokens.css` | 色・余白などの変数 | 全機能 | U-17 |
 | `app/assets/stylesheets/layout.css` | ヘッダー、ナビ、サイドバー、本文の入れ物 | 全機能 | LY-1〜LY-3 |
@@ -125,7 +127,7 @@ end
 - 標準のエラーメッセージは `rails-i18n` の既定
 
 ## 10. テストの土台
-`spec/rails_helper.rb`（`spec/support/**/*.rb` の読み込み、FactoryBot、TimeHelpers）、`spec/support/system.rb`（I-7）。ファクトリは B で作る。
+`spec/rails_helper.rb`（`spec/support/**/*.rb` の読み込み、FactoryBot、TimeHelpers、`infer_spec_type_from_file_location!`）、`spec/support/system.rb`（I-7）、`spec/support/chrome_reset.rb`（Capybara 3.40.0 と新しい Chrome の組み合わせで、後始末が落ちるのを避ける）。ファクトリは B で作る。
 
 ## 11. worktree の DB
 `docs/patterns.md` の I-3 のとおり。
@@ -174,6 +176,7 @@ end
 - `app/assets/stylesheets/components/field.css`
 - `app/assets/stylesheets/components/flash.css`
 - `app/assets/stylesheets/components/pagination.css`
+- `app/assets/stylesheets/components/password_field.css`
 - `app/assets/stylesheets/layout.css`
 - `app/assets/stylesheets/tokens.css`
 - `app/controllers/admin/application_controller.rb`
@@ -182,8 +185,8 @@ end
 - `app/helpers/application_helper.rb`
 - `app/javascript/application.js`
 - `app/javascript/controllers/application.js`
-- `app/javascript/controllers/hello_controller.js`
 - `app/javascript/controllers/index.js`
+- `app/javascript/controllers/password_visibility_controller.js`
 - `app/jobs/application_job.rb`
 - `app/mailers/application_mailer.rb`
 - `app/models/admin.rb`
@@ -199,6 +202,7 @@ end
 - `app/views/application/_field_errors.html.erb`
 - `app/views/application/_flash.html.erb`
 - `app/views/application/_pagination.html.erb`
+- `app/views/application/_password_field.html.erb`
 - `app/views/layouts/admin.html.erb`
 - `app/views/layouts/application.html.erb`
 - `app/views/layouts/mailer.html.erb`
@@ -271,6 +275,7 @@ end
 - `spec/factories/users.rb`
 - `spec/rails_helper.rb`
 - `spec/spec_helper.rb`
+- `spec/support/chrome_reset.rb`
 - `spec/support/system.rb`
 - `storage/.keep`
 - `vendor/.keep`
