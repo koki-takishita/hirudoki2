@@ -1,18 +1,19 @@
 /* 本文の入れ物（LY-2） */
 .site-main { width: 100%; max-width: 960px; margin-inline: auto; padding: var(--space-4); }
 
-/* 利用者のヘッダー（LY-3）：1段目にサイト名とログイン・ログアウト、2段目にナビ */
+/* 利用者のヘッダー（LY-3）：SP は1段目にサイト名とログイン・ログアウト、2段目にナビ。768px 以上は1段 */
 .site-header { border-bottom: 1px solid var(--color-border); background: var(--color-bg); }
-.site-header-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); max-width: 960px; margin-inline: auto; padding: var(--space-2) var(--space-4); }
-.site-name { min-height: 44px; display: inline-flex; align-items: center; font-weight: bold; color: var(--color-text); text-decoration: none; }
-.site-header-account { display: flex; align-items: center; gap: var(--space-2); }
-.site-header-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-2); border: 0; background: none; font: inherit; color: var(--color-accent); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.site-header-inner { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name account" "nav nav"; align-items: baseline; column-gap: var(--space-2); max-width: 960px; margin-inline: auto; padding: var(--space-2) var(--space-4) 0; }
+.site-name { grid-area: name; justify-self: start; min-height: 44px; display: inline-flex; align-items: center; font-size: var(--font-size-logo); font-weight: bold; line-height: 1; color: var(--color-accent); text-decoration: none; }
+.site-header-account { grid-area: account; display: flex; align-items: baseline; gap: var(--space-2); }
+.site-header-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-1); border: 0; background: none; font: inherit; color: var(--color-muted); text-decoration: underline; white-space: nowrap; cursor: pointer; }
 
-.site-nav { display: flex; max-width: 960px; margin-inline: auto; }
+.site-nav { grid-area: nav; display: flex; }
 .site-nav-link { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--space-1); color: var(--color-text); text-decoration: none; white-space: nowrap; }
 
 @media (width >= 768px) {
-  .site-nav { padding-inline: var(--space-4); gap: var(--space-6); }
+  .site-header-inner { grid-template-columns: auto 1fr auto; grid-template-areas: "name nav account"; column-gap: var(--space-8); padding-bottom: var(--space-2); }
+  .site-nav { gap: var(--space-6); }
   .site-nav-link { flex: none; }
 }
 

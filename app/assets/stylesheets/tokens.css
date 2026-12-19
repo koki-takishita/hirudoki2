@@ -1,6 +1,6 @@
 :root {
   /* 色 */
-  --color-accent: #1864ab;
+  --color-accent: #b94a24;
   --color-on-accent: #fff;
   --color-text: #222;
   --color-muted: #6b6b6b;
@@ -25,5 +25,7 @@
   --radius-small: 4px;
 
   /* 文字 */
+  --font-size-small: 14px;
+  --font-size-logo: 24px;
   --font: -apple-system, blinkmacsystemfont, "Hiragino Sans", "Noto Sans JP", sans-serif;
 }

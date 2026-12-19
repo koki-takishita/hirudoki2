@@ -93,10 +93,12 @@ end
 - layout のファイル：`app/views/layouts/application.html.erb`（利用者）、`app/views/layouts/admin.html.erb`（管理者）（LY-6）
 - ブレークポイント：768px の1つ（LY-1）
 - 本文の入れ物の幅・余白：LY-2 のとおり（最大 960px）
-- トークン（色・余白・角丸・影・文字の大きさ）：パターン U-17 の `tokens.css` の値をそのまま使う（理由：仕様書にデザインの指定が無い）
+- トークン（色・余白・角丸・影・文字の大きさ）：パターン U-17 の `tokens.css` の値を使う。違う所：`--color-accent` は `#b94a24`（人が示したデザインの画像の色）。足した変数：`--font-size-small`（14px。欄の下の案内）、`--font-size-logo`（24px。サイト名）
 - 利用者のヘッダー：
-  - 1段目は、左にサイト名「ひるどき」（献立の一覧へのリンク）、右に「ログアウト」。ログインしていないときは、右に「ログイン」「利用者登録」
-  - 2段目はナビ：「献立」「マイページ」「定期注文設定」。SP では等分のタブ、768px 以上では横並び（理由：項目が4つまでなので LY-3 の形）
+  - SP は2段。1段目は、左にサイト名「ひるどき」（献立の一覧へのリンク。アクセントの色・太字・24px）、右に「ログアウト」。ログインしていないときは、右に「ログイン」「利用者登録」。2段目はナビ：「献立」「マイページ」「定期注文設定」を等分のタブで（理由：項目が4つまでなので LY-3 の形）
+  - 768px 以上は1段。左にサイト名とナビ、右に「ログアウト」（または「ログイン」「利用者登録」）。文字の下端（ベースライン）をそろえる（指定：デザインの画像）
+  - ナビは、ログインしていないときも出す（指定：デザインの画像）
+- フォーム：`.form-box` は薄い灰色の背景・角丸のカード。入力欄は白の背景・枠線・角丸・左右 12px の余白・高さ 48px、ラベルは太字。フォームの中のボタンは幅 100%・太字・高さ 48px。フォームの下の導線は `.form-note`（中央ぞろえ）（指定：デザインの画像）
 - 管理者のナビ：
   - 768px 以上は左にサイドバー、SP ではハンバーガーメニュー。「ログアウト」はどちらもメニューのいちばん下（指定）
   - ハンバーガーメニューの開閉は、HTML の `<details>`・`<summary>` で作る（理由：JS と Stimulus Controller を足さずに開閉できる。LY-3 は JS が増えるのでハンバーガーを採っていなかった）
@@ -108,7 +110,7 @@ end
 |---|---|---|---|
 | `app/views/application/_flash.html.erb`、`components/flash.css` | notice・alert | 全機能 | FL-4 |
 | `app/views/application/_field_errors.html.erb` | 項目ごとのエラー | フォームのある機能 | V-5 |
-| `components/field.css`（`.field`、`.form-box`、`.field-hint`） | ラベルと入力欄、フォーム全体の間隔、欄の下の案内 | フォームのある機能 | U-6、F-1 |
+| `components/field.css`（`.field`、`.form-box`、`.field-hint`、`.form-note`） | ラベルと入力欄、フォーム全体のカード、欄の下の案内、フォームの下の導線 | フォームのある機能 | U-6、F-1 |
 | `app/views/application/_password_field.html.erb`、`app/javascript/controllers/password_visibility_controller.js`、`components/password_field.css` | 目のマークで表示を切り替えるパスワード欄（引数は `form`・`autocomplete`・`minlength`） | user_registration、user_login、admin_login | U-15 |
 | `app/controllers/daily_menus_controller.rb`、`app/views/daily_menus/index.html.erb` | 見出しだけの仮の画面（`/` に移る機能のテストのため。中身は menus が書く） | menus | なし |
 | `components/button.css`（`.button`、`.button-danger`） | ボタン・リンク、削除やキャンセルのボタン | 全機能 | U-2、F-5 |

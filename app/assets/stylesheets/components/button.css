@@ -2,3 +2,5 @@
 .button-danger { border-color: var(--color-danger); background: var(--color-danger); }
 
 @media (width >= 768px) { .button { width: auto; } }
+
+.form-box .button { width: 100%; min-height: 48px; font-weight: bold; }
