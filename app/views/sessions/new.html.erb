@@ -1,0 +1,17 @@
+<% content_for :title, "ログイン" %>
+
+<h1>ログイン</h1>
+
+<%= form_with url: session_path, class: "form-box" do |form| %>
+  <div class="field">
+    <%= form.label :email, "メールアドレス" %>
+    <%= form.email_field :email, value: params[:email], required: true, autocomplete: "email" %>
+  </div>
+  <div class="field">
+    <%= form.label :password, "パスワード" %>
+    <%= render "password_field", form: form, autocomplete: "current-password" %>
+  </div>
+  <%= form.submit "ログイン", class: "button" %>
+<% end %>
+
+<p class="form-note">はじめての方は <%= link_to "利用者登録", new_user_path %></p>

@@ -1,7 +1,7 @@
 # 利用者ログイン（user_login）
 
 - 仕様書の節：1-0
-- 状態：下書き
+- 状態：実装済み（2026/12/19）
 - ログアウト（`destroy`）：作る。文言は「ログアウト」。ヘッダーの右上に置く。ログアウト後はログイン画面へ、flash は「ログアウトしました」
 - サイトのトップ（`/`）に出す画面：献立の閲覧（`root "daily_menus#index"`）
 
@@ -31,7 +31,7 @@ resource :session, only: %i[new create destroy]
 | コントローラー（ファイル） | アクション（7つのどれか） | やること（呼ぶモデルのメソッド、成功時の移動先と flash、失敗時の表示） | パターン |
 |---|---|---|---|
 | `app/controllers/sessions_controller.rb` | new | ログインのフォームを出す | B-13 |
-| `app/controllers/sessions_controller.rb` | create | `User.authenticate_by` で確かめる。成功：`reset_session` して `session[:user_id]` に入れ、？Q34（移動先）へ、flash は ？Q34。失敗：`flash.now[:alert]` に ？Q34（メールアドレスとパスワードのどちらが違っても同じ文言）、new を 422 で描く | B-13、B-9 |
+| `app/controllers/sessions_controller.rb` | create | `User.authenticate_by` で確かめる。成功：`reset_session` して `session[:user_id]` に入れ、献立の一覧（`/`）へ、flash は「ログインしました」。失敗：`flash.now[:alert]` に「メールアドレスまたはパスワードが違います」（メールアドレスとパスワードのどちらが違っても同じ文言）、new を 422 で描く | B-13、B-9 |
 | `app/controllers/sessions_controller.rb` | destroy | `reset_session`。ログイン画面へ、flash は「ログアウトしました」 | B-13 |
 
 受け取るパラメータ（`params.expect` に書くもの）：`params[:email]`・`params[:password]`（B-13）
@@ -76,9 +76,9 @@ resource :session, only: %i[new create destroy]
 
 | 画面（ファイル） | 出すもの（項目・ボタン・リンク・文言。上から順） | 空のとき・エラーのときの表示 | SP 幅での形 | パターン |
 |---|---|---|---|---|
-| `app/views/sessions/new.html.erb` | 見出し ？Q34、メールアドレス、パスワード、ログインボタン ？Q34。モデルの無いフォームの書き方は ？Q34（B-13 に view の例が無い） | ログイン失敗：flash の alert（FL-4） | ラベルは欄の上、欄は幅 100%（U-6） | B-13、F-3、U-2、U-6、LY-5 |
+| `app/views/sessions/new.html.erb` | 見出し「ログイン」（ページのタイトルも同じ）、メールアドレス、パスワード、ログインボタン「ログイン」。フォームは `form_with url: session_path, class: "form-box"`（`scope` を付けない）。ラベルは `form.label :email, "メールアドレス"`・`form.label :password, "パスワード"` と文言を直接書く。メールアドレスは `form.email_field :email, value: params[:email], required: true, autocomplete: "email"`、パスワードは `render "password_field", form: form, autocomplete: "current-password"`。フォームの下に、中央ぞろえで「はじめての方は 利用者登録」（「利用者登録」が利用者登録の画面へのリンク。`.form-note`） | ログイン失敗：flash の alert（FL-4） | ラベルは欄の上、欄は幅 100%（U-6） | B-13、F-3、U-2、U-6、LY-5 |
 
-使う共通 partial・CSS の部品（ベースで作ったもの）：`application/_flash`（FL-4）、`application/_password_field`（目のマークで表示を切り替えるパスワード欄。U-15）、`.field`（U-6）、`.button`（U-2）
+使う共通 partial・CSS の部品（ベースで作ったもの）：`application/_flash`（FL-4）、`application/_password_field`（目のマークで表示を切り替えるパスワード欄。U-15）、`.field`（U-6）、`.button`（U-2）、`.form-note`（フォームの下の導線）
 
 ## 5. rspec
 
@@ -91,11 +91,12 @@ resource :session, only: %i[new create destroy]
 
 | 種類 | ファイル | 区分 | ケース（何を入れると、何が起きるか） |
 |---|---|---|---|
-| system | `spec/system/sessions_spec.rb` | 正常 | 登録済みのメールアドレスとパスワードでログインすると、？Q34（移動先）に移ること |
-| system | `spec/system/sessions_spec.rb` | 異常値 | パスワードが違うと、ログインできず、？Q34（失敗の文言）が出ること |
-| system | `spec/system/sessions_spec.rb` | 異常値 | 登録されていないメールアドレスでも、同じ ？Q34（失敗の文言）が出ること |
+| system | `spec/system/sessions_spec.rb` | 正常 | 登録済みのメールアドレスとパスワードでログインすると、献立の一覧（`/`）に移り、「ログインしました」が出ること |
+| system | `spec/system/sessions_spec.rb` | 正常 | ログインしてからヘッダーの「ログアウト」を押すと、ログイン画面に移り、「ログアウトしました」が出ること |
+| system | `spec/system/sessions_spec.rb` | 異常値 | パスワードが違うと、ログインできず、「メールアドレスまたはパスワードが違います」が出ること |
+| system | `spec/system/sessions_spec.rb` | 異常値 | 登録されていないメールアドレスでも、同じ「メールアドレスまたはパスワードが違います」が出ること |
 | system | `spec/system/sessions_spec.rb` | 権限 | 管理者のメールアドレスとパスワードでは、利用者としてログインできないこと |
-| system | `spec/system/sessions_spec.rb` | 権限 | ログインせずに、利用者のログインが要る画面を開くと、ログイン画面（`/session/new`）に移り、「ログインしてください」が出ること |
+| system | `spec/system/sessions_spec.rb` | 権限 | ログインせずに、利用者のログインが要る画面（献立の一覧 `/`）を開くと、ログイン画面（`/session/new`）に移り、「ログインしてください」が出ること |
 
 ## 6. 触るファイル
 
