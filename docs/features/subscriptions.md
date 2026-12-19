@@ -7,6 +7,7 @@
 - 仕様書から決められない所は「？」と書く。推測で埋めない
 - 該当しない欄は「なし」と書く。空欄のままにしない（空欄と「？」は、実装が止まる）
 - 「パターン」の列には `docs/patterns.md` の ID を書く（例：`F-2`）
+- 名前は `docs/schema.md` と、そこから規約で決まるもの（`B-14`）
 
 ## 1. URL / routes
 
@@ -14,29 +15,29 @@
 
 | メソッドと URL | コントローラー#アクション | ログイン | パターン |
 |---|---|---|---|
-| `GET ？Q59（設定の一覧の URL）` | `？Q59（コントローラー名）#index` | 利用者 | B-1 |
-| `GET ？Q59（登録画面の URL）` | `？Q59（コントローラー名）#new` | 利用者 | B-1 |
-| `POST ？Q59（登録の URL）` | `？Q59（コントローラー名）#create` | 利用者 | B-1 |
-| `GET ？Q59（編集画面の URL）` | `？Q59（コントローラー名）#edit` | 利用者 | B-1 |
-| `PATCH ？Q59（更新の URL）` | `？Q59（コントローラー名）#update` | 利用者 | B-1 |
+| `GET /subscriptions` | `SubscriptionsController#index` | 利用者 | B-1 |
+| `GET /subscriptions/new` | `SubscriptionsController#new` | 利用者 | B-1 |
+| `POST /subscriptions` | `SubscriptionsController#create` | 利用者 | B-1 |
+| `GET /subscriptions/:id/edit` | `SubscriptionsController#edit` | 利用者 | B-1 |
+| `PATCH /subscriptions/:id` | `SubscriptionsController#update` | 利用者 | B-1 |
 
 `config/routes.rb` に書く行（ベースで書き済みなら「ベースで作成済み」）：
 
 ```ruby
-？Q59（URL・コントローラー名）
+resources :subscriptions, only: %i[index new create edit update]
 ```
 
 ## 2. controller
 
 | コントローラー（ファイル） | アクション（7つのどれか） | やること（呼ぶモデルのメソッド、成功時の移動先と flash、失敗時の表示） | パターン |
 |---|---|---|---|
-| `？Q59（コントローラー名から決まる）` | index | ログイン中の利用者の設定を出す。並び順は ？Q61 | L-1、L-6、B-4 |
-| `？Q59（コントローラー名から決まる）` | new | ログイン中の利用者の空の設定を作り、フォームを出す | F-1、B-4 |
-| `？Q59（コントローラー名から決まる）` | create | 設定を保存する。成功：一覧へ、flash は ？Q60。失敗：new を 422 で描く | F-2、FL-1、FL-2、B-4 |
-| `？Q59（コントローラー名から決まる）` | edit | ログイン中の利用者の設定から探す（他人のもの・存在しない ID は 404） | F-1、B-4、V-7 |
-| `？Q59（コントローラー名から決まる）` | update | 設定を更新する。成功：一覧へ、flash は ？Q60。失敗：edit を 422 で描く。変えられる項目は ？Q63 | F-2、FL-1、FL-2、B-4、V-7 |
+| `app/controllers/subscriptions_controller.rb` | index | `current_user.subscriptions` を出す。並び順は ？Q48 | L-1、L-6、B-4 |
+| `app/controllers/subscriptions_controller.rb` | new | `current_user.subscriptions.build` | F-1、B-4 |
+| `app/controllers/subscriptions_controller.rb` | create | 保存する。成功：一覧へ、flash は ？Q47。失敗：new を 422 で描く | F-2、FL-1、FL-2、B-4 |
+| `app/controllers/subscriptions_controller.rb` | edit | `current_user.subscriptions.find`（他人のものは 404） | F-1、B-4 |
+| `app/controllers/subscriptions_controller.rb` | update | 更新する。成功：一覧へ、flash は ？Q47。失敗：edit を 422 で描く。変えられる項目は ？Q50 | F-2、FL-1、FL-2、B-4 |
 
-受け取るパラメータ（`params.expect` に書くもの）：？Q15（曜日・弁当タイプ・個数・配達エリア・配達先住所・有効フラグのカラム名）。編集で受け取る項目は ？Q63
+受け取るパラメータ（`params.expect` に書くもの）：`subscription: %i[day_of_week bento_type quantity delivery_area_id delivery_address active]`。編集で受け取る項目は ？Q50
 
 ## 3. model
 
@@ -44,32 +45,25 @@
 
 | モデル（テーブル） | カラム | 型 | NULL | 既定値 | DB 制約（一意・外部キー・check） |
 |---|---|---|---|---|---|
-| ？Q15（定期注文設定） | ？Q15（利用者） | 参照 | 不可 | なし | 外部キー。（利用者, 曜日）で一意 |
-| ？Q15（定期注文設定） | ？Q15（曜日） | integer | 不可 | なし | check（月〜金。数は ？Q19）。（利用者, 曜日）で一意 |
-| ？Q15（定期注文設定） | ？Q15（弁当タイプ） | string | 不可 | なし | なし |
-| ？Q15（定期注文設定） | ？Q15（個数） | integer | 不可 | なし | check（1〜3） |
-| ？Q15（定期注文設定） | ？Q15（配達エリア） | 参照 | 不可 | なし | 外部キー |
-| ？Q15（定期注文設定） | ？Q15（配達先住所） | string | 不可 | なし | なし |
-| ？Q15（定期注文設定） | ？Q15（有効フラグ） | boolean | 不可 | true | なし |
-| ？Q15（定期注文設定） | 作成日時・更新日時 | datetime | 不可 | なし | なし |
+| `Subscription`（`subscriptions`） | `docs/schema.md` の「定期注文設定」のとおり | 同左 | 同左 | 同左 | 同左 |
 
 ### バリデーション
 
 | モデル | 項目 | ルール（必須・長さ・範囲・形式・一意） | エラーメッセージ | パターン |
 |---|---|---|---|---|
-| ？Q15（定期注文設定） | 曜日 | 必須。月〜金のどれか（数は ？Q19）。同じ利用者で一意 | ？Q21 | V-1、V-2 |
-| ？Q15（定期注文設定） | 弁当タイプ | 必須。和食／洋食／中華／ヘルシーのどれか（値は ？Q17） | ？Q21 | V-1、V-3 |
-| ？Q15（定期注文設定） | 個数 | 必須。整数。1〜3 | ？Q21 | V-1、V-2 |
-| ？Q15（定期注文設定） | 配達エリア | 必須。無効な配達エリアを選べるかは ？Q62 | ？Q21 | V-1 |
-| ？Q15（定期注文設定） | 配達先住所 | 必須。前後の空白を除く。長さ ？Q23（最大文字数） | ？Q21 | V-1、V-4 |
+| `Subscription` | `day_of_week` | 必須。月〜金（1〜5）のどれか。同じ利用者で一意。選択肢と表示名の書き方は ？Q50 | ？Q22 | V-1、？Q50 |
+| `Subscription` | `bento_type` | enum（`japanese`／`western`／`chinese`／`healthy`）、`validate: true` | ？Q22 | V-3 |
+| `Subscription` | `quantity` | 必須。整数。1〜3 | ？Q22 | V-1、V-2 |
+| `Subscription` | `delivery_area` | 必須。無効な配達エリアを選べるかは ？Q49 | ？Q22 | V-1 |
+| `Subscription` | `delivery_address` | 必須。前後の空白を除く。長さ ？Q29 | ？Q22 | V-1、V-4 |
 
 ### 関連
 
 | モデル | 関連（`belongs_to`・`has_many` と `dependent:`） |
 |---|---|
-| ？Q15（定期注文設定） | `belongs_to` ？Q9（利用者） |
-| ？Q15（定期注文設定） | `belongs_to` ？Q12（配達エリア） |
-| ？Q15（定期注文設定） | `has_many` ？Q14（注文。生成元として）。`dependent:` は ？Q15（設定を削除する機能は無い） |
+| `Subscription` | `belongs_to :user` |
+| `Subscription` | `belongs_to :delivery_area` |
+| `Subscription` | `has_many :orders`。`dependent:` は ？Q17 |
 
 ### scope・メソッド
 
@@ -77,42 +71,44 @@
 |---|---|---|---|---|
 | なし | なし | なし | なし | なし |
 
+### テーブルのない普通のクラス（M-10）・ヘルパー（U-9）
+
+作るものだけ書く。無ければ「なし」。ここにないクラス・ヘルパーは作らない。
+
+| 種類（クラス ／ ヘルパー） | ファイル | 名前 | 引数 | 返すもの・やること | パターン |
+|---|---|---|---|---|---|
+| ？Q50（曜日の表示名をヘルパーにするか） | ？Q50 | ？Q50 | ？Q50 | 曜日の数（1〜5）から表示名（月〜金）を返す | U-9、？Q50 |
+
 ## 4. views
 
 仕様書にないものは作らない。画面ごとに、出すものを上から順に書く。
 
 | 画面（ファイル） | 出すもの（項目・ボタン・リンク・文言。上から順） | 空のとき・エラーのときの表示 | SP 幅での形 | パターン |
 |---|---|---|---|---|
-| `？Q59（コントローラー名から決まる。index）` | 見出し ？Q60、登録画面へのリンク ？Q60、設定の一覧（曜日・弁当タイプ・個数・配達エリア・配達先住所・有効か無効か・編集へのリンク ？Q60） | 0件：？Q60（空のときの文言） | ？Q61（U-3 か U-4 か決まらない） | L-5、U-2、U-5、LY-5、？Q61 |
-| `？Q59（コントローラー名から決まる。new）` | 見出し ？Q60、フォーム | なし | なし | LY-5 |
-| `？Q59（コントローラー名から決まる。edit）` | 見出し ？Q60、フォーム | なし | なし | LY-5 |
-| `？Q59（コントローラー名から決まる。_form）` | 曜日（選択肢は月〜金だけ）、弁当タイプ（和食／洋食／中華／ヘルシー）、個数（1〜3）、配達エリア（表示と並び順は ？Q30。無効なものを出すかは ？Q62）、配達先住所、有効フラグ（入力欄の書き方は ？Q33）、送信ボタン ？Q60 | エラーは各項目の下。文言は ？Q21 | ラベルは欄の上、欄は幅 100%（U-6） | F-1、F-3、U-2、U-6、V-5、？Q33 |
+| `app/views/subscriptions/index.html.erb` | 見出し ？Q47、登録画面へのリンク ？Q47、設定の一覧（曜日・弁当タイプ・個数・配達エリア・配達先住所・有効か無効か）。編集へのリンクにする要素と文言は ？Q47 | 0件：？Q47 | ？Q48（U-3 か U-4 か決まらない） | L-5、U-2、U-5、LY-5、？Q48 |
+| `app/views/subscriptions/new.html.erb` | 見出し ？Q47、フォーム | なし | なし | LY-5 |
+| `app/views/subscriptions/edit.html.erb` | 見出し ？Q47、フォーム | なし | なし | LY-5 |
+| `app/views/subscriptions/_form.html.erb` | 曜日（選択肢は月〜金だけ）、弁当タイプ、個数（1〜3）、配達エリア（表示と並び順は ？Q27。無効なものを出すかは ？Q49）、配達先住所、有効フラグ（入力欄の書き方は ？Q28）、送信ボタン ？Q47 | エラーは各項目の下。文言は ？Q22 | ラベルは欄の上、欄は幅 100%（U-6） | F-1、F-3、U-2、U-6、V-5、？Q28 |
 
 使う共通 partial・CSS の部品（ベースで作ったもの）：`application/_field_errors`（V-5）、`application/_flash`（FL-4）、`.field`（U-6）、`.button`（U-2）
 
 ## 5. rspec
 
-区分は「正常」「異常値」「権限」「境界」。フォームのある機能は「異常値」を必ず1行以上書く。
+区分は「正常」「異常値」「権限」「境界」。何を書くかは `docs/patterns.md` の T-1・T-3 に従う。
+
+- system spec の「正常」は、必ず1行以上書く
+- 「異常値」「境界」は、自分で実装した部分（カスタムバリデーション、scope、モデルのメソッド、ヘルパー）に書く
+- Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）は、既定では書かない。業務上とくに重要で、テストすると決めたものだけ行を書く（？Q30）
+- 本人のものだけを扱う機能は、「権限」（他人の ID）を必ず1行書く
 
 | 種類 | ファイル | 区分 | ケース（何を入れると、何が起きるか） |
 |---|---|---|---|
-| model | `spec/models/？Q15（定期注文設定のモデル名）_spec.rb` | 正常 | 曜日・弁当タイプ・個数・配達エリア・配達先住所が正しいと保存でき、有効フラグは true になる |
-| model | 同上 | 境界 | 曜日が月曜・金曜だと保存でき、土曜・日曜だと保存できない（数は ？Q19） |
-| model | 同上 | 異常値 | 曜日が空・文字・小数・2147483648 だと保存できない |
-| model | 同上 | 異常値 | 同じ利用者の同じ曜日の2件目は保存できない |
-| model | 同上 | 正常 | 別の利用者の同じ曜日は保存できる |
-| model | 同上 | 異常値 | 弁当タイプが空・選択肢にない値だと保存できない（例外にならない） |
-| model | 同上 | 境界 | 個数が1・3だと保存でき、0・4だと保存できない |
-| model | 同上 | 異常値 | 個数が小数・文字・2147483648 だと保存できない |
-| model | 同上 | 異常値 | 配達先住所が空・空白だけだと保存できない |
-| model | 同上 | 境界 | 配達先住所が上限ちょうど（？Q23）だと保存でき、上限＋1だと保存できない |
-| system | `spec/system/？Q59（コントローラー名から決まる）_spec.rb` | 正常 | 曜日・弁当タイプ・個数・配達エリア・配達先住所を入れて登録すると、一覧に出る |
-| system | 同上 | 正常 | 曜日の選択肢に、土曜・日曜が無い |
-| system | 同上 | 正常 | 編集で有効フラグを外すと、一覧で無効と出る |
-| system | 同上 | 異常値 | 設定済みの曜日でもう1件登録すると、登録されず、曜日の下にエラーが出る |
-| system | 同上 | 権限 | ログインせずに一覧を開くと、？Q25（移動先と文言）になる |
-| system | 同上 | 権限 | 他人の設定の編集画面の URL を開くと、404 になる |
-| system | 同上 | 権限 | 存在しない ID の編集画面の URL を開くと、404 になる |
+| system | `spec/system/subscriptions_spec.rb` | 正常 | 曜日・弁当タイプ・個数・配達エリア・配達先住所を入れて登録すると、一覧にその内容が出ること |
+| system | `spec/system/subscriptions_spec.rb` | 正常 | 曜日の選択肢に、月〜金があり、土・日が無いこと |
+| system | `spec/system/subscriptions_spec.rb` | 正常 | 編集で有効フラグを外すと、一覧で無効と出ること |
+| system | `spec/system/subscriptions_spec.rb` | 権限 | 他人の設定の編集画面の URL を開くと、404 になること |
+| system | `spec/system/subscriptions_spec.rb` | 権限 | ログインせずに一覧を開くと、？Q24（移動先と文言）になること |
+| model | `spec/models/subscription_spec.rb` | 異常値 | ？Q30（標準のバリデーションのうち、テストする項目。無ければこの行とファイルは「なし」） |
 
 ## 6. 触るファイル
 
@@ -120,15 +116,18 @@
 
 | ファイル | 新規 ／ 変更 |
 |---|---|
-| `？Q59（コントローラーのファイル）` | 新規 |
-| `？Q59（index・new・edit・_form の view）` | 新規 |
-| `app/models/？Q15（定期注文設定のモデル名）.rb` | 変更 |
-| `app/assets/stylesheets/components/？Q61（部品の名前）.css` | 新規 |
-| `spec/models/？Q15（定期注文設定のモデル名）_spec.rb` | 新規 |
-| `spec/system/？Q59（コントローラー名から決まる）_spec.rb` | 新規 |
+| `app/controllers/subscriptions_controller.rb` | 新規 |
+| `app/views/subscriptions/`（index・new・edit・_form） | 新規 |
+| `app/models/subscription.rb` | 変更 |
+| `app/assets/stylesheets/components/？Q48（部品の名前）.css` | 新規 |
+| `spec/system/subscriptions_spec.rb` | 新規 |
+| `spec/models/subscription_spec.rb` | ？Q30（テストする項目があれば新規） |
+| `？Q50（曜日の表示名のヘルパーと helper spec）` | 新規 |
 
 ## 7. 依存する機能
 
 | 機能（英語名） | 何に依存するか（モデル・画面・ログインなど） |
 |---|---|
 | user_login | ログイン |
+| admin_bentos | 弁当タイプの enum の表示名（locale） |
+| admin_delivery_areas | `DeliveryArea` の、有効なものだけを返す scope（？Q49 しだい） |

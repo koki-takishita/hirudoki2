@@ -919,7 +919,8 @@ add_index :orders, %i[user_id held_on], unique: true
 add_check_constraint :orders, "quantity BETWEEN 1 AND 3", name: "orders_quantity_range"
 ```
 
-- 理由：バリデーションを通らない書き込み（seed・コンソール・同時の書き込み）からもデータを守る
+  ほかのテーブルを参照するカラムには、必ず外部キー制約を付ける（`foreign_key: true`）。仕様書の型が「参照」とだけあり、制約欄に外部キーの記載が無くても付ける。人に聞かない。check 制約・一意制約は、仕様書の制約欄にあるものだけを付ける（無いものは `docs/schema.md` の「仕様書から決まらないこと」で人に聞く）
+- 理由：バリデーションを通らない書き込み（seed・コンソール・同時の書き込み）からもデータを守る。外部キー制約が無いと、参照先の無い行ができ、画面を開いたときに初めてエラーになる。付けないほうが都合のよい場面は、この規模のアプリには無い
 - 他の案：制約なし → モデルを通らない入口で壊れたデータが入る
 
 ### B-6【提案】複数のレコードを更新する処理
@@ -950,23 +951,6 @@ end
 - 書き方：日付は `l(order.held_on, format: :long)`（書式は `ja.yml`）。金額は `number_to_currency(order.total, unit: "¥", precision: 0)`
 - 理由：書式が1か所で決まり、画面ごとにぶれない
 - 他の案：`strftime` を画面ごとに書く → 書式が散らばる
-
-### B-8【提案】規約で決まる名前
-
-- ケース：モデル・コントローラー・URL・ファイルなどの名前を付ける
-- 書き方：`docs/schema.md` のテーブル名・カラム名から、Rails の規約で決まる名前は、そのまま使う。人に聞かない
-
-| 決まるもの | 例（テーブル `daily_menus`、管理者の名前空間 `admin`） |
-|---|---|
-| モデル・ファイル・model spec・ファクトリ | `DailyMenu`、`app/models/daily_menu.rb`、`spec/models/daily_menu_spec.rb`、`spec/factories/daily_menus.rb` |
-| 関連・外部キー | `belongs_to :bento`、`has_many :daily_menus`、`bento_id` |
-| 7アクションの URL・コントローラー・view | `resources :daily_menus`、`DailyMenusController`、`app/views/daily_menus/index.html.erb`（管理者は `namespace :admin`、`Admin::DailyMenusController`） |
-| system spec | `spec/system/daily_menus_spec.rb`（管理者は `spec/system/admin/daily_menus_spec.rb`） |
-| `params.expect` のキー・locale のキー | `daily_menu: %i[...]`、`activerecord.attributes.daily_menu.<カラム>` |
-
-  規約から決まらない名前（7アクションに収まらない操作のコントローラー、scope・メソッド、enum の値、CSS の部品）は、機能テンプレに従う。無ければ止まる
-- 理由：規約どおりの名前は、テーブル名を知っていれば誰でも場所を当てられ、決める手間も説明も要らない
-- 他の案：機能ごとに名前を決める → 決めることが増え、テーブルと名前がずれる
 
 ### B-8【提案】名前空間ごとに基底の Controller を作る
 
@@ -1090,6 +1074,23 @@ end
 - 理由：`authenticate_by` は、利用者がいないときもパスワードの照合と同じ時間をかけるので、登録の有無を応答の速さから推測されない。文言を分けると、登録されているメールアドレスが分かる。`reset_session` は、ログイン前のセッション ID を使い回させない。`session[:user_id]` は nil になりうるので `find_by` を使う（C-3）
 - 他の案：devise → 中で何をしているかを説明しきれない。`rails generate authentication` → Session モデル・Current・パスワード再設定まで作られ、仕様書にないものが増える。`find_by` と `authenticate` を分けて書く → 利用者がいないときだけ速く返る
 - 出典：本 3.4、5.3、5.14（`authenticate_by` と `reset_session` は本に記述なし。Rails の機能）
+
+### B-14【提案】規約で決まる名前
+
+- ケース：モデル・コントローラー・URL・ファイルなどの名前を付ける
+- 書き方：`docs/schema.md` のテーブル名・カラム名から、Rails の規約で決まる名前は、そのまま使う。人に聞かない
+
+| 決まるもの | 例（テーブル `daily_menus`、管理者の名前空間 `admin`） |
+|---|---|
+| モデル・ファイル・model spec・ファクトリ | `DailyMenu`、`app/models/daily_menu.rb`、`spec/models/daily_menu_spec.rb`、`spec/factories/daily_menus.rb` |
+| 関連・外部キー | `belongs_to :bento`、`has_many :daily_menus`、`bento_id` |
+| 7アクションの URL・コントローラー・view | `resources :daily_menus`、`DailyMenusController`、`app/views/daily_menus/index.html.erb`（管理者は `namespace :admin`、`Admin::DailyMenusController`） |
+| system spec | `spec/system/daily_menus_spec.rb`（管理者は `spec/system/admin/daily_menus_spec.rb`） |
+| `params.expect` のキー・locale のキー | `daily_menu: %i[...]`、`activerecord.attributes.daily_menu.<カラム>` |
+
+  規約から決まらない名前（7アクションに収まらない操作のコントローラー、scope・メソッド、enum の値、CSS の部品）は、機能テンプレに従う。無ければ止まる
+- 理由：規約どおりの名前は、テーブル名を知っていれば誰でも場所を当てられ、決める手間も説明も要らない
+- 他の案：機能ごとに名前を決める → 決めることが増え、テーブルと名前がずれる
 
 ---
 
