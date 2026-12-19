@@ -1,0 +1,87 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bundle exec rspec:*)",
+      "Bash(bin/rspec:*)",
+      "Bash(bin/rubocop:*)",
+      "Bash(bundle exec rubocop:*)",
+      "Bash(bin/rails g:*)",
+      "Bash(bin/rails generate:*)",
+      "Bash(bin/rails db:migrate)",
+      "Bash(bin/rails db:migrate:status:*)",
+      "Bash(bin/rails db:rollback:*)",
+      "Bash(bin/rails db:prepare:*)",
+      "Bash(bin/rails db:test:prepare:*)",
+      "Bash(bin/rails db:seed:*)",
+      "Bash(bin/rails routes:*)",
+      "Bash(bin/rails active_storage:install)",
+      "Bash(bin/rails -v)",
+      "Bash(bundle install:*)",
+      "Bash(docker compose up -d)",
+      "Bash(docker compose ps:*)",
+      "Bash(bin/setup --skip-server)",
+      "Bash(bin/ci)",
+      "Bash(date:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git merge-base:*)",
+      "Bash(git ls-files:*)",
+      "Bash(git branch --show-current)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git worktree list:*)",
+      "Bash(git worktree add:*)"
+    ],
+    "deny": [
+      "Bash(bin/rails db:drop:*)",
+      "Bash(bin/rails db:reset:*)",
+      "Bash(bin/rails db:migrate:reset:*)",
+      "Bash(bin/rails db:schema:load:*)",
+      "Bash(bin/rails db:purge:*)",
+      "Bash(git push:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/guard_files.rb\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/guard_actions.rb\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/lint_and_test.rb\"",
+            "timeout": 300
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/run_tests_before_stop.rb\"",
+            "timeout": 620
+          }
+        ]
+      }
+    ]
+  }
+}
