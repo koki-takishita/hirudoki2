@@ -93,14 +93,18 @@ end
 - layout のファイル：`app/views/layouts/application.html.erb`（利用者）、`app/views/layouts/admin.html.erb`（管理者）（LY-6）
 - ブレークポイント：768px の1つ（LY-1）
 - 本文の入れ物の幅・余白：LY-2 のとおり（最大 960px）
-- トークン（色・余白・角丸・影・文字の大きさ）：パターン U-17 の `tokens.css` の値を使う。違う所：`--color-accent` は `#b94a24`（人が示したデザインの画像の色）。足した変数：`--font-size-small`（14px。欄の下の案内）、`--font-size-logo`（24px。サイト名）
+- トークン（色・余白・角丸・影・文字の大きさ）：パターン U-17 の `tokens.css` の値を使う。違う所：`--color-accent` は `#b94a24`（人が示したデザインの画像の色）。足した変数：`--font-size-small`（14px。欄の下の案内）、`--font-size-logo`（24px。サイト名）、`--color-sidebar`（`#2b2a27`。管理者のサイドバー）、`--color-on-sidebar`（その上の文字）
 - 利用者のヘッダー：
   - SP は2段。1段目は、左にサイト名「ひるどき」（献立の一覧へのリンク。アクセントの色・太字・24px）、右に「ログアウト」。ログインしていないときは、右に「ログイン」「利用者登録」。2段目はナビ：「献立」「マイページ」「定期注文設定」を等分のタブで（理由：項目が4つまでなので LY-3 の形）
   - 768px 以上は1段。左にサイト名とナビ、右に「ログアウト」（または「ログイン」「利用者登録」）。文字の下端（ベースライン）をそろえる（指定：デザインの画像）
   - ナビは、ログインしていないときも出す（指定：デザインの画像）
 - フォーム：`.form-box` は薄い灰色の背景・角丸のカード。入力欄は白の背景・枠線・角丸・左右 12px の余白・高さ 48px、ラベルは太字。フォームの中のボタンは幅 100%・太字・高さ 48px。フォームの下の導線は `.form-note`（中央ぞろえ）（指定：デザインの画像）
 - 管理者のナビ：
-  - 768px 以上は左にサイドバー、SP ではハンバーガーメニュー。「ログアウト」はどちらもメニューのいちばん下（指定）
+  - 768px 以上は左にサイドバー（幅 220px、濃い灰色の背景に白い文字）、SP ではハンバーガーメニュー（同じ色）。いちばん上に「ひるどき 管理」（製造・配達リストへのリンク）、「ログアウト」はどちらもメニューのいちばん下（下線は付けない）（指定：デザインの画像）
+  - 今いる画面の項目に、明るい背景と左のアクセントの色の線を付ける（`.admin-nav-link-current`）。どの項目かは `controller_name` で決める（理由：詳細や編集の画面でも目印が残る）
+  - 本文（`.admin-main`）は最大幅を付けず、サイドバーの右を幅いっぱいに使う
+  - ログイン画面は、薄い灰色の画面の中央に白いカード（`.admin-login`）。サイドバーは出さない。flash はカードと同じ幅で、カードのすぐ上に出す
+  - system spec の注意：768px 以上の幅では、Capybara が閉じた `<details>` の中身（サイドバー）を「見えない」と判定する。実際のブラウザでは押せる（マウスのクリックで確認済み）。SP 幅の spec では「メニュー」を開いてから押す
   - ハンバーガーメニューの開閉は、HTML の `<details>`・`<summary>` で作る（理由：JS と Stimulus Controller を足さずに開閉できる。LY-3 は JS が増えるのでハンバーガーを採っていなかった）
   - 項目と順：「製造・配達リスト」「注文」「日別献立」「定期注文の生成」「弁当」「配達エリア」「利用者」「ログアウト」（理由：毎日使う順）
 - flash：layout の本文の上に `application/_flash`（FL-4）
@@ -113,6 +117,7 @@ end
 | `components/field.css`（`.field`、`.form-box`、`.field-hint`、`.form-note`） | ラベルと入力欄、フォーム全体のカード、欄の下の案内、フォームの下の導線 | フォームのある機能 | U-6、F-1 |
 | `app/views/application/_password_field.html.erb`、`app/javascript/controllers/password_visibility_controller.js`、`components/password_field.css` | 目のマークで表示を切り替えるパスワード欄（引数は `form`・`autocomplete`・`minlength`） | user_registration、user_login、admin_login | U-15 |
 | `app/controllers/daily_menus_controller.rb`、`app/views/daily_menus/index.html.erb` | 見出しだけの仮の画面（`/` に移る機能のテストのため。中身は menus が書く） | menus | なし |
+| `app/controllers/admin/delivery_lists_controller.rb`、`app/views/admin/delivery_lists/show.html.erb` | 見出しだけの仮の画面（`/admin` に移る機能のテストのため。中身は admin_delivery_list が書く） | admin_delivery_list | なし |
 | `components/button.css`（`.button`、`.button-danger`） | ボタン・リンク、削除やキャンセルのボタン | 全機能 | U-2、F-5 |
 | `app/assets/stylesheets/tokens.css` | 色・余白などの変数 | 全機能 | U-17 |
 | `app/assets/stylesheets/layout.css` | ヘッダー、ナビ、サイドバー、本文の入れ物 | 全機能 | LY-1〜LY-3 |
@@ -182,6 +187,7 @@ end
 - `app/assets/stylesheets/layout.css`
 - `app/assets/stylesheets/tokens.css`
 - `app/controllers/admin/application_controller.rb`
+- `app/controllers/admin/delivery_lists_controller.rb`
 - `app/controllers/application_controller.rb`
 - `app/controllers/concerns/.keep`
 - `app/helpers/application_helper.rb`
@@ -201,6 +207,7 @@ end
 - `app/models/review.rb`
 - `app/models/subscription.rb`
 - `app/models/user.rb`
+- `app/views/admin/delivery_lists/show.html.erb`
 - `app/views/application/_field_errors.html.erb`
 - `app/views/application/_flash.html.erb`
 - `app/views/application/_pagination.html.erb`

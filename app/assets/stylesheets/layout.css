@@ -18,16 +18,31 @@
 }
 
 /* 管理者のメニュー：SP は開閉するメニュー、768px 以上は左のサイドバー */
-.admin-menu { border-bottom: 1px solid var(--color-border); background: var(--color-bg-sub); }
+.admin-menu { background: var(--color-sidebar); color: var(--color-on-sidebar); }
 .admin-menu-toggle { display: flex; align-items: center; min-height: 44px; padding: 0 var(--space-4); cursor: pointer; }
 .admin-nav { display: flex; flex-direction: column; }
-.admin-nav-link { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0 var(--space-4); border: 0; background: none; font: inherit; color: var(--color-text); text-align: left; text-decoration: none; cursor: pointer; }
+.admin-brand { display: flex; align-items: baseline; gap: var(--space-2); padding: var(--space-3) var(--space-4); font-weight: bold; color: inherit; text-decoration: none; }
+.admin-brand-sub { font-size: var(--font-size-small); font-weight: normal; color: var(--color-muted); }
+.admin-brand .admin-brand-sub { color: inherit; opacity: 0.7; }
+.admin-nav-link { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0 var(--space-4); border: 0; border-left: var(--space-1) solid transparent; background: none; font: inherit; color: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.admin-nav-link-current { border-left-color: var(--color-accent); background: color-mix(in srgb, var(--color-on-sidebar) 12%, transparent); font-weight: bold; }
+
+/* 管理者の本文：最大幅を付けず、サイドバーの右を幅いっぱいに使う */
+.admin-main { width: 100%; min-width: 0; padding: var(--space-4); }
+
+/* 管理者のログイン画面：薄い灰色の画面の中央に、白いカード */
+.admin-body:has(.admin-login) { background: var(--color-bg-sub); }
+.admin-body:has(.admin-login) .admin-main { display: grid; align-content: center; min-height: 100vh; }
+.admin-body:has(.admin-login) .flash-area { width: 100%; max-width: 360px; margin-inline: auto; }
+.admin-login { display: grid; gap: var(--space-4); width: 100%; max-width: 360px; margin-inline: auto; padding: var(--space-6); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }
+.admin-login-title { margin: 0; font-size: var(--font-size-logo); text-align: center; }
+.admin-login .form-box { padding: 0; background: none; }
 
 @media (width >= 768px) {
-  .admin-body { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
-  .admin-menu { border-bottom: 0; border-right: 1px solid var(--color-border); }
+  .admin-body:has(.admin-menu) { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
   .admin-menu-toggle { display: none; }
   .admin-menu::details-content { content-visibility: visible; display: block; height: 100%; }
   .admin-nav { height: 100%; min-height: 100vh; }
-  .admin-nav form:last-child { margin-top: auto; }
+  .admin-nav form:last-child { margin-top: auto; padding-bottom: var(--space-2); }
+  .admin-main { padding: var(--space-6); }
 }
