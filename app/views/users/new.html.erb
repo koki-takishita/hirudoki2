@@ -1,0 +1,31 @@
+<% content_for :title, "利用者登録" %>
+
+<h1>利用者登録</h1>
+
+<%= form_with model: @user, class: "form-box" do |form| %>
+  <div class="field">
+    <%= form.label :name %>
+    <%= form.text_field :name, required: true, maxlength: 50, autocomplete: "name" %>
+    <%= render "field_errors", record: @user, attribute: :name %>
+  </div>
+  <div class="field">
+    <%= form.label :email %>
+    <%= form.email_field :email, required: true, maxlength: 255, autocomplete: "email" %>
+    <%= render "field_errors", record: @user, attribute: :email %>
+  </div>
+  <div class="field">
+    <%= form.label :password %>
+    <%= render "password_field", form: form, autocomplete: "new-password", minlength: 8,
+          pattern: "(?=.*[A-Za-z])(?=.*[0-9]).*", title: "英字と数字を両方含む8文字以上で入力してください" %>
+    <p class="field-hint">英字と数字を両方含む8文字以上で入力してください</p>
+    <%= render "field_errors", record: @user, attribute: :password %>
+  </div>
+  <div class="field">
+    <%= form.label :phone_number %>
+    <%= form.telephone_field :phone_number, required: true, maxlength: 11, pattern: "[0-9]{10,11}",
+          title: "ハイフンなしの数字10桁か11桁で入力してください", autocomplete: "tel" %>
+    <p class="field-hint">ハイフンなしの数字10桁か11桁で入力してください</p>
+    <%= render "field_errors", record: @user, attribute: :phone_number %>
+  </div>
+  <%= form.submit "登録する", class: "button" %>
+<% end %>
