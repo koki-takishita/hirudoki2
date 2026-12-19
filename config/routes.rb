@@ -1,14 +1,28 @@
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  root "daily_menus#index"
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  resources :users, only: %i[new create]
+  resource :session, only: %i[new create destroy]
+  resources :daily_menus, only: %i[index show]
+  resource :mypage, only: %i[show]
+  resources :orders, only: %i[show new create edit update] do
+    resource :cancellation, only: %i[create], module: :orders
+    resource :review, only: %i[new create], module: :orders
+  end
+  resources :subscriptions, only: %i[index new create edit update]
+
+  namespace :admin do
+    root "delivery_lists#show"
+
+    resource :session, only: %i[new create destroy]
+    resource :delivery_list, only: %i[show]
+    resources :orders, only: %i[index show update]
+    resources :daily_menus, only: %i[index new create edit update destroy]
+    resource :subscription_generation, only: %i[new create]
+    resources :bentos, only: %i[index new create edit update destroy]
+    resources :delivery_areas, only: %i[index new create edit update destroy]
+    resources :users, only: %i[index show]
+  end
+
   get "up" => "rails/health#show", as: :rails_health_check
-
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-
-  # Defines the root path route ("/")
-  # root "posts#index"
 end

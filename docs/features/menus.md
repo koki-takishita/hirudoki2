@@ -1,4 +1,4 @@
-# 献立の閲覧（menus ？Q1（英語名は仮））
+# 献立の閲覧（menus）
 
 - 仕様書の節：1-1、3-2、4（弁当・日別献立）
 - 状態：下書き
@@ -15,20 +15,20 @@
 | メソッドと URL | コントローラー#アクション | ログイン | パターン |
 |---|---|---|---|
 | `GET /daily_menus` | `DailyMenusController#index` | ？Q36（ログインが要るか） | B-1 |
-| `GET ？Q9（弁当の詳細ページの URL。弁当ごと `/bentos/:id` か、献立ごと `/daily_menus/:id` か）` | `？Q9（コントローラー名）#show` | ？Q36（ログインが要るか） | B-1 |
+| `GET /daily_menus/:id` | `DailyMenusController#show` | ？Q36（ログインが要るか） | B-1 |
 
 `config/routes.rb` に書く行（ベースで書き済みなら「ベースで作成済み」）：
 
 ```ruby
-resources :daily_menus, only: %i[index] # 詳細は ？Q9
+resources :daily_menus, only: %i[index show]
 ```
 
 ## 2. controller
 
 | コントローラー（ファイル） | アクション（7つのどれか） | やること（呼ぶモデルのメソッド、成功時の移動先と flash、失敗時の表示） | パターン |
 |---|---|---|---|
-| `app/controllers/daily_menus_controller.rb` | index | 販売中の弁当の献立を、提供日と弁当タイプで絞って出す。指定が無いときに出すもの・出す提供日の範囲・並び順は ？Q38。ページ送りは ？Q23 | L-1、L-2、L-3、L-6 |
-| `？Q9（コントローラー名から決まる）` | show | 販売中の弁当だけから探す（非販売は 404）。平均評価と評価の一覧を出す | V-7、L-6、M-9 |
+| `app/controllers/daily_menus_controller.rb` | index | 販売中の弁当の献立を、提供日と弁当タイプで絞って出す。指定が無いときに出すもの・出す提供日の範囲・並び順は ？Q38。ページ送りは なし | L-1、L-2、L-3、L-6 |
+| `app/controllers/daily_menus_controller.rb` | show | 販売中の弁当の献立だけから探す（非販売は 404）。平均評価と評価の一覧を出す。評価の一覧はページ送り 20件（L-4） | V-7、L-6、M-9 |
 
 受け取るパラメータ（`params.expect` に書くもの）：なし（絞り込みは GET の `params[:served_on]`・`params[:bento_type]`）
 
@@ -59,7 +59,7 @@ resources :daily_menus, only: %i[index] # 詳細は ？Q9
 | `DailyMenu` | ？Q40（提供日で絞る scope の名前） | 提供日（文字） | 空なら絞らない。日付にできない文字なら該当なし | L-2、L-3 |
 | `DailyMenu` | ？Q40（弁当タイプで絞る scope の名前） | 弁当タイプ（文字） | 空なら絞らない。選択肢にない値なら該当なし | L-2、L-3 |
 | `DailyMenu` | ？Q40（販売中の弁当の献立だけにする scope の名前） | なし | `bentos.on_sale` が true の献立 | L-2、M-8 |
-| `DailyMenu` | ？Q20（残数のメソッドの名前） | なし | `capacity` −（キャンセル済みを除く注文の `quantity` の合計）。0未満は0 | M-5、？Q20 |
+| `DailyMenu` | `remaining_quantity` | なし | `capacity` −（キャンセル済みを除く注文の `quantity` の合計）。0未満は0 | M-5 |
 | `Bento` | ？Q40（平均評価のメソッドの名前） | なし | その弁当の注文に付いた評価の `rating` の平均。0件のときに返すものは ？Q41 | M-5 |
 
 ### テーブルのない普通のクラス（M-10）・ヘルパー（U-9）
@@ -76,8 +76,8 @@ resources :daily_menus, only: %i[index] # 詳細は ？Q9
 
 | 画面（ファイル） | 出すもの（項目・ボタン・リンク・文言。上から順） | 空のとき・エラーのときの表示 | SP 幅での形 | パターン |
 |---|---|---|---|---|
-| `app/views/daily_menus/index.html.erb` | 見出し ？Q37、絞り込みフォーム（提供日、弁当タイプ、絞り込みボタン ？Q37）、献立の一覧（弁当名・弁当タイプ・価格・画像・残数）。弁当名か カード全体を詳細へのリンクにする（U-13）。注文へのリンクは ？Q42 | 0件：？Q37。画像が無い弁当：？Q25 | ？Q39（U-3 か U-4 か決まらない） | L-2、L-5、U-8、U-13、B-7、LY-5、？Q39 |
-| `？Q9（コントローラー名から決まる。show）` | 見出し（弁当名）、説明、弁当タイプ、価格（税抜）、画像（1枚）、平均評価、投稿された評価の一覧（出す項目と並び順は ？Q41）。注文へのリンクは ？Q42 | 評価が0件：？Q41。画像が無い：？Q25 | ？Q39（並びがパターン集から決まらない） | U-5、U-8、B-7、LY-5、？Q39 |
+| `app/views/daily_menus/index.html.erb` | 見出し ？Q37、絞り込みフォーム（提供日、弁当タイプ、絞り込みボタン ？Q37）、献立の一覧（弁当名・弁当タイプ・価格・画像・残数）。弁当名か カード全体を詳細へのリンクにする（U-13）。注文へのリンクは ？Q42 | 0件：？Q37。画像が無い弁当：同じ大きさの「画像なし」の枠 | ？Q39（U-3 か U-4 か決まらない） | L-2、L-5、U-8、U-13、B-7、LY-5、？Q39 |
+| `app/views/daily_menus/show.html.erb` | 見出し（弁当名）、説明、弁当タイプ、価格（税抜）、画像（1枚）、平均評価、投稿された評価の一覧（出す項目と並び順は ？Q41）。注文へのリンクは ？Q42 | 評価が0件：？Q41。画像が無い：同じ大きさの「画像なし」の枠 | ？Q39（並びがパターン集から決まらない） | U-5、U-8、B-7、LY-5、？Q39 |
 
 使う共通 partial・CSS の部品（ベースで作ったもの）：なし
 
@@ -87,7 +87,7 @@ resources :daily_menus, only: %i[index] # 詳細は ？Q9
 
 - system spec の「正常」は、必ず1行以上書く
 - 「異常値」「境界」は、自分で実装した部分（カスタムバリデーション、scope、モデルのメソッド、ヘルパー）に書く
-- Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）は、既定では書かない。業務上とくに重要で、テストすると決めたものだけ行を書く（？Q30）
+- Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）は、既定では書かない。業務上とくに重要で、テストすると決めたものだけ行を書く（今回は無い）
 - 本人のものだけを扱う機能は、「権限」（他人の ID）を必ず1行書く
 
 | 種類 | ファイル | 区分 | ケース（何を入れると、何が起きるか） |
@@ -116,7 +116,7 @@ resources :daily_menus, only: %i[index] # 詳細は ？Q9
 |---|---|
 | `app/controllers/daily_menus_controller.rb` | 新規 |
 | `app/views/daily_menus/index.html.erb` | 新規 |
-| `？Q9（詳細のコントローラーと view）` | 新規 |
+| `app/views/daily_menus/show.html.erb` | 新規 |
 | `app/models/daily_menu.rb` | 変更 |
 | `app/models/bento.rb` | 変更 |
 | `app/assets/stylesheets/components/？Q39（部品の名前）.css` | 新規 |

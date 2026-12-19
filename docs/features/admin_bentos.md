@@ -1,4 +1,4 @@
-# 管理：弁当の管理（admin_bentos ？Q1（英語名は仮））
+# 管理：弁当の管理（admin_bentos）
 
 - 仕様書の節：2-1、3-7、4（弁当）
 - 状態：下書き
@@ -21,13 +21,12 @@
 | `GET /admin/bentos/:id/edit` | `Admin::BentosController#edit` | 管理者 | B-1 |
 | `PATCH /admin/bentos/:id` | `Admin::BentosController#update` | 管理者 | B-1 |
 | `DELETE /admin/bentos/:id` | `Admin::BentosController#destroy` | 管理者 | B-1 |
-| `？Q12（販売／非販売の切り替えを別の操作にする場合のメソッドと URL。編集フォームの項目にするなら「なし」）` | `？Q12（コントローラー名）#？Q12（アクション）` | 管理者 | B-1、B-11 |
 
 `config/routes.rb` に書く行（ベースで書き済みなら「ベースで作成済み」）：
 
 ```ruby
 namespace :admin do
-  resources :bentos, only: %i[index new create edit update destroy] # 販売／非販売の切り替えは ？Q12
+  resources :bentos, only: %i[index new create edit update destroy]
 end
 ```
 
@@ -35,14 +34,14 @@ end
 
 | コントローラー（ファイル） | アクション（7つのどれか） | やること（呼ぶモデルのメソッド、成功時の移動先と flash、失敗時の表示） | パターン |
 |---|---|---|---|
-| `app/controllers/admin/bentos_controller.rb` | index | `Bento` を出す（販売中も非販売も）。並び順は ？Q64。ページ送りは ？Q23 | L-1 |
+| `app/controllers/admin/bentos_controller.rb` | index | `Bento` を出す（販売中も非販売も）。並び順は ？Q64。ページ送りは 20件（L-4） | L-1 |
 | `app/controllers/admin/bentos_controller.rb` | new | 空の `Bento` を作り、フォームを出す | F-1 |
 | `app/controllers/admin/bentos_controller.rb` | create | 保存する。成功：一覧へ、flash は ？Q62。失敗：new を 422 で描く | F-2、FL-1、FL-2 |
 | `app/controllers/admin/bentos_controller.rb` | edit | `Bento.find` | F-1、B-4 |
 | `app/controllers/admin/bentos_controller.rb` | update | 更新する。成功：一覧へ、flash は ？Q62。失敗：edit を 422 で描く | F-2、FL-1、FL-2 |
 | `app/controllers/admin/bentos_controller.rb` | destroy | 削除する。成功：一覧へ、flash は ？Q62。日別献立から参照されていて削除できないとき：一覧へ、alert はモデルのエラー（文言は ？Q62） | F-6、FL-1、FL-3 |
 
-受け取るパラメータ（`params.expect` に書くもの）：`bento: %i[name description bento_type price display_order image]`。`on_sale` をフォームで受けるかは ？Q12
+受け取るパラメータ（`params.expect` に書くもの）：`bento: %i[name description bento_type price on_sale display_order image]`
 
 ## 3. model
 
@@ -56,19 +55,19 @@ end
 
 | モデル | 項目 | ルール（必須・長さ・範囲・形式・一意） | エラーメッセージ | パターン |
 |---|---|---|---|---|
-| `Bento` | `name` | 必須。前後の空白を除く。長さ ？Q63 | ？Q22 | V-1、V-4 |
-| `Bento` | `description` | 任意。長さ ？Q63 | ？Q22 | V-1 |
-| `Bento` | `bento_type` | enum（`japanese`／`western`／`chinese`／`healthy`）、`validate: true` | ？Q22 | V-3 |
-| `Bento` | `price` | 必須。整数。0以上、上限 ？Q63 | ？Q22 | V-1、V-2 |
-| `Bento` | `display_order` | 必須。整数。範囲 ？Q63 | ？Q22 | V-1、V-2 |
-| `Bento` | `image` | 任意。許す種類・上限のサイズは ？Q25 | ？Q25 | U-8 |
+| `Bento` | `name` | 必須。前後の空白を除く。長さ ？Q63 | 既定 | V-1、V-4 |
+| `Bento` | `description` | 任意。長さ ？Q63 | 既定 | V-1 |
+| `Bento` | `bento_type` | enum（`japanese`／`western`／`chinese`／`healthy`）、`validate: true` | 既定 | V-3 |
+| `Bento` | `price` | 必須。整数。0以上、上限 ？Q63 | 既定 | V-1、V-2 |
+| `Bento` | `display_order` | 必須。整数。範囲 ？Q63 | 既定 | V-1、V-2 |
+| `Bento` | `image` | 任意。JPEG・PNG・WebP、15MB まで | 「は JPEG・PNG・WebP のいずれかにしてください」「は 15MB 以下にしてください」 | U-8 |
 
 ### 関連
 
 | モデル | 関連（`belongs_to`・`has_many` と `dependent:`） |
 |---|---|
 | `Bento` | `has_many :daily_menus, dependent: :restrict_with_error`（日別献立から参照されている弁当は削除できない。注文は日別献立を通して弁当を参照する） |
-| `Bento` | `has_one_attached :image`。variant の大きさは ？Q25 |
+| `Bento` | `has_one_attached :image`。variant は `thumb`（192×144。一覧用）と `large`（800×600。詳細用） |
 
 ### scope・メソッド
 
@@ -90,10 +89,10 @@ end
 
 | 画面（ファイル） | 出すもの（項目・ボタン・リンク・文言。上から順） | 空のとき・エラーのときの表示 | SP 幅での形 | パターン |
 |---|---|---|---|---|
-| `app/views/admin/bentos/index.html.erb` | 見出し ？Q62、登録画面へのリンク ？Q62、弁当の一覧（出す項目は ？Q64。弁当名を編集へのリンクにする）、削除ボタン ？Q62（確認の文言 ？Q62）、販売／非販売の切り替え ？Q12 | 0件：？Q62 | ？Q64（U-3 か U-4 か決まらない） | L-5、F-5、U-2、U-5、U-13、B-7、LY-5、LY-6、？Q64 |
+| `app/views/admin/bentos/index.html.erb` | 見出し ？Q62、登録画面へのリンク ？Q62、弁当の一覧（出す項目は ？Q64。弁当名を編集へのリンクにする）、削除ボタン ？Q62（確認の文言 ？Q62） | 0件：？Q62 | ？Q64（U-3 か U-4 か決まらない） | L-5、F-5、U-2、U-5、U-13、B-7、LY-5、LY-6、？Q64 |
 | `app/views/admin/bentos/new.html.erb` | 見出し ？Q62、フォーム | なし | なし | LY-5 |
 | `app/views/admin/bentos/edit.html.erb` | 見出し ？Q62、フォーム | なし | なし | LY-5 |
-| `app/views/admin/bentos/_form.html.erb` | 弁当名、説明、弁当タイプ、価格、販売フラグ（置くかは ？Q12。入力欄の書き方は ？Q28）、表示順、画像、送信ボタン ？Q62 | エラーは各項目の下。文言は ？Q22・？Q25 | ラベルは欄の上、欄は幅 100%（U-6） | F-1、F-3、U-2、U-6、U-8、V-5、？Q28 |
+| `app/views/admin/bentos/_form.html.erb` | 弁当名、説明、弁当タイプ、価格、販売フラグ（ラジオボタン：販売中／非販売）、表示順、画像、送信ボタン ？Q62 | エラーは各項目の下。文言は 既定と、3 の表の画像の文言 | ラベルは欄の上、欄は幅 100%（U-6） | F-1、F-3、U-2、U-6、U-8、V-5 |
 
 使う共通 partial・CSS の部品（ベースで作ったもの）：`application/_field_errors`（V-5）、`application/_flash`（FL-4）、`.field`（U-6）、`.button`（U-2）、`.button-danger`（F-5）
 
@@ -103,20 +102,20 @@ end
 
 - system spec の「正常」は、必ず1行以上書く
 - 「異常値」「境界」は、自分で実装した部分（カスタムバリデーション、scope、モデルのメソッド、ヘルパー）に書く
-- Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）は、既定では書かない。業務上とくに重要で、テストすると決めたものだけ行を書く（？Q30）
+- Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）は、既定では書かない。業務上とくに重要で、テストすると決めたものだけ行を書く（今回は無い）
 - 本人のものだけを扱う機能は、「権限」（他人の ID）を必ず1行書く
 
 | 種類 | ファイル | 区分 | ケース（何を入れると、何が起きるか） |
 |---|---|---|---|
-| model | `spec/models/bento_spec.rb` | 異常値 | 画像（jpeg など、？Q25 の許す種類）は保存でき、画像でないファイルは保存できないこと |
+| model | `spec/models/bento_spec.rb` | 異常値 | 画像（JPEG・PNG・WebP）は保存でき、画像でないファイルは保存できないこと |
 | model | `spec/models/bento_spec.rb` | 異常値 | 拡張子だけ画像のファイルを付けると保存できないこと |
-| model | `spec/models/bento_spec.rb` | 境界 | 上限のサイズ（？Q25）ちょうどの画像は保存でき、超える画像は保存できないこと |
+| model | `spec/models/bento_spec.rb` | 境界 | 上限のサイズ（15MB）ちょうどの画像は保存でき、超える画像は保存できないこと |
 | system | `spec/system/admin/bentos_spec.rb` | 正常 | 弁当名・弁当タイプ・価格・表示順・画像を入れて登録すると、一覧に入力した値が出て、？Q62（登録成功の文言）が出ること |
 | system | `spec/system/admin/bentos_spec.rb` | 正常 | 弁当を編集すると、一覧に変更後の値が出ること |
-| system | `spec/system/admin/bentos_spec.rb` | 正常 | 販売中の弁当を非販売に切り替えられること（切り替え方は ？Q12） |
+| system | `spec/system/admin/bentos_spec.rb` | 正常 | 販売中の弁当を非販売に切り替えられること（編集画面のラジオボタン） |
 | system | `spec/system/admin/bentos_spec.rb` | 正常 | 日別献立から参照されていない弁当を削除すると、一覧から消え、ほかの弁当は残ること |
 | system | `spec/system/admin/bentos_spec.rb` | 異常値 | 日別献立から参照されている弁当を削除しようとすると、削除されず、？Q62（削除できないときの文言）が出ること |
-| system | `spec/system/admin/bentos_spec.rb` | 権限 | ログインせずに一覧を開くと、？Q24（移動先と文言）になること |
+| system | `spec/system/admin/bentos_spec.rb` | 権限 | ログインせずに一覧を開くと、管理者のログイン画面（`/admin/session/new`）に移り、「ログインしてください」が出ること |
 
 ## 6. 触るファイル
 
@@ -126,12 +125,11 @@ end
 |---|---|
 | `app/controllers/admin/bentos_controller.rb` | 新規 |
 | `app/views/admin/bentos/`（index・new・edit・_form） | 新規 |
-| `？Q12（販売／非販売の切り替えを別の操作にする場合のコントローラー。しないなら「なし」）` | 新規 |
 | `app/models/bento.rb` | 変更 |
 | `app/assets/stylesheets/components/？Q64（部品の名前）.css` | 新規 |
 | `spec/models/bento_spec.rb` | 新規（先に `menus` が入っていれば変更） |
 | `spec/system/admin/bentos_spec.rb` | 新規 |
-| `spec/fixtures/files/？Q25（テストに使うファイルの名前）` | 新規 |
+| `spec/fixtures/files/sample.jpg` | 新規 |
 
 ## 7. 依存する機能
 

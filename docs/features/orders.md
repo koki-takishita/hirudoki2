@@ -1,4 +1,4 @@
-# 注文（orders ？Q1（英語名は仮））
+# 注文（orders）
 
 - 仕様書の節：1-2、3-1、3-2、3-4、3-5、4（注文）
 - 状態：下書き
@@ -44,15 +44,15 @@ resources :orders, only: %i[new create]
 
 | モデル | 項目 | ルール（必須・長さ・範囲・形式・一意） | エラーメッセージ | パターン |
 |---|---|---|---|---|
-| `Order` | `quantity` | 必須。整数。1〜3 | ？Q22 | V-1、V-2 |
-| `Order` | `delivery_address` | 必須。前後の空白を除く。長さ ？Q29 | ？Q22 | V-1、V-4 |
-| `Order` | `status` | enum（`ordered`／`received`／`canceled`）、`validate: true` | ？Q22 | V-3 |
-| `Order` | `delivery_area` | 手動注文では、有効な配達エリアだけ | ？Q21 | ？Q20 |
-| `Order` | `daily_menu`（提供日） | 手動注文では、提供日が当日〜14日先 | ？Q21 | ？Q20、T-6 |
-| `Order` | `daily_menu`（締切） | 手動注文では、提供日当日の 10:00 まで。10:00 ちょうどの扱いは ？Q18 | ？Q21 | ？Q20、T-6 |
-| `Order` | `daily_menu`（弁当） | 手動注文では、販売中の弁当だけ | ？Q21 | ？Q20 |
-| `Order` | `daily_menu`（残数） | 手動注文では、残数が `quantity` 以上 | ？Q21 | ？Q20 |
-| `Order` | `quantity`（1日の合計） | その利用者の同じ提供日の注文の個数の合計（キャンセル済みを除く）が、この注文を足して3個まで | ？Q21 | ？Q20 |
+| `Order` | `quantity` | 必須。整数。1〜3 | 既定 | V-1、V-2 |
+| `Order` | `delivery_address` | 必須。前後の空白を除く。長さ 100文字まで | 既定 | V-1、V-4 |
+| `Order` | `status` | enum（`ordered`／`received`／`canceled`）、`validate: true` | 既定 | V-3 |
+| `Order` | `delivery_area` | 手動注文では、有効な配達エリアだけ | 「この配達エリアは現在利用できません」（配達エリアの欄） | U-8 |
+| `Order` | `daily_menu`（提供日） | 手動注文では、提供日が当日〜14日先 | 「提供日は本日から14日先までを指定してください」（フォームの上） | U-8、T-6 |
+| `Order` | `daily_menu`（締切） | 手動注文では、提供日当日の 10:00 まで。10:00:00 ちょうどは受け付ける | 「この提供日の注文は締め切りました（当日 10:00 まで）」（フォームの上） | U-8、T-6 |
+| `Order` | `daily_menu`（弁当） | 手動注文では、販売中の弁当だけ | 「この弁当は販売していません」（フォームの上） | U-8 |
+| `Order` | `daily_menu`（残数） | 手動注文では、残数が `quantity` 以上 | 「残数が足りません（残り n 個）」（個数の欄） | U-8 |
+| `Order` | `quantity`（1日の合計） | その利用者の同じ提供日の注文の個数の合計（キャンセル済みを除く）が、この注文を足して3個まで | 「同じ提供日に注文できるのは合計3個までです」（個数の欄） | U-8 |
 
 ### 関連
 
@@ -62,16 +62,16 @@ resources :orders, only: %i[new create]
 | `Order` | `belongs_to :daily_menu` |
 | `Order` | `belongs_to :delivery_area` |
 | `Order` | `belongs_to :subscription, optional: true` |
-| `Order` | `has_one :review`。`dependent:` は ？Q17 |
+| `Order` | `has_one :review`。`dependent: :restrict_with_error` |
 
 ### scope・メソッド
 
 | モデル | 名前 | 引数 | 返すもの・やること | パターン |
 |---|---|---|---|---|
 | `Order` | ？Q46（注文を作るメソッドの名前） | 入力値、現在日時 | `daily_menu` の行をロックして残数を読み、検証を通れば、単価・割引単価・合計金額を控えて保存する。通らなければ false | B-6、T-6 |
-| `Order` | ？Q20（金額を計算するメソッドの名前） | なし | 小計＝（`unit_price`−`unit_discount`）×`quantity`。（単価−割引単価）が0円未満なら0円。消費税＝小計×消費税率（1円未満切り捨て）。合計金額＝小計＋消費税 | ？Q20 |
-| `Order` | ？Q20（締切を過ぎたかを判定するメソッドの名前） | 現在日時 | 提供日当日の 10:00 を過ぎていれば真。10:00 ちょうどの扱いは ？Q18 | ？Q20、T-6 |
-| `Order` | ？Q20（同じ提供日の個数の合計を返す scope・メソッドの名前） | 利用者、提供日 | キャンセル済みを除く注文の `quantity` の合計 | M-5、？Q20 |
+| `Order` | `calculate_total_price` | なし | 小計＝（`unit_price`−`unit_discount`）×`quantity`。（単価−割引単価）が0円未満なら0円。消費税＝小計×消費税率（1円未満切り捨て）。合計金額＝小計＋消費税（`ConsumptionTax.with_tax`） | B-3、M-10 |
+| `DailyMenu` | `order_deadline`・`deadline_passed?` | なし（`Time.current` を使う） | `order_deadline` は提供日当日の 10:00。`deadline_passed?` は 10:00 を過ぎていれば真（10:00:00 ちょうどは偽） | B-3、T-6 |
+| `User` | `ordered_quantity_on` | 提供日 | キャンセル済みを除く注文の `quantity` の合計 | M-5 |
 | `Order` | ？Q46（直近の注文を返す scope・メソッドの名前） | なし（利用者の関連から呼ぶ） | `created_at` が最も新しい注文（ステータスは問わない）。無ければ nil | ？Q46 |
 
 ### テーブルのない普通のクラス（M-10）・ヘルパー（U-9）
@@ -80,7 +80,7 @@ resources :orders, only: %i[new create]
 
 | 種類（クラス ／ ヘルパー） | ファイル | 名前 | 引数 | 返すもの・やること | パターン |
 |---|---|---|---|---|---|
-| ？Q19（消費税率を置く場所。クラスにするか） | ？Q19 | ？Q19 | ？Q19 | 消費税率 8% を1か所で持つ（仕様書 3-4） | M-10、？Q19 |
+| クラス | `app/models/consumption_tax.rb` | `ConsumptionTax`（定数 `RATE = 8`、クラスメソッド `with_tax`） | 金額（整数） | 消費税率 8% を1か所で持つ（仕様書 3-4）。`with_tax` は、金額＋金額×`RATE`÷100（1円未満切り捨て）を返す | M-10 |
 
 ## 4. views
 
@@ -88,7 +88,7 @@ resources :orders, only: %i[new create]
 
 | 画面（ファイル） | 出すもの（項目・ボタン・リンク・文言。上から順） | 空のとき・エラーのときの表示 | SP 幅での形 | パターン |
 |---|---|---|---|---|
-| `app/views/orders/new.html.erb` | 見出し ？Q43、提供日・弁当（指定のしかたは ？Q44）、個数（1〜3）、配達エリア（有効なものだけ。表示と並び順は ？Q27）、配達先住所、注文ボタン ？Q43 | エラーは各項目の下。文言は ？Q22・？Q21。項目に結び付かないエラーを出す場所は ？Q21 | ラベルは欄の上、欄は幅 100%（U-6） | F-1、F-3、F-4、U-2、U-6、V-5、LY-5 |
+| `app/views/orders/new.html.erb` | 見出し ？Q43、提供日・弁当（指定のしかたは ？Q44）、個数（1〜3）、配達エリア（有効なものだけ。「エリア名（郵便番号）」を郵便番号の順）、配達先住所、注文ボタン ？Q43 | エラーは各項目の下。文言は 既定と、3 の表の文言。項目に結び付かないエラー（`:base`）はフォームの上 | ラベルは欄の上、欄は幅 100%（U-6） | F-1、F-3、F-4、U-2、U-6、V-5、LY-5 |
 
 使う共通 partial・CSS の部品（ベースで作ったもの）：`application/_field_errors`（V-5）、`application/_flash`（FL-4）、`.field`（U-6）、`.button`（U-2）
 
@@ -98,13 +98,14 @@ resources :orders, only: %i[new create]
 
 - system spec の「正常」は、必ず1行以上書く
 - 「異常値」「境界」は、自分で実装した部分（カスタムバリデーション、scope、モデルのメソッド、ヘルパー）に書く
-- Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）は、既定では書かない。業務上とくに重要で、テストすると決めたものだけ行を書く（？Q30）
+- Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）は、既定では書かない。業務上とくに重要で、テストすると決めたものだけ行を書く（今回は無い）
 - 本人のものだけを扱う機能は、「権限」（他人の ID）を必ず1行書く
 
 | 種類 | ファイル | 区分 | ケース（何を入れると、何が起きるか） |
 |---|---|---|---|
 | model | `spec/models/order_spec.rb` | 正常 | 残数のある献立に1個注文すると保存でき、単価が弁当の価格、割引単価が0、ステータスが注文済になること |
-| model | `spec/models/order_spec.rb` | 境界 | 提供日当日の 9:59:59 は注文でき、10:00:01 は注文できないこと。10:00:00 は ？Q18 |
+| model | `spec/models/order_spec.rb` | 境界 | 提供日当日の 9:59:59 は注文でき、10:00:01 は注文できないこと。10:00:00 は注文できること |
+| model | `spec/models/consumption_tax_spec.rb` | 境界 | 1円未満が切り捨てられること（999円 → 1,078円） |
 | model | `spec/models/order_spec.rb` | 境界 | 提供日が当日（締切前）・14日先だと注文でき、前日・15日先だと注文できないこと |
 | model | `spec/models/order_spec.rb` | 境界 | 残数が2の献立に、2個は注文でき、3個は注文できないこと |
 | model | `spec/models/order_spec.rb` | 正常 | キャンセル済みの注文の個数は残数に数えず、その分は注文できること |
@@ -122,8 +123,8 @@ resources :orders, only: %i[new create]
 | system | `spec/system/orders_spec.rb` | 正常 | 提供日・弁当・個数・配達エリア・配達先住所を指定して注文すると、？Q45（移動先）に移り、？Q43（注文成功の文言）と、その注文の内容が出ること |
 | system | `spec/system/orders_spec.rb` | 正常 | 過去に注文がある利用者が注文画面を開くと、配達エリアと配達先住所に直近の注文の値が入っていること |
 | system | `spec/system/orders_spec.rb` | 正常 | 配達エリアの選択肢に、有効な配達エリアが出て、無効な配達エリアは出ないこと |
-| system | `spec/system/orders_spec.rb` | 異常値 | 残数を超える個数で注文すると、注文されず、？Q21（残数不足の文言）が出ること |
-| system | `spec/system/orders_spec.rb` | 権限 | ログインせずに注文画面を開くと、？Q24（移動先と文言）になること |
+| system | `spec/system/orders_spec.rb` | 異常値 | 残数を超える個数で注文すると、注文されず、「残数が足りません（残り n 個）」が出ること |
+| system | `spec/system/orders_spec.rb` | 権限 | ログインせずに注文画面を開くと、ログイン画面（`/session/new`）に移り、「ログインしてください」が出ること |
 
 ## 6. 触るファイル
 
@@ -134,7 +135,8 @@ resources :orders, only: %i[new create]
 | `app/controllers/orders_controller.rb` | 新規 |
 | `app/views/orders/new.html.erb` | 新規 |
 | `app/models/order.rb` | 変更 |
-| `？Q19（消費税率を置くファイル）` | 新規 |
+| `app/models/consumption_tax.rb` | 新規 |
+| `spec/models/consumption_tax_spec.rb` | 新規 |
 | `spec/models/order_spec.rb` | 新規 |
 | `spec/system/orders_spec.rb` | 新規 |
 

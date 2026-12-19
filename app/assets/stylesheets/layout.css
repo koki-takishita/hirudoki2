@@ -1,0 +1,32 @@
+/* 本文の入れ物（LY-2） */
+.site-main { width: 100%; max-width: 960px; margin-inline: auto; padding: var(--space-4); }
+
+/* 利用者のヘッダー（LY-3）：1段目にサイト名とログイン・ログアウト、2段目にナビ */
+.site-header { border-bottom: 1px solid var(--color-border); background: var(--color-bg); }
+.site-header-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); max-width: 960px; margin-inline: auto; padding: var(--space-2) var(--space-4); }
+.site-name { min-height: 44px; display: inline-flex; align-items: center; font-weight: bold; color: var(--color-text); text-decoration: none; }
+.site-header-account { display: flex; align-items: center; gap: var(--space-2); }
+.site-header-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-2); border: 0; background: none; font: inherit; color: var(--color-accent); text-decoration: none; white-space: nowrap; cursor: pointer; }
+
+.site-nav { display: flex; max-width: 960px; margin-inline: auto; }
+.site-nav-link { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--space-1); color: var(--color-text); text-decoration: none; white-space: nowrap; }
+
+@media (width >= 768px) {
+  .site-nav { padding-inline: var(--space-4); gap: var(--space-6); }
+  .site-nav-link { flex: none; }
+}
+
+/* 管理者のメニュー：SP は開閉するメニュー、768px 以上は左のサイドバー */
+.admin-menu { border-bottom: 1px solid var(--color-border); background: var(--color-bg-sub); }
+.admin-menu-toggle { display: flex; align-items: center; min-height: 44px; padding: 0 var(--space-4); cursor: pointer; }
+.admin-nav { display: flex; flex-direction: column; }
+.admin-nav-link { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0 var(--space-4); border: 0; background: none; font: inherit; color: var(--color-text); text-align: left; text-decoration: none; cursor: pointer; }
+
+@media (width >= 768px) {
+  .admin-body { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+  .admin-menu { border-bottom: 0; border-right: 1px solid var(--color-border); }
+  .admin-menu-toggle { display: none; }
+  .admin-menu::details-content { content-visibility: visible; display: block; height: 100%; }
+  .admin-nav { height: 100%; min-height: 100vh; }
+  .admin-nav form:last-child { margin-top: auto; }
+}

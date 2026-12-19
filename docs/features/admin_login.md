@@ -1,10 +1,10 @@
-# 管理者ログイン（admin_login ？Q1（英語名は仮））
+# 管理者ログイン（admin_login）
 
 - 仕様書の節：1-0、4（管理者）、5
 - 状態：下書き
-- この機能を作るか：？Q2（仕様書に管理者のログイン画面の記載が無い）
-- ログアウト（`destroy`）：？Q3
-- 管理者の画面のトップに出す画面：？Q26
+- この機能を作るか：作る
+- ログアウト（`destroy`）：作る。文言は「ログアウト」。画面の左下に置く（PC はサイドバー、SP はハンバーガーメニュー）。ログアウト後は管理者のログイン画面へ、flash は「ログアウトしました」
+- 管理者の画面のトップに出す画面：製造・配達リスト
 
 書き方のルール
 - 仕様書から決められない所は「？」と書く。推測で埋めない
@@ -19,13 +19,13 @@
 |---|---|---|---|
 | `GET /admin/session/new` | `Admin::SessionsController#new` | 不要 | B-1、B-13 |
 | `POST /admin/session` | `Admin::SessionsController#create` | 不要 | B-1、B-13 |
-| `DELETE /admin/session` | `Admin::SessionsController#destroy`（作るかは ？Q3） | 管理者 | B-1、B-13 |
+| `DELETE /admin/session` | `Admin::SessionsController#destroy` | 管理者 | B-1、B-13 |
 
 `config/routes.rb` に書く行（ベースで書き済みなら「ベースで作成済み」）：
 
 ```ruby
 namespace :admin do
-  resource :session, only: %i[new create destroy] # destroy を入れるかは ？Q3
+  resource :session, only: %i[new create destroy]
 end
 ```
 
@@ -35,7 +35,7 @@ end
 |---|---|---|---|
 | `app/controllers/admin/sessions_controller.rb` | new | ログインのフォームを出す | B-13、B-8 |
 | `app/controllers/admin/sessions_controller.rb` | create | `Admin.authenticate_by` で確かめる。成功：`reset_session` して `session[:admin_id]` に入れ、？Q35（移動先）へ、flash は ？Q35。失敗：`flash.now[:alert]` に ？Q35（同じ文言）、new を 422 で描く | B-13、B-9 |
-| `app/controllers/admin/sessions_controller.rb` | destroy（作るかは ？Q3） | `reset_session`。移動先と flash は ？Q3 | B-13 |
+| `app/controllers/admin/sessions_controller.rb` | destroy | `reset_session`。管理者のログイン画面へ、flash は「ログアウトしました」 | B-13 |
 
 受け取るパラメータ（`params.expect` に書くもの）：`params[:email]`・`params[:password]`（B-13）
 
@@ -51,9 +51,9 @@ end
 
 | モデル | 項目 | ルール（必須・長さ・範囲・形式・一意） | エラーメッセージ | パターン |
 |---|---|---|---|---|
-| `Admin` | `name` | 必須 | ？Q22 | V-1 |
-| `Admin` | `email` | 必須。一意。前後の空白を除き小文字にする | ？Q22 | V-1、V-4、B-13 |
-| `Admin` | `password` | `has_secure_password` | ？Q22 | B-13 |
+| `Admin` | `name` | 必須 | 既定 | V-1 |
+| `Admin` | `email` | 必須。一意。前後の空白を除き小文字にする | 既定 | V-1、V-4、B-13 |
+| `Admin` | `password` | `has_secure_password` | 既定 | B-13 |
 
 ### 関連
 
@@ -91,7 +91,7 @@ end
 
 - system spec の「正常」は、必ず1行以上書く
 - 「異常値」「境界」は、自分で実装した部分（カスタムバリデーション、scope、モデルのメソッド、ヘルパー）に書く
-- Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）は、既定では書かない。業務上とくに重要で、テストすると決めたものだけ行を書く（？Q30）
+- Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）は、既定では書かない。業務上とくに重要で、テストすると決めたものだけ行を書く（今回は無い）
 - 本人のものだけを扱う機能は、「権限」（他人の ID）を必ず1行書く
 
 | 種類 | ファイル | 区分 | ケース（何を入れると、何が起きるか） |
@@ -99,8 +99,8 @@ end
 | system | `spec/system/admin/sessions_spec.rb` | 正常 | 管理者のメールアドレスとパスワードでログインすると、？Q35（移動先）に移ること |
 | system | `spec/system/admin/sessions_spec.rb` | 異常値 | パスワードが違うと、ログインできず、？Q35（失敗の文言）が出ること |
 | system | `spec/system/admin/sessions_spec.rb` | 権限 | 利用者のメールアドレスとパスワードでは、管理者としてログインできないこと |
-| system | `spec/system/admin/sessions_spec.rb` | 権限 | ログインせずに管理者の画面を開くと、？Q24（移動先と文言）になること |
-| system | `spec/system/admin/sessions_spec.rb` | 権限 | 利用者としてログインしていても、管理者の画面を開くと、？Q24（移動先と文言）になること |
+| system | `spec/system/admin/sessions_spec.rb` | 権限 | ログインせずに管理者の画面を開くと、管理者のログイン画面（`/admin/session/new`）に移り、「ログインしてください」が出ること |
+| system | `spec/system/admin/sessions_spec.rb` | 権限 | 利用者としてログインしていても、管理者の画面を開くと、管理者のログイン画面（`/admin/session/new`）に移り、「ログインしてください」が出ること |
 
 ## 6. 触るファイル
 

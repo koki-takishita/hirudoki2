@@ -1,4 +1,4 @@
-# 定期注文設定（subscriptions ？Q1（英語名は仮））
+# 定期注文設定（subscriptions）
 
 - 仕様書の節：1-3、4（定期注文設定）
 - 状態：下書き
@@ -51,11 +51,11 @@ resources :subscriptions, only: %i[index new create edit update]
 
 | モデル | 項目 | ルール（必須・長さ・範囲・形式・一意） | エラーメッセージ | パターン |
 |---|---|---|---|---|
-| `Subscription` | `day_of_week` | 必須。月〜金（1〜5）のどれか。同じ利用者で一意。選択肢と表示名の書き方は ？Q50 | ？Q22 | V-1、？Q50 |
-| `Subscription` | `bento_type` | enum（`japanese`／`western`／`chinese`／`healthy`）、`validate: true` | ？Q22 | V-3 |
-| `Subscription` | `quantity` | 必須。整数。1〜3 | ？Q22 | V-1、V-2 |
-| `Subscription` | `delivery_area` | 必須。無効な配達エリアを選べるかは ？Q49 | ？Q22 | V-1 |
-| `Subscription` | `delivery_address` | 必須。前後の空白を除く。長さ ？Q29 | ？Q22 | V-1、V-4 |
+| `Subscription` | `day_of_week` | 必須。月〜金（1〜5）のどれか。同じ利用者で一意。選択肢と表示名の書き方は ？Q50 | 既定 | V-1、？Q50 |
+| `Subscription` | `bento_type` | enum（`japanese`／`western`／`chinese`／`healthy`）、`validate: true` | 既定 | V-3 |
+| `Subscription` | `quantity` | 必須。整数。1〜3 | 既定 | V-1、V-2 |
+| `Subscription` | `delivery_area` | 必須。無効な配達エリアを選べるかは ？Q49 | 既定 | V-1 |
+| `Subscription` | `delivery_address` | 必須。前後の空白を除く。長さ 100文字まで | 既定 | V-1、V-4 |
 
 ### 関連
 
@@ -63,7 +63,7 @@ resources :subscriptions, only: %i[index new create edit update]
 |---|---|
 | `Subscription` | `belongs_to :user` |
 | `Subscription` | `belongs_to :delivery_area` |
-| `Subscription` | `has_many :orders`。`dependent:` は ？Q17 |
+| `Subscription` | `has_many :orders`。`dependent: :restrict_with_error` |
 
 ### scope・メソッド
 
@@ -88,7 +88,7 @@ resources :subscriptions, only: %i[index new create edit update]
 | `app/views/subscriptions/index.html.erb` | 見出し ？Q47、登録画面へのリンク ？Q47、設定の一覧（曜日・弁当タイプ・個数・配達エリア・配達先住所・有効か無効か）。編集へのリンクにする要素と文言は ？Q47 | 0件：？Q47 | ？Q48（U-3 か U-4 か決まらない） | L-5、U-2、U-5、LY-5、？Q48 |
 | `app/views/subscriptions/new.html.erb` | 見出し ？Q47、フォーム | なし | なし | LY-5 |
 | `app/views/subscriptions/edit.html.erb` | 見出し ？Q47、フォーム | なし | なし | LY-5 |
-| `app/views/subscriptions/_form.html.erb` | 曜日（選択肢は月〜金だけ）、弁当タイプ、個数（1〜3）、配達エリア（表示と並び順は ？Q27。無効なものを出すかは ？Q49）、配達先住所、有効フラグ（入力欄の書き方は ？Q28）、送信ボタン ？Q47 | エラーは各項目の下。文言は ？Q22 | ラベルは欄の上、欄は幅 100%（U-6） | F-1、F-3、U-2、U-6、V-5、？Q28 |
+| `app/views/subscriptions/_form.html.erb` | 曜日（選択肢は月〜金だけ）、弁当タイプ、個数（1〜3）、配達エリア（「エリア名（郵便番号）」を郵便番号の順。無効なものを出すかは ？Q49）、配達先住所、有効フラグ（ラジオボタン：有効／無効）、送信ボタン ？Q47 | エラーは各項目の下。文言は 既定 | ラベルは欄の上、欄は幅 100%（U-6） | F-1、F-3、U-2、U-6、V-5 |
 
 使う共通 partial・CSS の部品（ベースで作ったもの）：`application/_field_errors`（V-5）、`application/_flash`（FL-4）、`.field`（U-6）、`.button`（U-2）
 
@@ -98,7 +98,7 @@ resources :subscriptions, only: %i[index new create edit update]
 
 - system spec の「正常」は、必ず1行以上書く
 - 「異常値」「境界」は、自分で実装した部分（カスタムバリデーション、scope、モデルのメソッド、ヘルパー）に書く
-- Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）は、既定では書かない。業務上とくに重要で、テストすると決めたものだけ行を書く（？Q30）
+- Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）は、既定では書かない。業務上とくに重要で、テストすると決めたものだけ行を書く（今回は無い）
 - 本人のものだけを扱う機能は、「権限」（他人の ID）を必ず1行書く
 
 | 種類 | ファイル | 区分 | ケース（何を入れると、何が起きるか） |
@@ -107,8 +107,7 @@ resources :subscriptions, only: %i[index new create edit update]
 | system | `spec/system/subscriptions_spec.rb` | 正常 | 曜日の選択肢に、月〜金があり、土・日が無いこと |
 | system | `spec/system/subscriptions_spec.rb` | 正常 | 編集で有効フラグを外すと、一覧で無効と出ること |
 | system | `spec/system/subscriptions_spec.rb` | 権限 | 他人の設定の編集画面の URL を開くと、404 になること |
-| system | `spec/system/subscriptions_spec.rb` | 権限 | ログインせずに一覧を開くと、？Q24（移動先と文言）になること |
-| model | `spec/models/subscription_spec.rb` | 異常値 | ？Q30（標準のバリデーションのうち、テストする項目。無ければこの行とファイルは「なし」） |
+| system | `spec/system/subscriptions_spec.rb` | 権限 | ログインせずに一覧を開くと、ログイン画面（`/session/new`）に移り、「ログインしてください」が出ること |
 
 ## 6. 触るファイル
 
@@ -121,7 +120,6 @@ resources :subscriptions, only: %i[index new create edit update]
 | `app/models/subscription.rb` | 変更 |
 | `app/assets/stylesheets/components/？Q48（部品の名前）.css` | 新規 |
 | `spec/system/subscriptions_spec.rb` | 新規 |
-| `spec/models/subscription_spec.rb` | ？Q30（テストする項目があれば新規） |
 | `？Q50（曜日の表示名のヘルパーと helper spec）` | 新規 |
 
 ## 7. 依存する機能

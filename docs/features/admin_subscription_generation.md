@@ -1,4 +1,4 @@
-# 管理：定期注文の生成（admin_subscription_generation ？Q1（英語名は仮））
+# 管理：定期注文の生成（admin_subscription_generation）
 
 - 仕様書の節：2-4、3-2、3-3、3-4
 - 状態：下書き
@@ -15,15 +15,14 @@
 
 | メソッドと URL | コントローラー#アクション | ログイン | パターン |
 |---|---|---|---|
-| `？Q14（対象日を指定する画面のメソッドと URL）` | `？Q14（コントローラー名。7アクションに収まらない操作）#new` | 管理者 | B-1、B-2 |
-| `？Q14（生成のメソッドと URL）` | `？Q14（コントローラー名）#create` | 管理者 | B-1、B-2 |
-| `？Q14（生成結果を別の画面で出す場合のメソッドと URL。create の中で出すなら「なし」）` | `？Q14（コントローラー名とアクション）` | 管理者 | B-1 |
+| `GET /admin/subscription_generation/new` | `Admin::SubscriptionGenerationsController#new` | 管理者 | B-1、B-2 |
+| `POST /admin/subscription_generation` | `Admin::SubscriptionGenerationsController#create` | 管理者 | B-1、B-2 |
 
 `config/routes.rb` に書く行（ベースで書き済みなら「ベースで作成済み」）：
 
 ```ruby
 namespace :admin do
-  # ？Q14
+  resource :subscription_generation, only: %i[new create]
 end
 ```
 
@@ -31,10 +30,10 @@ end
 
 | コントローラー（ファイル） | アクション（7つのどれか） | やること（呼ぶモデルのメソッド、成功時の移動先と flash、失敗時の表示） | パターン |
 |---|---|---|---|
-| `？Q14（コントローラー名から決まる）` | new | 対象日のフォームを出す。モデルの無いフォームの書き方は ？Q34 | B-2 |
-| `？Q14（コントローラー名から決まる）` | create | ？Q75（生成するメソッド）を呼ぶ。成功：生成した件数と、スキップした設定（利用者名・理由）を出す。出し方（描くか、移動するか）は ？Q14。対象日を指定できないとき（過去、15日以上先、当日で 10:00 過ぎ、日付でない文字）：？Q77 | B-2、B-3 |
+| `app/controllers/admin/subscription_generations_controller.rb` | new | 対象日のフォームを出す。モデルの無いフォームの書き方は ？Q34 | B-2 |
+| `app/controllers/admin/subscription_generations_controller.rb` | create | ？Q75（生成するメソッド）を呼ぶ。成功：生成した件数と、スキップした設定（利用者名・理由）を出す。create の中で結果の画面（`create.html.erb`）を描く（結果を DB に残さないため）。Turbo は POST の応答に画面を返すとエラーにするので、このフォームだけ Turbo を切る（書き方は作るときに確かめる）。対象日を指定できないとき（過去、15日以上先、当日で 10:00 過ぎ、日付でない文字）：？Q77 | B-2、B-3 |
 
-受け取るパラメータ（`params.expect` に書くもの）：対象日（名前は ？Q14）
+受け取るパラメータ（`params.expect` に書くもの）：対象日 `served_on`
 
 ## 3. model
 
@@ -92,8 +91,8 @@ end
 
 | 画面（ファイル） | 出すもの（項目・ボタン・リンク・文言。上から順） | 空のとき・エラーのときの表示 | SP 幅での形 | パターン |
 |---|---|---|---|---|
-| `？Q14（コントローラー名から決まる。new）` | 見出し ？Q74、対象日（当日〜14日先）、実行ボタン ？Q74 | 対象日を指定できないとき：？Q77 | ラベルは欄の上、欄は幅 100%（U-6） | F-3、F-4、U-2、U-6、LY-5、LY-6 |
-| `？Q14（生成結果を出す画面のファイル）` | 見出し ？Q74、生成した件数、スキップした設定の一覧（利用者名・理由。理由の文言は ？Q74） | スキップが0件：？Q74。土曜・日曜を指定したとき：？Q77 | ？Q14（U-3 か U-4 か決まらない） | L-5、U-5、LY-5 |
+| `app/views/admin/subscription_generations/new.html.erb` | 見出し ？Q74、対象日（当日〜14日先）、実行ボタン ？Q74 | 対象日を指定できないとき：？Q77 | ラベルは欄の上、欄は幅 100%（U-6） | F-3、F-4、U-2、U-6、LY-5、LY-6 |
+| `app/views/admin/subscription_generations/create.html.erb` | 見出し ？Q74、生成した件数、スキップした設定の一覧（利用者名・理由。理由の文言は ？Q74） | スキップが0件：？Q74。土曜・日曜を指定したとき：？Q77 | ？Q74（U-3 か U-4 か決まらない） | L-5、U-5、LY-5 |
 
 使う共通 partial・CSS の部品（ベースで作ったもの）：`application/_flash`（FL-4）、`.field`（U-6）、`.button`（U-2）
 
@@ -103,7 +102,7 @@ end
 
 - system spec の「正常」は、必ず1行以上書く
 - 「異常値」「境界」は、自分で実装した部分（カスタムバリデーション、scope、モデルのメソッド、ヘルパー）に書く
-- Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）は、既定では書かない。業務上とくに重要で、テストすると決めたものだけ行を書く（？Q30）
+- Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）は、既定では書かない。業務上とくに重要で、テストすると決めたものだけ行を書く（今回は無い）
 - 本人のものだけを扱う機能は、「権限」（他人の ID）を必ず1行書く
 
 | 種類 | ファイル | 区分 | ケース（何を入れると、何が起きるか） |
@@ -116,7 +115,7 @@ end
 | model | `？Q75（生成するクラスの model spec）` | 正常 | 対象日の曜日の設定からは生成し、違う曜日の設定からは生成しないこと |
 | model | `？Q75（生成するクラスの model spec）` | 境界 | 対象日が金曜だと生成し、土曜・日曜だと何も生成しないこと |
 | model | `？Q75（生成するクラスの model spec）` | 境界 | 対象日が当日（9:59:59）・14日先だと生成でき、前日・15日先だと生成できないこと |
-| model | `？Q75（生成するクラスの model spec）` | 境界 | 対象日が当日で 10:00:01 だと生成できないこと。10:00:00 は ？Q18 |
+| model | `？Q75（生成するクラスの model spec）` | 境界 | 対象日が当日で 10:00:01 だと生成できないこと。10:00:00 は生成できること |
 | model | `？Q75（生成するクラスの model spec）` | 正常 | 残数が0の献立でも生成すること（提供数上限を超える） |
 | model | `？Q75（生成するクラスの model spec）` | 異常値 | 対象日に、設定の弁当タイプの日別献立が無いと、スキップになり、理由が返ること |
 | model | `？Q75（生成するクラスの model spec）` | 異常値 | 対象日の、設定の弁当タイプの献立が非販売の弁当だけだと、スキップになること |
@@ -127,10 +126,10 @@ end
 | model | `？Q75（生成するクラスの model spec）` | 異常値 | 同じ対象日で2回実行しても、注文は1件のままであること |
 | model | `？Q75（生成するクラスの model spec）` | 異常値 | 生成された注文を利用者がキャンセルしたあとで再実行しても、作り直さないこと |
 | model | `？Q75（生成するクラスの model spec）` | 正常 | 生成のあとで設定を変更・無効化しても、生成済みの注文は変わらないこと |
-| system | `？Q14（コントローラー名から決まる system spec）` | 正常 | 対象日を指定して実行すると、生成した件数が出ること |
-| system | `？Q14（コントローラー名から決まる system spec）` | 正常 | スキップした設定があると、利用者名と理由（？Q74）が出ること |
-| system | `？Q14（コントローラー名から決まる system spec）` | 異常値 | 対象日に過去の日付を指定すると、生成されず、？Q77 が出ること |
-| system | `？Q14（コントローラー名から決まる system spec）` | 権限 | ログインせずに開くと、？Q24（移動先と文言）になること |
+| system | `spec/system/admin/subscription_generations_spec.rb` | 正常 | 対象日を指定して実行すると、生成した件数が出ること |
+| system | `spec/system/admin/subscription_generations_spec.rb` | 正常 | スキップした設定があると、利用者名と理由（？Q74）が出ること |
+| system | `spec/system/admin/subscription_generations_spec.rb` | 異常値 | 対象日に過去の日付を指定すると、生成されず、？Q77 が出ること |
+| system | `spec/system/admin/subscription_generations_spec.rb` | 権限 | ログインせずに開くと、管理者のログイン画面（`/admin/session/new`）に移り、「ログインしてください」が出ること |
 
 ## 6. 触るファイル
 
@@ -138,11 +137,11 @@ end
 
 | ファイル | 新規 ／ 変更 |
 |---|---|
-| `？Q14（コントローラー、new の view、生成結果の view）` | 新規 |
+| `app/controllers/admin/subscription_generations_controller.rb`、`app/views/admin/subscription_generations/new.html.erb`、`app/views/admin/subscription_generations/create.html.erb` | 新規 |
 | `app/models/？Q75（ファイル名）.rb` | 新規 |
 | `app/models/subscription.rb` | 変更 |
 | `？Q75（生成するクラスの model spec）` | 新規 |
-| `？Q14（コントローラー名から決まる system spec）` | 新規 |
+| `spec/system/admin/subscription_generations_spec.rb` | 新規 |
 
 ## 7. 依存する機能
 

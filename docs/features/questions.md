@@ -2,20 +2,20 @@
 
 テーブル名・カラム名・enum の値・名前空間は `docs/schema.md` で確定済み。そこから規約で決まる名前（B-14）は、テンプレに書いてある。
 
-答えを「答え」の列に書いて返してください。「機能の分け方」と「先に答えるもの」は、ベース作りの前に要ります。「機能を作るときに答えるもの」は、その機能の実装を頼むときでかまいません。
+「機能の分け方」と「先に答えるもの」（Q1〜Q30）は、答えを各テンプレに反映済み。「機能を作るときに答えるもの」は、その機能の実装を頼むときに、AI が案と理由を出し、人が決める。
 
 ## 機能の分け方
 
 | # | 決まっていないこと | 答え |
 |---|---|---|
-| Q1 | 機能の英語名（ファイル名・ブランチ名）。同じテーブル（`orders`）を扱う機能が3つあるので、テーブル名だけでは付けられず、仮の名前のままにした：user_registration／user_login／admin_login／menus／orders／subscriptions／order_history／order_changes／reviews／admin_bentos／admin_delivery_areas／admin_menus／admin_subscription_generation／admin_orders／admin_delivery_list／admin_users。変えるものがあれば書く | |
-| Q2 | 管理者ログインを1機能として立てた（admin_login）。仕様書に管理者のログイン画面の記載は無い（4 に管理者のメールアドレス・パスワード、5 に管理者のテストアカウントの記載がある）。作るか | |
-| Q3 | ログアウト。仕様書に記載が無いが、パターン B-13 は `destroy` を含む。作るか。作るなら、利用者・管理者それぞれ、ボタンの文言・置く場所・ログアウト後の移動先と flash | |
-| Q4 | 注文まわりを orders（注文する）／order_history（一覧・詳細）／order_changes（個数の変更・キャンセル）の3機能に分けた。3つとも同じ `OrdersController`・`Order`・`spec/system/orders_spec.rb` を触るので、並列には進められず、この順に進めることになる。この分け方でよいか、1つか2つにまとめるか | |
-| Q5 | 1-4「上記以外にマイページへ何を置くか（アカウント情報の編集など）は自由に判断してよい」。置くもの。置くなら機能テンプレを足す | |
-| Q6 | 3-8「未登録日を検知する画面や一括登録の仕組みを作るかどうかは、自由に判断してよい（必須ではない）」。作るか。作るなら機能テンプレを足す | |
-| Q7 | 5「シードデータ（弁当・配達エリア・日別献立・定期注文設定）、管理者・利用者のテストアカウント、README、稼働環境」。対応する機能テンプレが無い。どこで作るか（ベースか、機能を足すか） | |
-| Q8 | 「マイページ」という画面。1-2「注文完了後は、マイページに表示される」、1-4「自分の注文履歴を一覧・詳細で確認できる」は、(a) マイページ＝注文履歴の一覧そのもの、(b) マイページというトップ画面が別にあり、そこから注文履歴に進む、の2通りに読める | |
+| Q1 | 機能の英語名（ファイル名・ブランチ名）。同じテーブル（`orders`）を扱う機能が3つあるので、テーブル名だけでは付けられず、仮の名前のままにした：user_registration／user_login／admin_login／menus／orders／subscriptions／order_history／order_changes／reviews／admin_bentos／admin_delivery_areas／admin_menus／admin_subscription_generation／admin_orders／admin_delivery_list／admin_users。変えるものがあれば書く | `order_history` を `mypage` に変える。ほかは仮の名前のまま |
+| Q2 | 管理者ログインを1機能として立てた（admin_login）。仕様書に管理者のログイン画面の記載は無い（4 に管理者のメールアドレス・パスワード、5 に管理者のテストアカウントの記載がある）。作るか | 作る |
+| Q3 | ログアウト。仕様書に記載が無いが、パターン B-13 は `destroy` を含む。作るか。作るなら、利用者・管理者それぞれ、ボタンの文言・置く場所・ログアウト後の移動先と flash | 作る。文言は「ログアウト」。利用者はヘッダーの右上、管理者は画面の左下（PC はサイドバー、SP はハンバーガーメニュー）。ログアウト後はそれぞれのログイン画面へ、flash は「ログアウトしました」 |
+| Q4 | 注文まわりを orders（注文する）／order_history（一覧・詳細）／order_changes（個数の変更・キャンセル）の3機能に分けた。3つとも同じ `OrdersController`・`Order`・`spec/system/orders_spec.rb` を触るので、並列には進められず、この順に進めることになる。この分け方でよいか、1つか2つにまとめるか | orders（注文する）／mypage（一覧と詳細）／order_changes（個数の変更・キャンセル）。一覧は `MypagesController#show`（単数リソース）、キャンセルは専用の `Orders::CancellationsController` |
+| Q5 | 1-4「上記以外にマイページへ何を置くか（アカウント情報の編集など）は自由に判断してよい」。置くもの。置くなら機能テンプレを足す | 注文履歴だけ。時間に余裕があれば、ほかも考える |
+| Q6 | 3-8「未登録日を検知する画面や一括登録の仕組みを作るかどうかは、自由に判断してよい（必須ではない）」。作るか。作るなら機能テンプレを足す | 作らない |
+| Q7 | 5「シードデータ（弁当・配達エリア・日別献立・定期注文設定）、管理者・利用者のテストアカウント、README、稼働環境」。対応する機能テンプレが無い。どこで作るか（ベースか、機能を足すか） | 機能を作る段階で、必要に応じて作る |
+| Q8 | 「マイページ」という画面。1-2「注文完了後は、マイページに表示される」、1-4「自分の注文履歴を一覧・詳細で確認できる」は、(a) マイページ＝注文履歴の一覧そのもの、(b) マイページというトップ画面が別にあり、そこから注文履歴に進む、の2通りに読める | マイページ（`/mypage`）が、注文履歴の一覧そのもの |
 
 ## 先に答えるもの
 
@@ -23,28 +23,28 @@
 
 | # | 決まっていないこと | 効く機能 | 仕様書の節 | 答え |
 |---|---|---|---|---|
-| Q9 | 「弁当の詳細ページ」（1-1）の単位。(a) 弁当ごと（`/bentos/:id`、`BentosController#show`）、(b) 献立ごと（`/daily_menus/:id`、`DailyMenusController#show`）、の2通りに読める | menus | 1-1 | |
-| Q10 | 注文のキャンセルの URL・コントローラー名（7アクションに収まらない操作。B-2・B-11 の形） | order_changes | 1-4 | |
-| Q11 | 評価の投稿の URL・コントローラー名（注文の下にネストするか）。投稿のフォームを別の画面にするか、注文の詳細の中に置くか | reviews | 1-4 | |
-| Q12 | 弁当の販売／非販売の切り替え方。2-1「販売／非販売を切り替えられる」は、(a) 編集フォームの項目（`update`）、(b) 一覧のボタン1つの操作（別のコントローラー。B-11）、の2通りに読める。(b) なら URL・コントローラー名 | admin_bentos | 2-1 | |
-| Q13 | 配達エリアの有効／無効の切り替え方。2-2「有効／無効を切り替えられる」は、(a) 編集フォームの項目、(b) 一覧のボタン1つの操作（別のコントローラー）、の2通りに読める。(b) なら URL・コントローラー名 | admin_delivery_areas | 2-2 | |
-| Q14 | 定期注文の生成の URL・コントローラー名（7アクションに収まらない操作）、対象日のパラメータの名前、生成結果の出し方（create の中で描くか、別の画面に移動するか）と、その画面の形 | admin_subscription_generation | 2-4 | |
-| Q15 | 注文のステータスの変更のしかた（B-11：属性の編集として `update` にするか、イベントとしてサブリソースにするか。URL・コントローラー名・アクション・パラメータ）、許す変更の向き（例：キャンセル済から注文済に戻せるか）、変更後の移動先、失敗時の表示 | admin_orders | 2-5、3-6 | |
-| Q16 | 製造・配達リストの URL・コントローラー名・アクション（index か show か）、日付のパラメータの名前 | admin_delivery_list | 2-6 | |
-| Q17 | `dependent:` の指定（M-7）：`User` の `has_many :orders`・`has_many :subscriptions`、`Order` の `has_one :review`、`Subscription` の `has_many :orders`。どれも親を削除する機能が無い | user_registration、orders、subscriptions | 4、6 | |
-| Q18 | 締切の境界。3-1「提供日当日の 10:00 まで受け付ける」「10:00 を過ぎた注文は…できない」は、10:00:00 ちょうどを (a) 受け付ける、(b) 受け付けない、の2通りに読める | orders、order_changes、admin_subscription_generation | 3-1、3-3 | |
-| Q19 | 消費税率（8%）を置く場所。3-4「税率をコードの各所に直接書かず、変更できるようにしておくこと」。テーブルのない普通のクラス（M-10）にするか、ファイル・クラス名・メソッド名 | orders、order_changes、admin_subscription_generation | 3-4 | |
-| Q20 | 業務ルールを置く `Order`・`DailyMenu` のメソッド・scope の名前（残数／締切を過ぎたか／同じ提供日の個数の合計／金額の計算）と、検証の書き方（手動注文のときだけ効かせる検証、ステータスによる検証。パターン集にあるカスタムバリデーションの例は U-8 だけ） | menus、orders、order_changes、reviews | 3-1、3-2、3-4、3-5 | |
-| Q21 | 業務ルールで弾いたときの文言（締切を過ぎた／提供日が期間の外／残数が足りない／同じ提供日の合計が3個を超える／非販売の弁当／無効な配達エリア）と、項目に結び付かないエラーを出す場所 | orders、order_changes | 3-1、3-2、3-5 | |
-| Q22 | 標準のバリデーション（必須・長さ・範囲・形式・一意）のエラーメッセージ。Rails の既定の文を使うなら「既定」。変えるものがあれば、項目と文 | フォームのある全機能 | — | |
-| Q23 | ページ送り（L-4）を使う一覧はどれか。1ページの件数 | menus、order_history、admin_bentos、admin_delivery_areas、admin_menus、admin_orders、admin_users | — | |
-| Q24 | ログインせずに、ログインが要る画面を開いたときの、移動先と文言（利用者の画面・管理者の画面それぞれ。B-13 の例は「ログインしてください」）。利用者としてログイン中に管理者の画面を開いたときも | ログインが要る全機能 | — | |
-| Q25 | 弁当の画像：許す種類、上限のサイズ、表示の大きさ（variant。一覧用・詳細用）、種類・サイズのエラーの文言、画像が無い弁当に出すもの、テストに使うファイルの名前 | admin_bentos、menus | 1-1、2-1、4 | |
-| Q26 | サイトのトップ（`/`）に出す画面。管理者の画面のトップ（`/admin`）に出す画面 | user_login、admin_login | — | |
-| Q27 | 配達エリアの選択肢の表示（エリア名だけか、郵便番号も出すか）と並び順。有効な配達エリアだけを返す scope の名前 | orders、subscriptions、admin_delivery_areas | 1-2、4 | |
-| Q28 | boolean（有効フラグ・販売フラグ）の入力欄の書き方。F-3 の表に無い | subscriptions、admin_bentos、admin_delivery_areas | 1-3、2-1、2-2 | |
-| Q29 | 配達先住所の最大文字数 | orders、subscriptions | 4 | |
-| Q30 | Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）のうち、テストする項目はあるか（T-3。既定では書かない） | 全機能 | — | |
+| Q9 | 「弁当の詳細ページ」（1-1）の単位。(a) 弁当ごと（`/bentos/:id`、`BentosController#show`）、(b) 献立ごと（`/daily_menus/:id`、`DailyMenusController#show`）、の2通りに読める | menus | 1-1 | 献立ごと。`/daily_menus/:id`（`DailyMenusController#show`） |
+| Q10 | 注文のキャンセルの URL・コントローラー名（7アクションに収まらない操作。B-2・B-11 の形） | order_changes | 1-4 | `POST /orders/:order_id/cancellation`（`Orders::CancellationsController#create`） |
+| Q11 | 評価の投稿の URL・コントローラー名（注文の下にネストするか）。投稿のフォームを別の画面にするか、注文の詳細の中に置くか | reviews | 1-4 | 注文の下にネストし、別の画面にする。`GET /orders/:order_id/review/new`、`POST /orders/:order_id/review`（`Orders::ReviewsController`） |
+| Q12 | 弁当の販売／非販売の切り替え方。2-1「販売／非販売を切り替えられる」は、(a) 編集フォームの項目（`update`）、(b) 一覧のボタン1つの操作（別のコントローラー。B-11）、の2通りに読める。(b) なら URL・コントローラー名 | admin_bentos | 2-1 | 編集フォームの項目（ラジオボタン） |
+| Q13 | 配達エリアの有効／無効の切り替え方。2-2「有効／無効を切り替えられる」は、(a) 編集フォームの項目、(b) 一覧のボタン1つの操作（別のコントローラー）、の2通りに読める。(b) なら URL・コントローラー名 | admin_delivery_areas | 2-2 | 編集フォームの項目（ラジオボタン） |
+| Q14 | 定期注文の生成の URL・コントローラー名（7アクションに収まらない操作）、対象日のパラメータの名前、生成結果の出し方（create の中で描くか、別の画面に移動するか）と、その画面の形 | admin_subscription_generation | 2-4 | `GET /admin/subscription_generation/new`、`POST /admin/subscription_generation`（`Admin::SubscriptionGenerationsController`）。対象日は `served_on`。結果は create の中で描く |
+| Q15 | 注文のステータスの変更のしかた（B-11：属性の編集として `update` にするか、イベントとしてサブリソースにするか。URL・コントローラー名・アクション・パラメータ）、許す変更の向き（例：キャンセル済から注文済に戻せるか）、変更後の移動先、失敗時の表示 | admin_orders | 2-5、3-6 | `PATCH /admin/orders/:id`（`Admin::OrdersController#update`）。どの向きにも変えられる。成功・失敗とも注文の詳細にとどまる |
+| Q16 | 製造・配達リストの URL・コントローラー名・アクション（index か show か）、日付のパラメータの名前 | admin_delivery_list | 2-6 | `GET /admin/delivery_list`（`Admin::DeliveryListsController#show`、単数リソース）。日付は `served_on` |
+| Q17 | `dependent:` の指定（M-7）：`User` の `has_many :orders`・`has_many :subscriptions`、`Order` の `has_one :review`、`Subscription` の `has_many :orders`。どれも親を削除する機能が無い | user_registration、orders、subscriptions | 4、6 | 4つとも `restrict_with_error` |
+| Q18 | 締切の境界。3-1「提供日当日の 10:00 まで受け付ける」「10:00 を過ぎた注文は…できない」は、10:00:00 ちょうどを (a) 受け付ける、(b) 受け付けない、の2通りに読める | orders、order_changes、admin_subscription_generation | 3-1、3-3 | 10:00:00 ちょうどは受け付ける。10:00:01 から弾く |
+| Q19 | 消費税率（8%）を置く場所。3-4「税率をコードの各所に直接書かず、変更できるようにしておくこと」。テーブルのない普通のクラス（M-10）にするか、ファイル・クラス名・メソッド名 | orders、order_changes、admin_subscription_generation | 3-4 | `app/models/consumption_tax.rb`。`ConsumptionTax::RATE = 8`、`ConsumptionTax.with_tax(amount)` |
+| Q20 | 業務ルールを置く `Order`・`DailyMenu` のメソッド・scope の名前（残数／締切を過ぎたか／同じ提供日の個数の合計／金額の計算）と、検証の書き方（手動注文のときだけ効かせる検証、ステータスによる検証。パターン集にあるカスタムバリデーションの例は U-8 だけ） | menus、orders、order_changes、reviews | 3-1、3-2、3-4、3-5 | `DailyMenu#remaining_quantity`・`order_deadline`・`deadline_passed?`、`Order.not_canceled`（enum の scope）、`User#ordered_quantity_on(served_on)`、`Order#calculate_total_price`。検証は U-8 と同じ形のメソッド |
+| Q21 | 業務ルールで弾いたときの文言（締切を過ぎた／提供日が期間の外／残数が足りない／同じ提供日の合計が3個を超える／非販売の弁当／無効な配達エリア）と、項目に結び付かないエラーを出す場所 | orders、order_changes | 3-1、3-2、3-5 | 締切：「この提供日の注文は締め切りました（当日 10:00 まで）」、期間の外：「提供日は本日から14日先までを指定してください」、非販売：「この弁当は販売していません」（以上はフォームの上）。残数：「残数が足りません（残り n 個）」、合計：「同じ提供日に注文できるのは合計3個までです」（個数の欄）。エリア：「この配達エリアは現在利用できません」（配達エリアの欄） |
+| Q22 | 標準のバリデーション（必須・長さ・範囲・形式・一意）のエラーメッセージ。Rails の既定の文を使うなら「既定」。変えるものがあれば、項目と文 | フォームのある全機能 | — | 既定 |
+| Q23 | ページ送り（L-4）を使う一覧はどれか。1ページの件数 | menus、order_history、admin_bentos、admin_delivery_areas、admin_menus、admin_orders、admin_users | — | 1ページ20件。利用者はマイページの注文と、献立の詳細の評価一覧。管理は弁当・配達エリア・日別献立・注文・利用者。献立の一覧と製造・配達リストは、ページ送りなし |
+| Q24 | ログインせずに、ログインが要る画面を開いたときの、移動先と文言（利用者の画面・管理者の画面それぞれ。B-13 の例は「ログインしてください」）。利用者としてログイン中に管理者の画面を開いたときも | ログインが要る全機能 | — | それぞれのログイン画面に移り、「ログインしてください」。利用者としてログイン中に管理者の画面を開いたときは、管理者のログイン画面へ |
+| Q25 | 弁当の画像：許す種類、上限のサイズ、表示の大きさ（variant。一覧用・詳細用）、種類・サイズのエラーの文言、画像が無い弁当に出すもの、テストに使うファイルの名前 | admin_bentos、menus | 1-1、2-1、4 | JPEG・PNG・WebP、15MB まで。一覧用 192×144、詳細用 800×600。文言は「は JPEG・PNG・WebP のいずれかにしてください」「は 15MB 以下にしてください」。画像が無いときは、同じ大きさの「画像なし」の枠。テスト用は `spec/fixtures/files/sample.jpg` |
+| Q26 | サイトのトップ（`/`）に出す画面。管理者の画面のトップ（`/admin`）に出す画面 | user_login、admin_login | — | `/` は献立の閲覧、`/admin` は製造・配達リスト |
+| Q27 | 配達エリアの選択肢の表示（エリア名だけか、郵便番号も出すか）と並び順。有効な配達エリアだけを返す scope の名前 | orders、subscriptions、admin_delivery_areas | 1-2、4 | 「エリア名（郵便番号）」を郵便番号の順。scope は `DeliveryArea.active` |
+| Q28 | boolean（有効フラグ・販売フラグ）の入力欄の書き方。F-3 の表に無い | subscriptions、admin_bentos、admin_delivery_areas | 1-3、2-1、2-2 | ラジオボタン |
+| Q29 | 配達先住所の最大文字数 | orders、subscriptions | 4 | 100文字 |
+| Q30 | Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）のうち、テストする項目はあるか（T-3。既定では書かない） | 全機能 | — | なし |
 
 ## 機能を作るときに答えるもの
 
@@ -100,7 +100,7 @@
 | Q49 | 3・4・7 | 設定の登録・編集で、無効な配達エリアを選べるか（3-5 は注文の条件。設定については記載が無い） | 1-3、3-5 | |
 | Q50 | 2・3・4・6 | 編集で変えられる項目（曜日を変えられるか）。曜日の選択肢と表示名（月〜金）の書き方（ヘルパーにするか、名前。パターン集に無い） | 1-3 | |
 
-### マイページ：注文履歴（order_history）
+### マイページ：注文履歴（mypage）
 
 | # | テンプレの項目 | 決まっていないこと | 仕様書の節 | 答え |
 |---|---|---|---|---|

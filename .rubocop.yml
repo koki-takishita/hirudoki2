@@ -41,3 +41,15 @@ Metrics/AbcSize:
 Metrics/BlockLength:
   Exclude:
     - "config/environments/*"
+
+# 役割のモデル（Admin）がクラスなので、module Admin で包む書き方は「Admin is not a module」で起動しない。
+# 名前空間のあるクラスは、1行の書き方（class Admin::FooController）にそろえる
+Style/ClassAndModuleChildren:
+  EnforcedStyle: compact
+  Exclude:
+    - "config/application.rb" # Rails が作った形（module Hirudoki の定義そのもの）
+
+# flash の文言は、コントローラーに直接書く（docs/patterns.md B-13、FL-1）。
+# 日本語だけのアプリなので、文言が処理の隣にあるほうが読める
+Rails/I18nLocaleTexts:
+  Enabled: false

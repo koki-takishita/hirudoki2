@@ -1,9 +1,9 @@
-# 利用者ログイン（user_login ？Q1（英語名は仮））
+# 利用者ログイン（user_login）
 
 - 仕様書の節：1-0
 - 状態：下書き
-- ログアウト（`destroy`）：？Q3（仕様書に記載なし。B-13 は `destroy` を含む）
-- サイトのトップ（`/`）に出す画面：？Q26
+- ログアウト（`destroy`）：作る。文言は「ログアウト」。ヘッダーの右上に置く。ログアウト後はログイン画面へ、flash は「ログアウトしました」
+- サイトのトップ（`/`）に出す画面：献立の閲覧（`root "daily_menus#index"`）
 
 書き方のルール
 - 仕様書から決められない所は「？」と書く。推測で埋めない
@@ -18,12 +18,12 @@
 |---|---|---|---|
 | `GET /session/new` | `SessionsController#new` | 不要 | B-1、B-13 |
 | `POST /session` | `SessionsController#create` | 不要 | B-1、B-13 |
-| `DELETE /session` | `SessionsController#destroy`（作るかは ？Q3） | 利用者 | B-1、B-13 |
+| `DELETE /session` | `SessionsController#destroy` | 利用者 | B-1、B-13 |
 
 `config/routes.rb` に書く行（ベースで書き済みなら「ベースで作成済み」）：
 
 ```ruby
-resource :session, only: %i[new create destroy] # destroy を入れるかは ？Q3
+resource :session, only: %i[new create destroy]
 ```
 
 ## 2. controller
@@ -32,7 +32,7 @@ resource :session, only: %i[new create destroy] # destroy を入れるかは ？
 |---|---|---|---|
 | `app/controllers/sessions_controller.rb` | new | ログインのフォームを出す | B-13 |
 | `app/controllers/sessions_controller.rb` | create | `User.authenticate_by` で確かめる。成功：`reset_session` して `session[:user_id]` に入れ、？Q34（移動先）へ、flash は ？Q34。失敗：`flash.now[:alert]` に ？Q34（メールアドレスとパスワードのどちらが違っても同じ文言）、new を 422 で描く | B-13、B-9 |
-| `app/controllers/sessions_controller.rb` | destroy（作るかは ？Q3） | `reset_session`。移動先と flash は ？Q3 | B-13 |
+| `app/controllers/sessions_controller.rb` | destroy | `reset_session`。ログイン画面へ、flash は「ログアウトしました」 | B-13 |
 
 受け取るパラメータ（`params.expect` に書くもの）：`params[:email]`・`params[:password]`（B-13）
 
@@ -86,7 +86,7 @@ resource :session, only: %i[new create destroy] # destroy を入れるかは ？
 
 - system spec の「正常」は、必ず1行以上書く
 - 「異常値」「境界」は、自分で実装した部分（カスタムバリデーション、scope、モデルのメソッド、ヘルパー）に書く
-- Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）は、既定では書かない。業務上とくに重要で、テストすると決めたものだけ行を書く（？Q30）
+- Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）は、既定では書かない。業務上とくに重要で、テストすると決めたものだけ行を書く（今回は無い）
 - 本人のものだけを扱う機能は、「権限」（他人の ID）を必ず1行書く
 
 | 種類 | ファイル | 区分 | ケース（何を入れると、何が起きるか） |
@@ -95,7 +95,7 @@ resource :session, only: %i[new create destroy] # destroy を入れるかは ？
 | system | `spec/system/sessions_spec.rb` | 異常値 | パスワードが違うと、ログインできず、？Q34（失敗の文言）が出ること |
 | system | `spec/system/sessions_spec.rb` | 異常値 | 登録されていないメールアドレスでも、同じ ？Q34（失敗の文言）が出ること |
 | system | `spec/system/sessions_spec.rb` | 権限 | 管理者のメールアドレスとパスワードでは、利用者としてログインできないこと |
-| system | `spec/system/sessions_spec.rb` | 権限 | ログインせずに、利用者のログインが要る画面を開くと、？Q24（移動先と文言）になること |
+| system | `spec/system/sessions_spec.rb` | 権限 | ログインせずに、利用者のログインが要る画面を開くと、ログイン画面（`/session/new`）に移り、「ログインしてください」が出ること |
 
 ## 6. 触るファイル
 

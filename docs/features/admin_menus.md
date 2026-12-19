@@ -1,8 +1,8 @@
-# 管理：日別献立の管理（admin_menus ？Q1（英語名は仮））
+# 管理：日別献立の管理（admin_menus）
 
 - 仕様書の節：2-3、3-2、3-7、3-8、4（日別献立）
 - 状態：下書き
-- 未登録日を検知する画面・一括登録の仕組み：？Q6（仕様書 3-8 は「必須ではない」）
+- 未登録日を検知する画面・一括登録の仕組み：作らない
 
 書き方のルール
 - 仕様書から決められない所は「？」と書く。推測で埋めない
@@ -34,7 +34,7 @@ end
 
 | コントローラー（ファイル） | アクション（7つのどれか） | やること（呼ぶモデルのメソッド、成功時の移動先と flash、失敗時の表示） | パターン |
 |---|---|---|---|
-| `app/controllers/admin/daily_menus_controller.rb` | index | 登録済みの `DailyMenu` を出す。並び順・絞り込みは ？Q70。ページ送りは ？Q23 | L-1、L-6 |
+| `app/controllers/admin/daily_menus_controller.rb` | index | 登録済みの `DailyMenu` を出す。並び順・絞り込みは ？Q70。ページ送りは 20件（L-4） | L-1、L-6 |
 | `app/controllers/admin/daily_menus_controller.rb` | new | 空の `DailyMenu` を作り、フォームを出す | F-1 |
 | `app/controllers/admin/daily_menus_controller.rb` | create | 保存する。成功：一覧へ、flash は ？Q68。失敗：new を 422 で描く | F-2、FL-1、FL-2 |
 | `app/controllers/admin/daily_menus_controller.rb` | edit | `DailyMenu.find` | F-1、B-4 |
@@ -55,10 +55,10 @@ end
 
 | モデル | 項目 | ルール（必須・長さ・範囲・形式・一意） | エラーメッセージ | パターン |
 |---|---|---|---|---|
-| `DailyMenu` | `served_on` | 必須。日付。登録できる範囲（過去の日付など）は ？Q69 | ？Q22 | V-1 |
-| `DailyMenu` | `bento` | 必須。同じ提供日で一意。非販売の弁当を登録できるかは ？Q73 | ？Q22 | V-1 |
+| `DailyMenu` | `served_on` | 必須。日付。登録できる範囲（過去の日付など）は ？Q69 | 既定 | V-1 |
+| `DailyMenu` | `bento` | 必須。同じ提供日で一意。非販売の弁当を登録できるかは ？Q73 | 既定 | V-1 |
 | `DailyMenu` | `bento`（弁当タイプ） | 同じ提供日に、同じ弁当タイプの献立は1件まで。アプリケーション側の検証で表す（`docs/schema.md` の S1）。検証のメソッド名は ？Q71 | ？Q68（同じ弁当タイプが登録済みのときの文言） | ？Q71（U-8 と同じ `validate :〜` の形） |
-| `DailyMenu` | `capacity` | 必須。整数。0以上、上限 ？Q69 | ？Q22 | V-1、V-2 |
+| `DailyMenu` | `capacity` | 必須。整数。0以上、上限 ？Q69 | 既定 | V-1、V-2 |
 
 ### 関連
 
@@ -90,7 +90,7 @@ end
 | `app/views/admin/daily_menus/index.html.erb` | 見出し ？Q68、登録画面へのリンク ？Q68、絞り込み（置くかは ？Q70）、献立の一覧（出す項目は ？Q70。編集へのリンクにする要素は ？Q70）、削除ボタン ？Q68（確認の文言 ？Q68） | 0件：？Q68 | ？Q70（U-3 か U-4 か決まらない） | L-5、F-5、U-2、U-13、B-7、LY-5、LY-6、？Q70 |
 | `app/views/admin/daily_menus/new.html.erb` | 見出し ？Q68、フォーム | なし | なし | LY-5 |
 | `app/views/admin/daily_menus/edit.html.erb` | 見出し ？Q68、フォーム | なし | なし | LY-5 |
-| `app/views/admin/daily_menus/_form.html.erb` | 提供日、弁当（選択肢に非販売の弁当を出すかは ？Q73）、提供数上限、送信ボタン ？Q68 | エラーは各項目の下。文言は ？Q22・？Q68 | ラベルは欄の上、欄は幅 100%（U-6） | F-1、F-3、U-2、U-6、V-5 |
+| `app/views/admin/daily_menus/_form.html.erb` | 提供日、弁当（選択肢に非販売の弁当を出すかは ？Q73）、提供数上限、送信ボタン ？Q68 | エラーは各項目の下。文言は 既定・？Q68 | ラベルは欄の上、欄は幅 100%（U-6） | F-1、F-3、U-2、U-6、V-5 |
 
 使う共通 partial・CSS の部品（ベースで作ったもの）：`application/_field_errors`（V-5）、`application/_flash`（FL-4）、`.field`（U-6）、`.button`（U-2）、`.button-danger`（F-5）
 
@@ -100,7 +100,7 @@ end
 
 - system spec の「正常」は、必ず1行以上書く
 - 「異常値」「境界」は、自分で実装した部分（カスタムバリデーション、scope、モデルのメソッド、ヘルパー）に書く
-- Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）は、既定では書かない。業務上とくに重要で、テストすると決めたものだけ行を書く（？Q30）
+- Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）は、既定では書かない。業務上とくに重要で、テストすると決めたものだけ行を書く（今回は無い）
 - 本人のものだけを扱う機能は、「権限」（他人の ID）を必ず1行書く
 
 | 種類 | ファイル | 区分 | ケース（何を入れると、何が起きるか） |
@@ -113,7 +113,7 @@ end
 | system | `spec/system/admin/daily_menus_spec.rb` | 正常 | 注文が無い献立を削除すると、一覧から消え、ほかの献立は残ること |
 | system | `spec/system/admin/daily_menus_spec.rb` | 異常値 | 同じ提供日に同じ弁当タイプの献立を登録すると、登録されず、？Q68（同じ弁当タイプが登録済みのときの文言）が出ること |
 | system | `spec/system/admin/daily_menus_spec.rb` | 異常値 | キャンセル済みの注文だけがある献立も、削除されず、？Q68（削除できないときの文言）が出ること |
-| system | `spec/system/admin/daily_menus_spec.rb` | 権限 | ログインせずに一覧を開くと、？Q24（移動先と文言）になること |
+| system | `spec/system/admin/daily_menus_spec.rb` | 権限 | ログインせずに一覧を開くと、管理者のログイン画面（`/admin/session/new`）に移り、「ログインしてください」が出ること |
 
 ## 6. 触るファイル
 

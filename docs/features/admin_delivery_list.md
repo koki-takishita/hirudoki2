@@ -1,4 +1,4 @@
-# 管理：製造・配達リスト（admin_delivery_list ？Q1（英語名は仮））
+# 管理：製造・配達リスト（admin_delivery_list）
 
 - 仕様書の節：2-6
 - 状態：下書き
@@ -14,13 +14,14 @@
 
 | メソッドと URL | コントローラー#アクション | ログイン | パターン |
 |---|---|---|---|
-| `GET ？Q16（製造・配達リストの URL）` | `？Q16（コントローラー名）#？Q16（index か show か）` | 管理者 | B-1 |
+| `GET /admin/delivery_list`（`GET /admin` も同じ画面） | `Admin::DeliveryListsController#show` | 管理者 | B-1 |
 
 `config/routes.rb` に書く行（ベースで書き済みなら「ベースで作成済み」）：
 
 ```ruby
 namespace :admin do
-  # ？Q16
+  root "delivery_lists#show"
+  resource :delivery_list, only: %i[show]
 end
 ```
 
@@ -28,9 +29,9 @@ end
 
 | コントローラー（ファイル） | アクション（7つのどれか） | やること（呼ぶモデルのメソッド、成功時の移動先と flash、失敗時の表示） | パターン |
 |---|---|---|---|
-| `？Q16（コントローラー名から決まる）` | ？Q16（index か show か） | 指定した日付が提供日の注文（キャンセル済みを除く）から、弁当ごとの合計個数と、注文ごとの一覧を出す。日付の指定が無いときの日付は ？Q82。並び順は ？Q82 | L-2、L-3、L-6、M-5 |
+| `app/controllers/admin/delivery_lists_controller.rb` | show | 指定した日付が提供日の注文（キャンセル済みを除く）から、弁当ごとの合計個数と、注文ごとの一覧を出す。日付の指定が無いときの日付は ？Q82。並び順は ？Q82 | L-2、L-3、L-6、M-5 |
 
-受け取るパラメータ（`params.expect` に書くもの）：なし（日付は GET の `params`。名前は ？Q16）
+受け取るパラメータ（`params.expect` に書くもの）：なし（日付は GET の `params`。名前は `served_on`）
 
 ## 3. model
 
@@ -74,7 +75,7 @@ end
 
 | 画面（ファイル） | 出すもの（項目・ボタン・リンク・文言。上から順） | 空のとき・エラーのときの表示 | SP 幅での形 | パターン |
 |---|---|---|---|---|
-| `？Q16（コントローラー名から決まる view）` | 見出し ？Q81、日付の指定フォーム（日付、表示ボタン ？Q81）、製造用：弁当ごとの合計個数（弁当名・合計個数）、配達用：注文ごとの一覧（配達エリア・配達先住所・電話番号・弁当名・個数） | その日の注文が0件：？Q81。日付でない文字：該当なしとして同じ表示 | ？Q82（U-3 か U-4 か決まらない） | L-2、L-5、U-5、LY-5、LY-6、？Q82 |
+| `app/views/admin/delivery_lists/show.html.erb` | 見出し ？Q81、日付の指定フォーム（日付、表示ボタン ？Q81）、製造用：弁当ごとの合計個数（弁当名・合計個数）、配達用：注文ごとの一覧（配達エリア・配達先住所・電話番号・弁当名・個数） | その日の注文が0件：？Q81。日付でない文字：該当なしとして同じ表示 | ？Q82（U-3 か U-4 か決まらない） | L-2、L-5、U-5、LY-5、LY-6、？Q82 |
 
 使う共通 partial・CSS の部品（ベースで作ったもの）：`.field`（U-6）、`.button`（U-2）
 
@@ -84,7 +85,7 @@ end
 
 - system spec の「正常」は、必ず1行以上書く
 - 「異常値」「境界」は、自分で実装した部分（カスタムバリデーション、scope、モデルのメソッド、ヘルパー）に書く
-- Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）は、既定では書かない。業務上とくに重要で、テストすると決めたものだけ行を書く（？Q30）
+- Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）は、既定では書かない。業務上とくに重要で、テストすると決めたものだけ行を書く（今回は無い）
 - 本人のものだけを扱う機能は、「権限」（他人の ID）を必ず1行書く
 
 | 種類 | ファイル | 区分 | ケース（何を入れると、何が起きるか） |
@@ -93,10 +94,10 @@ end
 | model | `spec/models/order_spec.rb` | 異常値 | 日付に日付でない文字を渡すと、該当なしになること（例外にならない） |
 | model | `spec/models/order_spec.rb` | 正常 | 注文済・受取済の注文は返り、キャンセル済みの注文は返らないこと |
 | model | `spec/models/order_spec.rb` | 正常 | 同じ弁当への注文が2個と3個のとき、その弁当の合計個数は5であること |
-| system | `？Q16（コントローラー名から決まる system spec）` | 正常 | 日付を指定すると、弁当ごとの合計個数が出ること |
-| system | `？Q16（コントローラー名から決まる system spec）` | 正常 | 日付を指定すると、注文ごとに配達エリア・配達先住所・電話番号・弁当名・個数が出て、キャンセル済みの注文は出ないこと |
-| system | `？Q16（コントローラー名から決まる system spec）` | 異常値 | URL の日付に日付でない文字を入れて開くと、エラーにならず、？Q81（0件のときの文言）が出ること |
-| system | `？Q16（コントローラー名から決まる system spec）` | 権限 | ログインせずに開くと、？Q24（移動先と文言）になること |
+| system | `spec/system/admin/delivery_lists_spec.rb` | 正常 | 日付を指定すると、弁当ごとの合計個数が出ること |
+| system | `spec/system/admin/delivery_lists_spec.rb` | 正常 | 日付を指定すると、注文ごとに配達エリア・配達先住所・電話番号・弁当名・個数が出て、キャンセル済みの注文は出ないこと |
+| system | `spec/system/admin/delivery_lists_spec.rb` | 異常値 | URL の日付に日付でない文字を入れて開くと、エラーにならず、？Q81（0件のときの文言）が出ること |
+| system | `spec/system/admin/delivery_lists_spec.rb` | 権限 | ログインせずに開くと、管理者のログイン画面（`/admin/session/new`）に移り、「ログインしてください」が出ること |
 
 ## 6. 触るファイル
 
@@ -104,11 +105,11 @@ end
 
 | ファイル | 新規 ／ 変更 |
 |---|---|
-| `？Q16（コントローラーと view）` | 新規 |
+| `app/controllers/admin/delivery_lists_controller.rb`、`app/views/admin/delivery_lists/show.html.erb` | 新規 |
 | `app/models/order.rb` | 変更 |
 | `app/assets/stylesheets/components/？Q82（部品の名前）.css` | 新規 |
 | `spec/models/order_spec.rb` | 変更 |
-| `？Q16（コントローラー名から決まる system spec）` | 新規 |
+| `spec/system/admin/delivery_lists_spec.rb` | 新規 |
 
 ## 7. 依存する機能
 

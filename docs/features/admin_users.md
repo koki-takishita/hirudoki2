@@ -1,4 +1,4 @@
-# 管理：利用者管理（admin_users ？Q1（英語名は仮））
+# 管理：利用者管理（admin_users）
 
 - 仕様書の節：2-7、3-6
 - 状態：下書き
@@ -30,7 +30,7 @@ end
 
 | コントローラー（ファイル） | アクション（7つのどれか） | やること（呼ぶモデルのメソッド、成功時の移動先と flash、失敗時の表示） | パターン |
 |---|---|---|---|
-| `app/controllers/admin/users_controller.rb` | index | 登録済みの `User` を出す。並び順は ？Q85。ページ送りは ？Q23 | L-1 |
+| `app/controllers/admin/users_controller.rb` | index | 登録済みの `User` を出す。並び順は ？Q85。ページ送りは 20件（L-4） | L-1 |
 | `app/controllers/admin/users_controller.rb` | show | `User.find`。指定した月の請求金額を出す。月の指定が無いとき・不正なときは ？Q86 | B-4、L-3 |
 
 受け取るパラメータ（`params.expect` に書くもの）：なし（月は GET の `params`。名前と形式は ？Q86）
@@ -86,7 +86,7 @@ end
 
 - system spec の「正常」は、必ず1行以上書く
 - 「異常値」「境界」は、自分で実装した部分（カスタムバリデーション、scope、モデルのメソッド、ヘルパー）に書く
-- Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）は、既定では書かない。業務上とくに重要で、テストすると決めたものだけ行を書く（？Q30）
+- Rails 標準のバリデーションだけの項目（必須・長さ・範囲・一意）は、既定では書かない。業務上とくに重要で、テストすると決めたものだけ行を書く（今回は無い）
 - 本人のものだけを扱う機能は、「権限」（他人の ID）を必ず1行書く
 
 | 種類 | ファイル | 区分 | ケース（何を入れると、何が起きるか） |
@@ -100,7 +100,7 @@ end
 | system | `spec/system/admin/users_spec.rb` | 正常 | 登録済みの利用者が、一覧に出ること（確かめる項目は ？Q85） |
 | system | `spec/system/admin/users_spec.rb` | 正常 | 一覧から参照を開き、月を指定すると、その月の請求金額が出ること |
 | system | `spec/system/admin/users_spec.rb` | 異常値 | URL の月に不正な文字を入れて開いたとき：？Q86 |
-| system | `spec/system/admin/users_spec.rb` | 権限 | ログインせずに一覧を開くと、？Q24（移動先と文言）になること |
+| system | `spec/system/admin/users_spec.rb` | 権限 | ログインせずに一覧を開くと、管理者のログイン画面（`/admin/session/new`）に移り、「ログインしてください」が出ること |
 
 ## 6. 触るファイル
 

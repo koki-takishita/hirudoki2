@@ -1,0 +1,13 @@
+<%# locals: (total_pages:) %>
+<% current_page = ApplicationRecord.page_number(params[:page]) %>
+<% if total_pages > 1 %>
+  <nav class="pagination" aria-label="ページ送り">
+    <% if current_page > 1 %>
+      <%= link_to "前へ", url_for(request.query_parameters.merge(page: current_page - 1)), class: "pagination-link" %>
+    <% end %>
+    <span class="pagination-current"><%= current_page %> / <%= total_pages %></span>
+    <% if current_page < total_pages %>
+      <%= link_to "次へ", url_for(request.query_parameters.merge(page: current_page + 1)), class: "pagination-link" %>
+    <% end %>
+  </nav>
+<% end %>

@@ -1,0 +1,8 @@
+<% messages = record.errors.full_messages_for(attribute) %>
+<% if messages.any? %>
+  <div class="field-errors">
+    <% messages.each do |message| %>
+      <p class="field-error"><%= message %></p>
+    <% end %>
+  </div>
+<% end %>

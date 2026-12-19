@@ -1,0 +1,29 @@
+:root {
+  /* 色 */
+  --color-accent: #1864ab;
+  --color-on-accent: #fff;
+  --color-text: #222;
+  --color-muted: #6b6b6b;
+  --color-border: #e5e5e5;
+  --color-bg: #fff;
+  --color-bg-sub: #f6f5f3;
+  --color-danger: #c92a2a;
+  --color-danger-bg: #fff5f5;
+  --color-success: #237032;
+  --color-success-bg: #ebfbee;
+
+  /* 余白（4px 刻み） */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* 角丸 */
+  --radius: 8px;
+  --radius-small: 4px;
+
+  /* 文字 */
+  --font: -apple-system, blinkmacsystemfont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+}

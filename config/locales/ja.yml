@@ -1,0 +1,90 @@
+ja:
+  activerecord:
+    models:
+      user: 利用者
+      admin: 管理者
+      bento: 弁当
+      delivery_area: 配達エリア
+      daily_menu: 日別献立
+      order: 注文
+      subscription: 定期注文設定
+      review: 評価
+    attributes:
+      user:
+        name: 氏名
+        email: メールアドレス
+        password: パスワード
+        password_confirmation: パスワード（確認）
+        phone_number: 電話番号
+      admin:
+        name: 氏名
+        email: メールアドレス
+        password: パスワード
+      bento:
+        name: 弁当名
+        description: 説明
+        bento_type: 弁当タイプ
+        price: 価格
+        on_sale: 販売フラグ
+        display_order: 表示順
+        image: 画像
+      bento/bento_type:
+        japanese: 和食
+        western: 洋食
+        chinese: 中華
+        healthy: ヘルシー
+      delivery_area:
+        name: エリア名
+        postal_code: 郵便番号
+        active: 有効フラグ
+      daily_menu:
+        served_on: 提供日
+        bento: 弁当
+        bento_id: 弁当
+        capacity: 提供数上限
+      order:
+        user: 利用者
+        user_id: 利用者
+        daily_menu: 日別献立
+        daily_menu_id: 日別献立
+        quantity: 個数
+        delivery_area: 配達エリア
+        delivery_area_id: 配達エリア
+        delivery_address: 配達先住所
+        unit_price: 単価
+        unit_discount: 割引単価
+        total_price: 合計金額
+        status: ステータス
+        subscription: 生成元の定期注文設定
+        subscription_id: 生成元の定期注文設定
+      order/status:
+        ordered: 注文済
+        received: 受取済
+        canceled: キャンセル済
+      subscription:
+        user: 利用者
+        user_id: 利用者
+        day_of_week: 曜日
+        bento_type: 弁当タイプ
+        quantity: 個数
+        delivery_area: 配達エリア
+        delivery_area_id: 配達エリア
+        delivery_address: 配達先住所
+        active: 有効フラグ
+      subscription/bento_type:
+        japanese: 和食
+        western: 洋食
+        chinese: 中華
+        healthy: ヘルシー
+      review:
+        order: 注文
+        order_id: 注文
+        rating: 評価
+        comment: コメント
+    errors:
+      models:
+        bento:
+          attributes:
+            image:
+              content_type: は JPEG・PNG・WebP のいずれかにしてください
+              too_large: は 15MB 以下にしてください

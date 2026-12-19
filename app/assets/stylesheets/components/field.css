@@ -1,0 +1,5 @@
+.field { display: grid; gap: var(--space-1); }
+.field input, .field select, .field textarea { width: 100%; min-height: 44px; font-size: 16px; }
+
+.field-errors { display: grid; gap: var(--space-1); }
+.field-error { margin: 0; color: var(--color-danger); }
