@@ -1,7 +1,7 @@
 # 管理者ログイン（admin_login）
 
 - 仕様書の節：1-0、4（管理者）、5
-- 状態：下書き
+- 状態：実装済み（2026/12/19）
 - この機能を作るか：作る
 - ログアウト（`destroy`）：作る。文言は「ログアウト」。画面の左下に置く（PC はサイドバー、SP はハンバーガーメニュー）。ログアウト後は管理者のログイン画面へ、flash は「ログアウトしました」
 - 管理者の画面のトップに出す画面：製造・配達リスト
@@ -34,7 +34,7 @@ end
 | コントローラー（ファイル） | アクション（7つのどれか） | やること（呼ぶモデルのメソッド、成功時の移動先と flash、失敗時の表示） | パターン |
 |---|---|---|---|
 | `app/controllers/admin/sessions_controller.rb` | new | ログインのフォームを出す | B-13、B-8 |
-| `app/controllers/admin/sessions_controller.rb` | create | `Admin.authenticate_by` で確かめる。成功：`reset_session` して `session[:admin_id]` に入れ、？Q35（移動先）へ、flash は ？Q35。失敗：`flash.now[:alert]` に ？Q35（同じ文言）、new を 422 で描く | B-13、B-9 |
+| `app/controllers/admin/sessions_controller.rb` | create | `Admin.authenticate_by` で確かめる。成功：`reset_session` して `session[:admin_id]` に入れ、製造・配達リスト（`/admin`）へ、flash は「ログインしました」。失敗：`flash.now[:alert]` に「メールアドレスまたはパスワードが違います」（メールアドレスとパスワードのどちらが違っても同じ文言）、new を 422 で描く | B-13、B-9 |
 | `app/controllers/admin/sessions_controller.rb` | destroy | `reset_session`。管理者のログイン画面へ、flash は「ログアウトしました」 | B-13 |
 
 受け取るパラメータ（`params.expect` に書くもの）：`params[:email]`・`params[:password]`（B-13）
@@ -81,9 +81,9 @@ end
 
 | 画面（ファイル） | 出すもの（項目・ボタン・リンク・文言。上から順） | 空のとき・エラーのときの表示 | SP 幅での形 | パターン |
 |---|---|---|---|---|
-| `app/views/admin/sessions/new.html.erb` | 見出し ？Q35、メールアドレス、パスワード、ログインボタン ？Q35。モデルの無いフォームの書き方は ？Q34 | ログイン失敗：flash の alert（FL-4） | ラベルは欄の上、欄は幅 100%（U-6） | B-13、F-3、U-2、U-6、LY-5、LY-6 |
+| `app/views/admin/sessions/new.html.erb` | ページのタイトルは「管理者ログイン」。画面の中央に白いカード（`.admin-login`）を置き、その中に上から、見出し（`h1`）「ひるどき 管理」（「管理」は小さい灰色の文字）、メールアドレス、パスワード、ログインボタン「ログイン」。フォームは利用者ログインと同じ書き方（Q34）で、送り先は `admin_session_path`。フォームの下の導線は置かない。サイドバーは出さない | ログイン失敗：flash の alert（FL-4） | ラベルは欄の上、欄は幅 100%（U-6） | B-13、F-3、U-2、U-6、LY-5、LY-6 |
 
-使う共通 partial・CSS の部品（ベースで作ったもの）：`application/_flash`（FL-4）、`application/_password_field`（目のマークで表示を切り替えるパスワード欄。U-15）、`.field`（U-6）、`.button`（U-2）
+使う共通 partial・CSS の部品（ベースで作ったもの）：`application/_flash`（FL-4）、`application/_password_field`（目のマークで表示を切り替えるパスワード欄。U-15）、`.field`（U-6）、`.button`（U-2）、`.admin-login`（ログイン画面のカード。ベース）
 
 ## 5. rspec
 
@@ -96,11 +96,12 @@ end
 
 | 種類 | ファイル | 区分 | ケース（何を入れると、何が起きるか） |
 |---|---|---|---|
-| system | `spec/system/admin/sessions_spec.rb` | 正常 | 管理者のメールアドレスとパスワードでログインすると、？Q35（移動先）に移ること |
-| system | `spec/system/admin/sessions_spec.rb` | 異常値 | パスワードが違うと、ログインできず、？Q35（失敗の文言）が出ること |
-| system | `spec/system/admin/sessions_spec.rb` | 権限 | 利用者のメールアドレスとパスワードでは、管理者としてログインできないこと |
-| system | `spec/system/admin/sessions_spec.rb` | 権限 | ログインせずに管理者の画面を開くと、管理者のログイン画面（`/admin/session/new`）に移り、「ログインしてください」が出ること |
-| system | `spec/system/admin/sessions_spec.rb` | 権限 | 利用者としてログインしていても、管理者の画面を開くと、管理者のログイン画面（`/admin/session/new`）に移り、「ログインしてください」が出ること |
+| system | `spec/system/admin/sessions_spec.rb` | 正常 | 管理者のメールアドレスとパスワードでログインすると、製造・配達リスト（`/admin`）に移り、「ログインしました」が出ること |
+| system | `spec/system/admin/sessions_spec.rb` | 正常 | ログインしてからメニューの「ログアウト」を押すと、管理者のログイン画面に移り、「ログアウトしました」が出ること |
+| system | `spec/system/admin/sessions_spec.rb` | 異常値 | パスワードが違うと、ログインできず、「メールアドレスまたはパスワードが違います」が出ること |
+| system | `spec/system/admin/sessions_spec.rb` | 権限 | 利用者のメールアドレスとパスワードでは、管理者としてログインできず、「メールアドレスまたはパスワードが違います」が出ること |
+| system | `spec/system/admin/sessions_spec.rb` | 権限 | ログインせずに管理者の画面（製造・配達リスト `/admin`）を開くと、管理者のログイン画面（`/admin/session/new`）に移り、「ログインしてください」が出ること |
+| system | `spec/system/admin/sessions_spec.rb` | 権限 | 利用者としてログインしていても、管理者の画面（製造・配達リスト `/admin`）を開くと、管理者のログイン画面（`/admin/session/new`）に移り、「ログインしてください」が出ること |
 
 ## 6. 触るファイル
 

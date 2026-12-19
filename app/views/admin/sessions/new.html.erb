@@ -1,0 +1,17 @@
+<% content_for :title, "管理者ログイン" %>
+
+<div class="admin-login">
+  <h1 class="admin-login-title">ひるどき <span class="admin-brand-sub">管理</span></h1>
+
+  <%= form_with url: admin_session_path, class: "form-box" do |form| %>
+    <div class="field">
+      <%= form.label :email, "メールアドレス" %>
+      <%= form.email_field :email, value: params[:email], required: true, autocomplete: "email" %>
+    </div>
+    <div class="field">
+      <%= form.label :password, "パスワード" %>
+      <%= render "password_field", form: form, autocomplete: "current-password" %>
+    </div>
+    <%= form.submit "ログイン", class: "button" %>
+  <% end %>
+</div>
