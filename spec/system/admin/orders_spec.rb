@@ -5,7 +5,7 @@ RSpec.describe "管理：注文の管理" do
     create(:order, user: create(:user, name: "山田太郎"),
                    daily_menu: create(:daily_menu, bento: create(:bento, name: "鮭の塩焼き弁当")))
     create(:order, user: create(:user, name: "佐藤花子"),
-                   daily_menu: create(:daily_menu, bento: create(:bento, name: "ハンバーグ弁当")))
+                   daily_menu: create(:daily_menu, bento: create(:bento, name: "ハンバーグ弁当", bento_type: "western")))
     create(:admin, email: "admin@example.com", password: "password123")
     visit new_admin_session_path
     fill_in "メールアドレス", with: "admin@example.com"

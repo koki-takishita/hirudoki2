@@ -1,0 +1,39 @@
+<% content_for :title, "日別献立" %>
+
+<div class="admin-head">
+  <h1>日別献立</h1>
+  <%= link_to "＋ 献立を登録する", new_admin_daily_menu_path, class: "button-compact button-compact-primary" %>
+</div>
+
+<% if @daily_menus.any? %>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th><%= DailyMenu.human_attribute_name(:served_on) %></th>
+          <th><%= DailyMenu.human_attribute_name(:bento) %></th>
+          <th><%= Bento.human_attribute_name(:bento_type) %></th>
+          <th class="data-table-number"><%= DailyMenu.human_attribute_name(:capacity) %></th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @daily_menus.each do |daily_menu| %>
+          <tr data-test-id="<%= dom_id(daily_menu) %>">
+            <td class="data-table-nowrap"><%= link_to l(daily_menu.served_on, format: :long), edit_admin_daily_menu_path(daily_menu) %></td>
+            <td><%= daily_menu.bento.name %></td>
+            <td class="data-table-nowrap"><%= Bento.human_attribute_name("bento_type.#{daily_menu.bento.bento_type}") %></td>
+            <td class="data-table-number"><%= daily_menu.capacity %></td>
+            <td>
+              <%= button_to "削除", admin_daily_menu_path(daily_menu), method: :delete,
+                    class: "link-danger", form: { data: { turbo_confirm: "この献立を削除しますか？" } } %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <%= render "pagination", total_pages: @total_pages %>
+<% else %>
+  <p class="empty-note">献立はまだありません</p>
+<% end %>

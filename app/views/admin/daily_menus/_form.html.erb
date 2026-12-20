@@ -1,0 +1,21 @@
+<%= form_with model: [:admin, daily_menu], class: "admin-form" do |form| %>
+  <div class="field">
+    <%= form.label :served_on %>
+    <%= form.date_field :served_on, required: true %>
+    <%= render "field_errors", record: daily_menu, attribute: :served_on %>
+  </div>
+  <div class="field">
+    <%= form.label :bento_id %>
+    <%= form.collection_select :bento_id, daily_menu.selectable_bentos, :id,
+          ->(bento) { "#{bento.name}（#{Bento.human_attribute_name("bento_type.#{bento.bento_type}")}#{"・非販売" unless bento.on_sale?}）" },
+          { prompt: "選択してください" }, required: true %>
+    <p class="field-hint">同じ提供日に、同じ弁当タイプの献立は1件まで登録できます</p>
+    <%= render "field_errors", record: daily_menu, attribute: :bento %>
+  </div>
+  <div class="field">
+    <%= form.label :capacity %>
+    <%= form.number_field :capacity, required: true, min: 0, max: 999, step: 1 %>
+    <%= render "field_errors", record: daily_menu, attribute: :capacity %>
+  </div>
+  <%= form.submit "保存する", class: "button-compact button-compact-primary" %>
+<% end %>

@@ -44,6 +44,7 @@ ja:
         bento: 弁当
         bento_id: 弁当
         capacity: 提供数上限
+        orders: 注文
       order:
         user: 利用者
         user_id: 利用者
@@ -90,3 +91,8 @@ ja:
             image:
               content_type: は JPEG・PNG・WebP のいずれかにしてください
               too_large: は 15MB 以下にしてください
+        daily_menu:
+          attributes:
+            bento:
+              bento_type_taken: と同じ弁当タイプの献立が、この提供日に登録済みです
+              not_on_sale: は販売中のものを選んでください
