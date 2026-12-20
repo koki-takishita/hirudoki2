@@ -34,7 +34,7 @@ RSpec.describe "管理：注文の管理" do
     click_link "鮭の塩焼き弁当"
 
     expect(page).to have_text("注文の詳細").and have_text("山田太郎").and have_text("鮭の塩焼き弁当")
-      .and have_text("神南1-2-3 サンプルビル5F").and have_text("¥1,296")
+      .and have_text("神南1-2-3 サンプルビル5F").and have_text("1,296円")
   end
 
   it "注文済の注文を受取済に変えると、「ステータスを変更しました」が出て、ステータスが受取済と出ること" do

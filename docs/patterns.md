@@ -948,7 +948,7 @@ end
 ### B-7【提案】日付・金額の表示
 
 - ケース：日付・時刻・金額を画面に出す
-- 書き方：日付は `l(order.held_on, format: :long)`（書式は `ja.yml`）。金額は `number_to_currency(order.total, unit: "¥", precision: 0)`
+- 書き方：日付は `l(order.held_on, format: :long)`（書式は `ja.yml`）。金額は `number_to_currency(order.total, precision: 0)`（「1,296円」の形。`unit: "¥"` を付けると、日本語の既定の書式では「1,296¥」と出る）
 - 理由：書式が1か所で決まり、画面ごとにぶれない
 - 他の案：`strftime` を画面ごとに書く → 書式が散らばる
 

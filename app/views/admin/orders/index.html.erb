@@ -37,7 +37,7 @@
               <% end %>
             </td>
             <td class="data-table-number"><%= order.quantity %></td>
-            <td class="data-table-number"><%= number_to_currency(order.total_price, unit: "¥", precision: 0, format: "%u%n") %></td>
+            <td class="data-table-number"><%= number_to_currency(order.total_price, precision: 0) %></td>
             <td>
               <span class="<%= class_names("status-badge", "status-badge-ordered": order.ordered?, "status-badge-received": order.received?, "status-badge-canceled": order.canceled?) %>">
                 <%= order_status_text(order) %>

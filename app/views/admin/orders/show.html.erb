@@ -45,19 +45,19 @@
   </div>
   <div>
     <dt>単価（税抜）</dt>
-    <dd><%= number_to_currency(@order.unit_price, unit: "¥", precision: 0, format: "%u%n") %></dd>
+    <dd><%= number_to_currency(@order.unit_price, precision: 0) %></dd>
   </div>
   <div>
     <dt>割引額（1個あたり）</dt>
-    <dd><%= number_to_currency(@order.unit_discount, unit: "¥", precision: 0, format: "%u%n") %></dd>
+    <dd><%= number_to_currency(@order.unit_discount, precision: 0) %></dd>
   </div>
   <div class="detail-list-total">
     <dt>合計（税込）</dt>
-    <dd><%= number_to_currency(@order.total_price, unit: "¥", precision: 0, format: "%u%n") %></dd>
+    <dd><%= number_to_currency(@order.total_price, precision: 0) %></dd>
   </div>
 </dl>
 
-<%= form_with model: [:admin, @order], class: "admin-form", data: { turbo_confirm: "ステータスを変更します。よろしいですか？" } do |form| %>
+<%= form_with model: [:admin, @order], class: "inline-form", data: { turbo_confirm: "ステータスを変更します。よろしいですか？" } do |form| %>
   <div class="field">
     <%= form.label :status, "ステータスを変更する" %>
     <%= form.select :status, order_status_options %>

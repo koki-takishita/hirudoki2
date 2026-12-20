@@ -78,10 +78,10 @@ end
 | 画面（ファイル） | 出すもの（項目・ボタン・リンク・文言。上から順） | 空のとき・エラーのときの表示 | SP 幅での形 | パターン |
 |---|---|---|---|---|
 | `app/views/admin/orders/index.html.erb` | 見出し「注文」、絞り込み（欄「提供日」（date。パラメータは `served_on`）、ボタン「絞り込む」）、注文の一覧（表）。列は 提供日、利用者（氏名）、弁当（弁当名。詳細へのリンク。定期注文から生成された注文には「定期」の印）、個数、合計（税込）、ステータス（バッジ）。「操作」の列と「詳細」リンクは作らない（U-13）。その下にページ送り | 0件：「注文はありません」 | 表のまま横にスクロール（U-4） | L-2、L-4、L-5、U-4、U-5、U-7、U-13、B-7、LY-5、LY-6 |
-| `app/views/admin/orders/show.html.erb` | 「‹ 注文の一覧へ」のリンク（`.admin-back`）、見出し「注文の詳細」、注文の内容（`.detail-list.admin-detail`）：ステータス（バッジ）、利用者「氏名（電話番号）」、種類（手動注文／定期注文）、弁当、提供日、個数「2個」、配達エリア「エリア名（郵便番号）」、配達先住所、単価（税抜）、割引額（1個あたり）、合計（税込）。小計と消費税は出さない。ステータスの変更のフォーム（`.admin-form`）：ラベル「ステータスを変更する」の選択、ボタン「変更する」（`turbo_confirm`「ステータスを変更します。よろしいですか？」） | 変更に失敗：選択の下に `application/_field_errors` | 明細の下にフォームを縦に並べる（PC 幅も同じ） | U-5、U-6、U-7、V-5、F-5、B-7、LY-5 |
+| `app/views/admin/orders/show.html.erb` | 「‹ 注文の一覧へ」のリンク（`.admin-back`）、見出し「注文の詳細」、注文の内容（`.detail-list.admin-detail`）：ステータス（バッジ）、利用者「氏名（電話番号）」、種類（手動注文／定期注文）、弁当、提供日、個数「2個」、配達エリア「エリア名（郵便番号）」、配達先住所、単価（税抜）、割引額（1個あたり）、合計（税込）。小計と消費税は出さない。ステータスの変更のフォーム（`.inline-form`）：ラベル「ステータスを変更する」の選択、ボタン「変更する」（`turbo_confirm`「ステータスを変更します。よろしいですか？」） | 変更に失敗：選択の下に `application/_field_errors` | 明細の下にフォームを縦に並べる（PC 幅も同じ） | U-5、U-6、U-7、V-5、F-5、B-7、LY-5 |
 
 \1
-- 金額は `number_to_currency(金額, unit: "¥", precision: 0, format: "%u%n")`（B-7 に `format` を足す。日本語の既定の書式だと「1,296¥」と出るため）
+- 金額は `number_to_currency(金額, precision: 0)`（B-7。「1,296円」の形。「¥」は付けない）
 - 種類（手動注文／定期注文）は、ERB の三項演算子で出し分ける（2通りだけなので、ヘルパーを作らない）
 
 デザイン（見た目と「？」の文言の元。出すものは上の表が決め、表に無い要素は作らずに止まる。クラス名の読み替えは `docs/base.md` の 8-2）：`docs/design/admin-orders.dc.html`、`docs/design/admin-order.dc.html`、`docs/design/admin-m-orders.dc.html`、`docs/design/admin-m-order.dc.html`
@@ -117,6 +117,7 @@ system spec のログインは、example ごとに書き、ログイン後の待
 |---|---|
 | `app/controllers/admin/orders_controller.rb` | 新規 |
 | `app/views/admin/orders/`（index・show） | 新規 |
+| `app/assets/stylesheets/components/inline_form.css`（`.inline-form`。ステータスの変更のフォーム。768px 以上はセレクト 240px とボタンを横に、SP は縦に並べて幅いっぱい） | 新規 |
 | `app/models/order.rb` | 変更（scope `served_on`） |
 | `app/helpers/orders_helper.rb` | 新規 |
 | `spec/models/order_spec.rb` | 新規（orders も新規で作るので、マージのときに合わせる） |

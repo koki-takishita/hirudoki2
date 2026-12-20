@@ -1,0 +1,9 @@
+/* 欄とボタンを横に並べる短いフォーム（デザインの admin-form is-inline）。SP は縦に並べ、幅いっぱい */
+.inline-form { display: grid; gap: var(--space-4); }
+.inline-form .button-compact { width: 100%; }
+
+@media (width >= 768px) {
+  .inline-form { display: flex; align-items: flex-end; gap: var(--space-3); }
+  .inline-form .field { flex: 0 0 240px; }
+  .inline-form .button-compact { width: auto; }
+}
