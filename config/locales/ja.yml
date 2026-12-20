@@ -28,6 +28,7 @@ ja:
         on_sale: 販売フラグ
         display_order: 表示順
         image: 画像
+        daily_menus: 日別献立
       bento/bento_type:
         japanese: 和食
         western: 洋食

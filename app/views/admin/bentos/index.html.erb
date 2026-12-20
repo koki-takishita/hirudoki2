@@ -1,0 +1,59 @@
+<% content_for :title, "弁当" %>
+
+<div class="admin-head">
+  <h1>弁当</h1>
+  <%= link_to "＋ 弁当を登録する", new_admin_bento_path, class: "button-compact button-compact-primary" %>
+</div>
+
+<% if @bentos.any? %>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>画像</th>
+          <th>弁当名</th>
+          <th>弁当タイプ</th>
+          <th class="data-table-number">価格（税抜）</th>
+          <th>販売</th>
+          <th class="data-table-number">表示順</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @bentos.each do |bento| %>
+          <tr data-test-id="<%= dom_id(bento) %>">
+            <td>
+              <span class="thumb">
+                <% if bento.image.attached? %>
+                  <%= image_tag bento.image.variant(:thumb), alt: "#{bento.name}の画像" %>
+                <% else %>
+                  <%= render "no_image" %>
+                <% end %>
+              </span>
+            </td>
+            <td><%= link_to bento.name, edit_admin_bento_path(bento) %></td>
+            <td><%= Bento.human_attribute_name("bento_type.#{bento.bento_type}") %></td>
+            <td class="data-table-number"><%= number_to_currency(bento.price, precision: 0) %></td>
+            <td>
+              <% if bento.on_sale? %>
+                <span class="status-badge status-badge-active">販売中</span>
+              <% else %>
+                <span class="status-badge status-badge-inactive">非販売</span>
+              <% end %>
+            </td>
+            <td class="data-table-number"><%= bento.display_order %></td>
+            <td>
+              <div class="data-table-actions">
+                <%= button_to "削除", admin_bento_path(bento), method: :delete, class: "link-danger",
+                      form: { data: { turbo_confirm: "「#{bento.name}」を削除します。よろしいですか？" } } %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <%= render "pagination", total_pages: @total_pages %>
+<% else %>
+  <p class="empty-note">弁当はまだありません</p>
+<% end %>
