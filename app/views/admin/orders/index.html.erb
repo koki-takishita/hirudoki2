@@ -1,0 +1,54 @@
+<% content_for :title, "注文" %>
+
+<div class="admin-head">
+  <h1>注文</h1>
+</div>
+
+<%= form_with url: admin_orders_path, method: :get, class: "admin-filter" do |form| %>
+  <div class="field">
+    <%= form.label :served_on, "提供日" %>
+    <%= form.date_field :served_on, value: params[:served_on] %>
+  </div>
+  <%= form.submit "絞り込む", name: nil, class: "button-compact" %>
+<% end %>
+
+<% if @orders.any? %>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>提供日</th>
+          <th>利用者</th>
+          <th>弁当</th>
+          <th class="data-table-number">個数</th>
+          <th class="data-table-number">合計（税込）</th>
+          <th>ステータス</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @orders.each do |order| %>
+          <tr>
+            <td class="data-table-nowrap"><%= l(order.daily_menu.served_on, format: :long) %></td>
+            <td class="data-table-nowrap"><%= order.user.name %></td>
+            <td>
+              <%= link_to order.daily_menu.bento.name, admin_order_path(order) %>
+              <% if order.subscription_id? %>
+                <span class="subscription-badge">定期</span>
+              <% end %>
+            </td>
+            <td class="data-table-number"><%= order.quantity %></td>
+            <td class="data-table-number"><%= number_to_currency(order.total_price, unit: "¥", precision: 0, format: "%u%n") %></td>
+            <td>
+              <span class="<%= class_names("status-badge", "status-badge-ordered": order.ordered?, "status-badge-received": order.received?, "status-badge-canceled": order.canceled?) %>">
+                <%= order_status_text(order) %>
+              </span>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <%= render "pagination", total_pages: @total_pages %>
+<% else %>
+  <p class="empty-note">注文はありません</p>
+<% end %>

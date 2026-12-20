@@ -1,0 +1,67 @@
+<% content_for :title, "注文の詳細" %>
+
+<%= link_to "‹ 注文の一覧へ", admin_orders_path, class: "admin-back" %>
+
+<div class="admin-head">
+  <h1>注文の詳細</h1>
+</div>
+
+<dl class="detail-list admin-detail">
+  <div>
+    <dt>ステータス</dt>
+    <dd data-test-id="order_status">
+      <span class="<%= class_names("status-badge", "status-badge-ordered": @order.ordered?, "status-badge-received": @order.received?, "status-badge-canceled": @order.canceled?) %>">
+        <%= order_status_text(@order) %>
+      </span>
+    </dd>
+  </div>
+  <div>
+    <dt>利用者</dt>
+    <dd><%= @order.user.name %>（<%= @order.user.phone_number %>）</dd>
+  </div>
+  <div>
+    <dt>種類</dt>
+    <dd><%= @order.subscription_id? ? "定期注文" : "手動注文" %></dd>
+  </div>
+  <div>
+    <dt>弁当</dt>
+    <dd><%= @order.daily_menu.bento.name %></dd>
+  </div>
+  <div>
+    <dt>提供日</dt>
+    <dd><%= l(@order.daily_menu.served_on, format: :long) %></dd>
+  </div>
+  <div>
+    <dt>個数</dt>
+    <dd><%= @order.quantity %>個</dd>
+  </div>
+  <div>
+    <dt>配達エリア</dt>
+    <dd><%= @order.delivery_area.name %>（<%= @order.delivery_area.postal_code %>）</dd>
+  </div>
+  <div>
+    <dt>配達先住所</dt>
+    <dd><%= @order.delivery_address %></dd>
+  </div>
+  <div>
+    <dt>単価（税抜）</dt>
+    <dd><%= number_to_currency(@order.unit_price, unit: "¥", precision: 0, format: "%u%n") %></dd>
+  </div>
+  <div>
+    <dt>割引額（1個あたり）</dt>
+    <dd><%= number_to_currency(@order.unit_discount, unit: "¥", precision: 0, format: "%u%n") %></dd>
+  </div>
+  <div class="detail-list-total">
+    <dt>合計（税込）</dt>
+    <dd><%= number_to_currency(@order.total_price, unit: "¥", precision: 0, format: "%u%n") %></dd>
+  </div>
+</dl>
+
+<%= form_with model: [:admin, @order], class: "admin-form", data: { turbo_confirm: "ステータスを変更します。よろしいですか？" } do |form| %>
+  <div class="field">
+    <%= form.label :status, "ステータスを変更する" %>
+    <%= form.select :status, order_status_options %>
+    <%= render "field_errors", record: @order, attribute: :status %>
+  </div>
+  <%= form.submit "変更する", class: "button-compact button-compact-primary" %>
+<% end %>
