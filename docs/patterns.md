@@ -220,7 +220,7 @@ end
 
 ```ruby
 def destroy
-  item = Item.find(params[:id])
+  item = Item.find(params.expect(:id))
   if item.destroy
     redirect_to items_path, notice: "商品を削除しました", status: :see_other
   else
@@ -240,7 +240,7 @@ end
 
 ```ruby
 def destroy
-  item = Item.find(params[:id])
+  item = Item.find(params.expect(:id))
   item.destroy!
   redirect_to items_path, notice: "商品を削除しました", status: :see_other
 end
@@ -894,8 +894,8 @@ end
 - ケース：ログイン、本人のもの、役割ごとの画面
 - 書き方：
   - `ApplicationController` で全画面をログイン必須にし、開ける画面だけ機能テンプレの指定どおりに `only:` で外す（`except:` は使わない）
-  - レコードはログイン中の人を起点に取る：`current_user.orders.find(params[:id])`（他人のものは 404）。作るときも `current_user.orders.build(...)`
-  - テーブル全体から `Item.find(params[:id])` で取ってよいのは、誰のものでもないレコードと、全体を扱う役割（管理者など）の画面だけ
+  - レコードはログイン中の人を起点に取る：`current_user.orders.find(params.expect(:id))`（他人のものは 404）。作るときも `current_user.orders.build(...)`
+  - テーブル全体から `Item.find(params.expect(:id))` で取ってよいのは、誰のものでもないレコードと、全体を扱う役割（管理者など）の画面だけ
   - 役割が複数あるとき（例：一般のユーザーと管理者）は、役割ごとに名前空間を分け（例：`Admin::`）、その名前空間の `ApplicationController` でその役割のログインを確かめる。役割と名前空間の名前は `docs/base.md` の「役割」に従う
   - CI の Brakeman で、起点の無い find を検出する（I-9）
 - 理由：付け忘れても「見られない」側に倒れる。URL やフォームの値は書き換えられるので、取るときに持ち主で絞る。1つの Controller の中で役割の分岐をすると、書き間違いが権限の漏れになる

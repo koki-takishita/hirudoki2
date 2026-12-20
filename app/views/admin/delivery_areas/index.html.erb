@@ -1,0 +1,41 @@
+<% content_for :title, "配達エリア" %>
+
+<div class="admin-head">
+  <h1>配達エリア</h1>
+  <%= link_to "＋ 配達エリアを登録する", new_admin_delivery_area_path, class: "button-compact button-compact-primary" %>
+</div>
+
+<% if @delivery_areas.any? %>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th><%= DeliveryArea.human_attribute_name(:name) %></th>
+          <th><%= DeliveryArea.human_attribute_name(:postal_code) %></th>
+          <th><%= DeliveryArea.human_attribute_name(:active) %></th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @delivery_areas.each do |delivery_area| %>
+          <tr>
+            <td class="data-table-nowrap"><%= link_to delivery_area.name, edit_admin_delivery_area_path(delivery_area) %></td>
+            <td><%= delivery_area.postal_code %></td>
+            <td>
+              <span class="<%= class_names("status-badge", "status-badge-active": delivery_area.active?, "status-badge-inactive": !delivery_area.active?) %>">
+                <%= delivery_area.active? ? "有効" : "無効" %>
+              </span>
+            </td>
+            <td class="data-table-actions">
+              <%= button_to "削除", admin_delivery_area_path(delivery_area), method: :delete,
+                    class: "link-danger", form: { data: { turbo_confirm: "「#{delivery_area.name}」を削除します。よろしいですか？" } } %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <%= render "pagination", total_pages: @total_pages %>
+<% else %>
+  <p class="empty-note">配達エリアはまだありません</p>
+<% end %>

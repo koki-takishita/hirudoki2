@@ -1,0 +1,23 @@
+<%= form_with model: [:admin, delivery_area], class: "admin-form" do |form| %>
+  <div class="field">
+    <%= form.label :name %>
+    <%= form.text_field :name, required: true, maxlength: 50 %>
+    <%= render "field_errors", record: delivery_area, attribute: :name %>
+  </div>
+  <div class="field">
+    <%= form.label :postal_code %>
+    <%= form.text_field :postal_code, required: true, maxlength: 7 %>
+    <p class="field-hint">7桁の数字を、ハイフンなしで入力してください</p>
+    <%= render "field_errors", record: delivery_area, attribute: :postal_code %>
+  </div>
+  <div class="field">
+    <span><%= DeliveryArea.human_attribute_name(:active) %></span>
+    <div class="choice">
+      <label><%= form.radio_button :active, true %><span>有効</span></label>
+      <label><%= form.radio_button :active, false %><span>無効</span></label>
+    </div>
+    <p class="field-hint">無効のエリアは、利用者の配達エリアの選択肢に表示されません</p>
+    <%= render "field_errors", record: delivery_area, attribute: :active %>
+  </div>
+  <%= form.submit "保存する", class: "button-compact button-compact-primary" %>
+<% end %>

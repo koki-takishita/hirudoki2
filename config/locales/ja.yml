@@ -37,6 +37,8 @@ ja:
         name: エリア名
         postal_code: 郵便番号
         active: 有効フラグ
+        orders: 注文
+        subscriptions: 定期注文設定
       daily_menu:
         served_on: 提供日
         bento: 弁当
