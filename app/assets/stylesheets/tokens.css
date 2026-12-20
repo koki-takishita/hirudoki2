@@ -1,33 +1,51 @@
 :root {
   /* 色 */
-  --color-accent: #b94a24;
+  --color-accent: #c9420d;
+  --color-accent-bg: #fff4ee;
   --color-on-accent: #fff;
   --color-text: #222;
+  --color-text-sub: #444;
   --color-muted: #6b6b6b;
+  --color-disabled: #aaa;
   --color-border: #e5e5e5;
+  --color-border-strong: #ccc;
   --color-bg: #fff;
   --color-bg-sub: #f6f5f3;
   --color-danger: #c92a2a;
   --color-danger-bg: #fff5f5;
-  --color-sidebar: #2b2a27;
-  --color-on-sidebar: #fff;
   --color-success: #237032;
   --color-success-bg: #ebfbee;
+  --color-info: #1864ab;
+  --color-info-bg: #e7f5ff;
+  --color-neutral-bg: #f1f3f5;
+  --color-sidebar: #2d2a26;
+  --color-on-sidebar: #fff;
+  --color-on-sidebar-muted: #ddd;
+  --color-photo: #8a7d69;
+  --color-photo-bg: #efe9df;
 
   /* 余白（4px 刻み） */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
+  --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
 
   /* 角丸 */
   --radius: 8px;
+  --radius-medium: 6px;
   --radius-small: 4px;
 
   /* 文字 */
-  --font-size-small: 14px;
-  --font-size-logo: 24px;
+  --font-size-xs: 12px;
+  --font-size-small: 13px;
+  --font-size-medium: 14px;
+  --font-size-regular: 15px;
+  --font-size-base: 16px;
+  --font-size-large: 18px;
+  --font-size-title: 20px;
+  --font-size-title-large: 22px;
   --font: -apple-system, blinkmacsystemfont, "Hiragino Sans", "Noto Sans JP", sans-serif;
 }

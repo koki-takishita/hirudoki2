@@ -1,6 +1,20 @@
-.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; width: 100%; padding: 0 var(--space-4); border: 1px solid var(--color-accent); border-radius: var(--radius); background: var(--color-accent); font: inherit; color: var(--color-on-accent); text-decoration: none; cursor: pointer; }
+/* 送信・主な操作のボタン。幅いっぱい（デザインの btn-primary） */
+.button { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-accent); border-radius: var(--radius); background: var(--color-accent); font: inherit; font-size: var(--font-size-base); font-weight: bold; color: var(--color-on-accent); text-align: center; text-decoration: none; cursor: pointer; }
+.button:disabled { border-color: var(--color-border); background: var(--color-border); color: var(--color-text-sub); cursor: default; }
+
+/* 色違い（.button と一緒に付ける）：白地の副ボタン、赤い枠の取り消し、赤地の削除 */
+.button-secondary { border-color: var(--color-border-strong); background: var(--color-bg); font-size: var(--font-size-regular); color: var(--color-text); }
+.button-danger-outline { border-color: var(--color-danger); background: var(--color-bg); font-size: var(--font-size-regular); font-weight: normal; color: var(--color-danger); }
 .button-danger { border-color: var(--color-danger); background: var(--color-danger); }
 
-@media (width >= 768px) { .button { width: auto; } }
+/* 管理者の画面の小さいボタン（デザインの admin-btn）。SP のフォーム・絞り込みの中では幅いっぱい */
+.button-compact { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: var(--space-2) var(--space-4); border: 1px solid var(--color-border-strong); border-radius: var(--radius-medium); background: var(--color-bg); font: inherit; font-size: var(--font-size-medium); font-weight: bold; color: var(--color-text); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.button-compact-primary { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-on-accent); }
+.admin-form .button-compact, .admin-filter .button-compact { width: 100%; }
 
-.form-box .button { width: 100%; min-height: 48px; font-weight: bold; }
+/* 表の中の「削除」など、文字だけの赤いボタン（デザインの admin-link-danger） */
+.link-danger { padding: 0; border: 0; background: none; font: inherit; font-weight: bold; color: var(--color-danger); text-decoration: underline; cursor: pointer; }
+
+@media (width >= 768px) {
+  .admin-form .button-compact, .admin-filter .button-compact { width: auto; justify-self: start; }
+}

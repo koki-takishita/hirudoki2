@@ -1,0 +1,4 @@
+/* 0件のときの表示（L-5）、画面の中の補足（U-11）、見出しの下の説明 */
+.empty-note { margin: var(--space-8) 0; font-size: var(--font-size-medium); text-align: center; color: var(--color-muted); }
+.page-note { margin: var(--space-2) 0 0; font-size: var(--font-size-xs); color: var(--color-muted); }
+.lead { margin: 0 0 var(--space-3); font-size: var(--font-size-small); line-height: 1.7; color: var(--color-muted); }

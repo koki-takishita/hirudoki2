@@ -92,7 +92,8 @@ end
 | `app/views/admin/daily_menus/edit.html.erb` | 見出し ？Q68、フォーム | なし | なし | LY-5 |
 | `app/views/admin/daily_menus/_form.html.erb` | 提供日、弁当（選択肢に非販売の弁当を出すかは ？Q73）、提供数上限、送信ボタン ？Q68 | エラーは各項目の下。文言は 既定・？Q68 | ラベルは欄の上、欄は幅 100%（U-6） | F-1、F-3、U-2、U-6、V-5 |
 
-使う共通 partial・CSS の部品（ベースで作ったもの）：`application/_field_errors`（V-5）、`application/_flash`（FL-4）、`.field`（U-6）、`.button`（U-2）、`.button-danger`（F-5）
+\1
+デザイン（見た目と「？」の文言の元。出すものは上の表が決め、表に無い要素は作らずに止まる。クラス名の読み替えは `docs/base.md` の 8-2）：`docs/design/admin-menus.dc.html`、`docs/design/admin-menu-form.dc.html`、`docs/design/admin-m-menus.dc.html`、`docs/design/admin-m-menu-form.dc.html`
 
 ## 5. rspec
 

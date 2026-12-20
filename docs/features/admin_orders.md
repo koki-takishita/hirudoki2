@@ -79,7 +79,8 @@ end
 | `app/views/admin/orders/index.html.erb` | 見出し ？Q79、絞り込み（置くかは ？Q80）、注文の一覧。各行に出す項目は ？Q80（仕様書に項目の記載が無い）。詳細へのリンクにする要素は ？Q80（U-13） | 0件：？Q79 | ？Q80（U-3 か U-4 か決まらない） | L-5、U-5、U-7、U-13、B-7、LY-5、LY-6、？Q80 |
 | `app/views/admin/orders/show.html.erb` | 見出し ？Q79、注文の内容。出す項目は ？Q80（仕様書に項目の記載が無い）。ステータスの変更（詳細の中にフォームを置く。ステータスの選択と変更ボタン。文言は ？Q79） | なし | ？Q80（並びがパターン集から決まらない） | U-5、U-7、B-7、LY-5、？Q80 |
 
-使う共通 partial・CSS の部品（ベースで作ったもの）：`application/_flash`（FL-4）、`.button`（U-2）
+\1
+デザイン（見た目と「？」の文言の元。出すものは上の表が決め、表に無い要素は作らずに止まる。クラス名の読み替えは `docs/base.md` の 8-2）：`docs/design/admin-orders.dc.html`、`docs/design/admin-order.dc.html`、`docs/design/admin-m-orders.dc.html`、`docs/design/admin-m-order.dc.html`
 
 ## 5. rspec
 

@@ -89,7 +89,8 @@ end
 | `app/views/admin/delivery_areas/edit.html.erb` | 見出し ？Q65、フォーム | なし | なし | LY-5 |
 | `app/views/admin/delivery_areas/_form.html.erb` | エリア名、郵便番号、有効フラグ（ラジオボタン：有効／無効）、送信ボタン ？Q65 | エラーは各項目の下。文言は 既定 | ラベルは欄の上、欄は幅 100%（U-6） | F-1、F-3、U-2、U-6、V-5 |
 
-使う共通 partial・CSS の部品（ベースで作ったもの）：`application/_field_errors`（V-5）、`application/_flash`（FL-4）、`.field`（U-6）、`.button`（U-2）、`.button-danger`（F-5）
+\1
+デザイン（見た目と「？」の文言の元。出すものは上の表が決め、表に無い要素は作らずに止まる。クラス名の読み替えは `docs/base.md` の 8-2）：`docs/design/admin-areas.dc.html`、`docs/design/admin-area-form.dc.html`、`docs/design/admin-m-areas.dc.html`、`docs/design/admin-m-area-form.dc.html`
 
 ## 5. rspec
 

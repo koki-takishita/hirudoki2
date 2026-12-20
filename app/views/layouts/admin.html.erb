@@ -17,12 +17,11 @@
 
   <body class="admin-body">
     <% if current_admin %>
-      <details class="admin-menu">
-        <summary class="admin-menu-toggle">メニュー</summary>
+      <aside class="admin-side">
+        <%= link_to admin_root_path, class: "admin-brand" do %>
+          ひるどき <span class="admin-brand-sub">管理</span>
+        <% end %>
         <nav class="admin-nav" aria-label="管理メニュー">
-          <%= link_to admin_root_path, class: "admin-brand" do %>
-            ひるどき <span class="admin-brand-sub">管理</span>
-          <% end %>
           <%= link_to "製造・配達リスト", admin_delivery_list_path,
                 class: class_names("admin-nav-link", "admin-nav-link-current": controller_name == "delivery_lists") %>
           <%= link_to "注文", admin_orders_path,
@@ -39,7 +38,7 @@
                 class: class_names("admin-nav-link", "admin-nav-link-current": controller_name == "users") %>
           <%= button_to "ログアウト", admin_session_path, method: :delete, class: "admin-nav-link admin-nav-logout" %>
         </nav>
-      </details>
+      </aside>
     <% end %>
 
     <main class="admin-main">

@@ -19,7 +19,6 @@ RSpec.describe "管理者ログイン" do
     fill_in "メールアドレス", with: "admin@example.com"
     fill_in "パスワード", with: "password123"
     click_button "ログイン"
-    find("summary", text: "メニュー").click
     click_button "ログアウト"
 
     expect(page).to have_text("ログアウトしました").and have_current_path(new_admin_session_path)

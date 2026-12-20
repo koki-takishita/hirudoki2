@@ -1,0 +1,9 @@
+/* 表（U-4。デザインの admin-table）。数字の列は data-table-number、折り返さない列は data-table-nowrap */
+.table-scroll { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-medium); }
+.data-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: var(--font-size-medium); }
+.data-table th { padding: var(--space-2) var(--space-3); background: var(--color-bg-sub); font-size: var(--font-size-xs); text-align: left; color: var(--color-muted); white-space: nowrap; }
+.data-table td { padding: var(--space-2) var(--space-3); border-top: 1px solid var(--color-border); }
+.data-table .data-table-number { text-align: right; white-space: nowrap; }
+.data-table-nowrap { white-space: nowrap; }
+.data-table td a { font-weight: bold; }
+.data-table-actions { display: flex; align-items: center; gap: var(--space-4); white-space: nowrap; }

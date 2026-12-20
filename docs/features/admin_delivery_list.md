@@ -77,7 +77,8 @@ end
 |---|---|---|---|---|
 | `app/views/admin/delivery_lists/show.html.erb` | 見出し ？Q81、日付の指定フォーム（日付、表示ボタン ？Q81）、製造用：弁当ごとの合計個数（弁当名・合計個数）、配達用：注文ごとの一覧（配達エリア・配達先住所・電話番号・弁当名・個数） | その日の注文が0件：？Q81。日付でない文字：該当なしとして同じ表示 | ？Q82（U-3 か U-4 か決まらない） | L-2、L-5、U-5、LY-5、LY-6、？Q82 |
 
-使う共通 partial・CSS の部品（ベースで作ったもの）：`.field`（U-6）、`.button`（U-2）
+\1
+デザイン（見た目と「？」の文言の元。出すものは上の表が決め、表に無い要素は作らずに止まる。クラス名の読み替えは `docs/base.md` の 8-2）：`docs/design/admin-list.dc.html`、`docs/design/admin-m-list.dc.html`
 
 ## 5. rspec
 

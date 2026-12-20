@@ -90,23 +90,25 @@ end
 - `SessionsController`・`Admin::SessionsController` そのものは、機能（user_login・admin_login）が作る
 
 ## 7. レイアウト
+見た目の元は `docs/design/`（Design の画面と `design.css` の写し。2026/12/20 に取り込み）。決めごとは「8-2. デザインの使い方」。
+
 - layout のファイル：`app/views/layouts/application.html.erb`（利用者）、`app/views/layouts/admin.html.erb`（管理者）（LY-6）
 - ブレークポイント：768px の1つ（LY-1）
-- 本文の入れ物の幅・余白：LY-2 のとおり（最大 960px）
-- トークン（色・余白・角丸・影・文字の大きさ）：パターン U-17 の `tokens.css` の値を使う。違う所：`--color-accent` は `#b94a24`（人が示したデザインの画像の色）。足した変数：`--font-size-small`（14px。欄の下の案内）、`--font-size-logo`（24px。サイト名）、`--color-sidebar`（`#2b2a27`。管理者のサイドバー）、`--color-on-sidebar`（その上の文字）
+- 本文の入れ物の幅・余白：利用者は最大 752px（左右の余白 16px を引いて、中身は 720px）。管理者は最大幅なし
+- トークン（色・余白・角丸・文字の大きさ）：`tokens.css`。値はデザインのもの。アクセントの色は `#c9420d`。部品の CSS は変数だけを使う（U-17）。余白は 4px 刻みに丸めた（デザインの 10px → 8px か 12px、14px → 12px か 16px）
 - 利用者のヘッダー：
-  - SP は2段。1段目は、左にサイト名「ひるどき」（献立の一覧へのリンク。アクセントの色・太字・24px）、右に「ログアウト」。ログインしていないときは、右に「ログイン」「利用者登録」。2段目はナビ：「献立」「マイページ」「定期注文設定」を等分のタブで（理由：項目が4つまでなので LY-3 の形）
-  - 768px 以上は1段。左にサイト名とナビ、右に「ログアウト」（または「ログイン」「利用者登録」）。文字の下端（ベースライン）をそろえる（指定：デザインの画像）
-  - ナビは、ログインしていないときも出す（指定：デザインの画像）
-- フォーム：`.form-box` は薄い灰色の背景・角丸のカード。入力欄は白の背景・枠線・角丸・左右 12px の余白・高さ 48px、ラベルは太字。フォームの中のボタンは幅 100%・太字・高さ 48px。フォームの下の導線は `.form-note`（中央ぞろえ）（指定：デザインの画像）
+  - SP：上に、左にサイト名「ひるどき」（献立の一覧へのリンク。アクセントの色・太字）、右に「ログアウト」（ログインしていないときは「ログイン」「利用者登録」）。ナビ「献立」「マイページ」「定期注文設定」は、画面の下に固定したタブバー（アイコン付き。今いるタブはアクセントの色）
+  - 768px 以上：1段。左からサイト名、ナビ（今いるタブの下にアクセントの色の線。アイコンは出さない）、右端に「ログアウト」
+  - ナビは、ログインしていないときも出す
+  - 今いるタブは `controller_name`・`controller_path` で決める（献立＝`daily_menus`、マイページ＝`mypages`・`orders` で始まるもの、定期注文設定＝`subscriptions`）
+- 見出し：利用者の画面は `<h1 class="page-title">`。管理者の画面は `<div class="admin-head">` の中に `<h1>` と、右に置くボタン（あれば）。小見出しは `<h2 class="admin-sub">`。一覧へ戻るリンクは `.back-link`（利用者）・`.admin-back`（管理者）
 - 管理者のナビ：
-  - 768px 以上は左にサイドバー（幅 220px、濃い灰色の背景に白い文字）、SP ではハンバーガーメニュー（同じ色）。いちばん上に「ひるどき 管理」（製造・配達リストへのリンク）、「ログアウト」はどちらもメニューのいちばん下（下線は付けない）（指定：デザインの画像）
-  - 今いる画面の項目に、明るい背景と左のアクセントの色の線を付ける（`.admin-nav-link-current`）。どの項目かは `controller_name` で決める（理由：詳細や編集の画面でも目印が残る）
-  - 本文（`.admin-main`）は最大幅を付けず、サイドバーの右を幅いっぱいに使う
+  - 768px 以上は左にサイドバー（幅 200px、濃い灰色の背景）。SP は上に、横にスクロールするナビ（ハンバーガーメニューはやめた。理由：開く操作が要らず、system spec からもそのまま押せる）
+  - いちばん上に「ひるどき 管理」（製造・配達リストへのリンク）。「ログアウト」は、サイドバーではいちばん下、SP ではナビの右端
+  - 今いる画面の項目に、明るい背景とアクセントの色の線を付ける（`.admin-nav-link-current`）。どの項目かは `controller_name` で決める
+  - 項目と順：「製造・配達リスト」「注文」「日別献立」「定期注文の生成」「弁当」「配達エリア」「利用者」「ログアウト」（理由：毎日使う順。デザインは「注文」が先だが、ログイン後に開く画面が製造・配達リストなので変えない）
   - ログイン画面は、薄い灰色の画面の中央に白いカード（`.admin-login`）。サイドバーは出さない。flash はカードと同じ幅で、カードのすぐ上に出す
-  - system spec の注意：768px 以上の幅では、Capybara が閉じた `<details>` の中身（サイドバー）を「見えない」と判定する。実際のブラウザでは押せる（マウスのクリックで確認済み）。SP 幅の spec では「メニュー」を開いてから押す
-  - ハンバーガーメニューの開閉は、HTML の `<details>`・`<summary>` で作る（理由：JS と Stimulus Controller を足さずに開閉できる。LY-3 は JS が増えるのでハンバーガーを採っていなかった）
-  - 項目と順：「製造・配達リスト」「注文」「日別献立」「定期注文の生成」「弁当」「配達エリア」「利用者」「ログアウト」（理由：毎日使う順）
+  - system spec の注意：768px 以上の幅で確かめるとき、サイドバーのボタンはそのまま押せる（`<details>` をやめたため）
 - flash：layout の本文の上に `application/_flash`（FL-4）
 
 ## 8. 共通 partial・CSS の部品
@@ -118,11 +120,59 @@ end
 | `app/views/application/_password_field.html.erb`、`app/javascript/controllers/password_visibility_controller.js`、`components/password_field.css` | 目のマークで表示を切り替えるパスワード欄（引数は `form`・`autocomplete`・`minlength`） | user_registration、user_login、admin_login | U-15 |
 | `app/controllers/daily_menus_controller.rb`、`app/views/daily_menus/index.html.erb` | 見出しだけの仮の画面（`/` に移る機能のテストのため。中身は menus が書く） | menus | なし |
 | `app/controllers/admin/delivery_lists_controller.rb`、`app/views/admin/delivery_lists/show.html.erb` | 見出しだけの仮の画面（`/admin` に移る機能のテストのため。中身は admin_delivery_list が書く） | admin_delivery_list | なし |
-| `components/button.css`（`.button`、`.button-danger`） | ボタン・リンク、削除やキャンセルのボタン | 全機能 | U-2、F-5 |
+| `components/button.css`（`.button`、`.button-secondary`、`.button-danger-outline`、`.button-danger`、`.button-compact`、`.button-compact-primary`、`.link-danger`） | 幅いっぱいのボタンと色違い、管理者の画面の小さいボタン、表の中の赤い文字のボタン | 全機能 | U-2、F-5 |
+| `components/field.css`（`.admin-form`、`.admin-filter`、`.choice`） | 管理者のフォーム（最大 520px）、一覧の上の絞り込み、2つから選ぶラジオボタン | 管理者の機能、subscriptions | U-6、L-2 |
+| `components/table.css`（`.table-scroll`、`.data-table`、`.data-table-number`、`.data-table-nowrap`、`.data-table-actions`） | 表。SP では横にスクロールする | 管理者の一覧 | U-4 |
+| `components/badge.css`（`.status-badge` と `-ordered`・`-received`・`-canceled`・`-active`・`-inactive`、`.type-badge`、`.subscription-badge`） | 注文のステータス、販売中・有効、弁当タイプ、定期注文の印 | menus、mypage、orders、管理者の一覧 | U-7 |
+| `components/detail_list.css`（`.detail-list`、`.detail-list-total`、`.detail-list-discount`、`.admin-detail`） | 項目名と値を並べる明細（`<dl>` の中に `<div>`、その中に `<dt>`・`<dd>`） | orders、admin_orders、admin_users | U-5 |
+| `components/note.css`（`.empty-note`、`.page-note`、`.lead`） | 0件のときの表示、補足、見出しの下の説明 | 一覧のある機能 | L-5、U-11 |
+| `app/views/application/_no_image.html.erb`、`components/no_image.css`（`.no-image`、`.thumb`、`.thumb-large`） | 画像が無いときの絵（枠の大きさは置く側で決める）。一覧の小さい画像の枠 | menus、admin_bentos、orders | U-8 |
 | `app/assets/stylesheets/tokens.css` | 色・余白などの変数 | 全機能 | U-17 |
 | `app/assets/stylesheets/layout.css` | ヘッダー、ナビ、サイドバー、本文の入れ物 | 全機能 | LY-1〜LY-3 |
 | `app/views/application/_pagination.html.erb`、`components/pagination.css` | 「前へ」「次へ」のリンク（引数は一覧のレコードと現在のページ） | mypage、menus（評価の一覧）、admin_bentos、admin_delivery_areas、admin_menus、admin_orders、admin_users | L-4（理由：7つの機能が使うのに、L-4 にリンクの出し方が無い） |
 | `app/models/application_record.rb` の `PER_PAGE = 20` と scope `page` | ページ送り | 同上 | L-4 |
+
+### 8-2. デザインの使い方（2026/12/20 に決定）
+- **出すものは機能テンプレが決める。見た目と「？」の文言はデザインが決める**。デザインにあって機能テンプレに無い要素（リンク・ボタン・項目）は、作らずに止まって聞く
+- デザインの HTML はそのまま写さない。クラス名は下の表で読み替える。値は `tokens.css` の変数で書く（U-17）
+- どの部品にも当たらない、その機能だけの見た目（献立の行、個数の＋−、星の入力など）は、その機能が `components/<部品名>.css` を新しく作る（機能テンプレの「触るファイル」に足す）。ベースの CSS は触らない
+- 作らないもの：デザインの確認ダイアログ（`.dialog`。確認は `turbo_confirm` のブラウザ標準。F-5）、フォームの上のエラーのまとめ（`.error-summary`）と欄の赤い枠（エラーは欄の下に `application/_field_errors`。V-5）、入力欄の placeholder、デザインの中の説明の文（「（3-6）」のような仕様書の番号）
+- ボタンの文言・見出しなどは、機能テンプレに書いてあればそれを使う（実装済みの「ログイン」「利用者登録」「登録する」は変えない）
+
+| デザインのクラス | このアプリでの書き方 |
+|---|---|
+| `site-header`・`site-logo`・`header-link`・`tab-bar` | layout が出す（機能は書かない） |
+| `admin-side`・`admin-nav`・`admin-logout`・`admin-main` | layout が出す（機能は書かない） |
+| `phone-body`・`container`・`phone`・`desktop` | 書かない（layout の `.site-main`） |
+| `page-title` | `page-title` |
+| `back-link`／`admin-back` | `back-link`／`admin-back` |
+| `admin-head`・`admin-sub` | 同じ |
+| `order-box` | `form-box` |
+| `field` | `field`（中にラベル・入力欄・`field-hint`・`application/_field_errors`） |
+| `help` | `field-hint`（欄の下）／`page-note`（それ以外） |
+| `form-footer` | `form-note` |
+| `btn-primary` | `button` |
+| `btn-secondary` | `button button-secondary` |
+| `btn-danger-outline` | `button button-danger-outline` |
+| `admin-btn` | `button-compact` |
+| `admin-btn is-primary` | `button-compact button-compact-primary` |
+| `admin-link-danger` | `link-danger`（`button_to` に付ける） |
+| `admin-table` | `data-table`（外側に `table-scroll`） |
+| `is-num` | `data-table-number` |
+| `is-nowrap` | `data-table-nowrap` |
+| `status status-ordered` など | `status-badge status-badge-ordered`（`-received`・`-canceled`・`-active`・`-inactive`）。クラス名はフルで書いて条件で選ぶ（U-7） |
+| `type-badge` | `type-badge` |
+| `badge-subscription` | `subscription-badge` |
+| `detail-list`・`is-total`・`is-discount` | `detail-list`・`detail-list-total`・`detail-list-discount` |
+| `admin-detail`・`admin-form`・`admin-filter` | 同じ |
+| `choice` | `choice` |
+| `admin-thumb`・`is-large` | `thumb`・`thumb-large`（中に画像か `application/_no_image`） |
+| `photo-icon` の絵 | `render "no_image"` |
+| `flash`・`flash is-error` | layout が出す（`application/_flash`） |
+| `pagination` | `render "pagination", total_pages: …` |
+| `password-field` | `render "password_field", …` |
+| 一覧が0件のときの文 | `empty-note` |
+| 上に無いもの（`menu-row`・`qty`・`star-input`・`sub-list`・`deadline-banner` など） | その機能が `components/<部品名>.css` を作る |
 
 ## 9. locale
 `config/locales/ja.yml` に入れるキー。
@@ -179,11 +229,16 @@ end
 - `Rakefile`
 - `app/assets/images/.keep`
 - `app/assets/stylesheets/application.css`
+- `app/assets/stylesheets/components/badge.css`
 - `app/assets/stylesheets/components/button.css`
+- `app/assets/stylesheets/components/detail_list.css`
 - `app/assets/stylesheets/components/field.css`
 - `app/assets/stylesheets/components/flash.css`
+- `app/assets/stylesheets/components/no_image.css`
+- `app/assets/stylesheets/components/note.css`
 - `app/assets/stylesheets/components/pagination.css`
 - `app/assets/stylesheets/components/password_field.css`
+- `app/assets/stylesheets/components/table.css`
 - `app/assets/stylesheets/layout.css`
 - `app/assets/stylesheets/tokens.css`
 - `app/controllers/admin/application_controller.rb`
@@ -210,6 +265,7 @@ end
 - `app/views/admin/delivery_lists/show.html.erb`
 - `app/views/application/_field_errors.html.erb`
 - `app/views/application/_flash.html.erb`
+- `app/views/application/_no_image.html.erb`
 - `app/views/application/_pagination.html.erb`
 - `app/views/application/_password_field.html.erb`
 - `app/views/layouts/admin.html.erb`
@@ -252,6 +308,7 @@ end
 - `config/puma.rb`
 - `config/routes.rb`
 - `config/storage.yml`
+- `docs/design/`（デザインの写し。読むだけ）
 - `db/migrate/20261219003001_create_users.rb`
 - `db/migrate/20261219003002_create_admins.rb`
 - `db/migrate/20261219003003_create_bentos.rb`

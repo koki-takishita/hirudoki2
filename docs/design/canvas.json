@@ -1,0 +1,1005 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-04T11:00:00Z"
+ },
+ "title": "ひるどき 画面デザイン",
+ "launch": {
+  "view": "canvas",
+  "page": "user-sp"
+ },
+ "pages": [
+  {
+   "id": "user-sp",
+   "name": "利用者（スマホ）"
+  },
+  {
+   "id": "user-pc",
+   "name": "利用者（PC）"
+  },
+  {
+   "id": "admin-pc",
+   "name": "管理（PC）"
+  },
+  {
+   "id": "admin-sp",
+   "name": "管理（スマホ）"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 860,
+   "title": "献立一覧",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "bento.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 1718,
+   "title": "献立の詳細",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "order-new.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 1096,
+   "title": "注文の入力（new）",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "order-new-dialog.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 1096,
+   "title": "注文の入力（確認ダイアログ）",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "orders.dc.html": {
+   "x": 0,
+   "y": 2138,
+   "w": 390,
+   "h": 959,
+   "title": "マイページ（登録情報と注文履歴）",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "order-detail.dc.html": {
+   "x": 470,
+   "y": 2138,
+   "w": 390,
+   "h": 936,
+   "title": "注文詳細（注文の直後・締切前）",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "order-edit.dc.html": {
+   "x": 940,
+   "y": 2138,
+   "w": 390,
+   "h": 860,
+   "title": "個数の変更（edit）",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "order-edit-dialog.dc.html": {
+   "x": 1410,
+   "y": 2138,
+   "w": 390,
+   "h": 860,
+   "title": "個数の変更（確認ダイアログ）",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "order-closed.dc.html": {
+   "x": 1880,
+   "y": 2138,
+   "w": 390,
+   "h": 860,
+   "title": "注文詳細（定期注文由来・締切後）",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "order-received.dc.html": {
+   "x": 2350,
+   "y": 2138,
+   "w": 390,
+   "h": 860,
+   "title": "注文詳細（受取済）",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "review-new.dc.html": {
+   "x": 2820,
+   "y": 2138,
+   "w": 390,
+   "h": 860,
+   "title": "評価の投稿（new）",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "subscriptions.dc.html": {
+   "x": 0,
+   "y": 3517,
+   "w": 390,
+   "h": 860,
+   "title": "定期注文設定の一覧",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "subscription-form.dc.html": {
+   "x": 470,
+   "y": 3517,
+   "w": 390,
+   "h": 1310,
+   "title": "定期注文設定の登録・編集（「利用する」を選んだとき）",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "subscription-form-dialog.dc.html": {
+   "x": 940,
+   "y": 3517,
+   "w": 390,
+   "h": 1310,
+   "title": "定期注文設定の登録・編集（確認ダイアログ）",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "subscription-form-stop.dc.html": {
+   "x": 1410,
+   "y": 3517,
+   "w": 390,
+   "h": 1089,
+   "title": "定期注文設定の登録・編集（「停止する」を選んだとき）",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "subscriptions-stopped.dc.html": {
+   "x": 1880,
+   "y": 3517,
+   "w": 390,
+   "h": 860,
+   "title": "定期注文設定の一覧（停止を保存した後）",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "signup.dc.html": {
+   "x": 0,
+   "y": 5247,
+   "w": 390,
+   "h": 860,
+   "title": "利用者登録",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "signup-error.dc.html": {
+   "x": 470,
+   "y": 5247,
+   "w": 390,
+   "h": 860,
+   "title": "利用者登録（入力エラーのとき）",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "login.dc.html": {
+   "x": 940,
+   "y": 5247,
+   "w": 390,
+   "h": 860,
+   "title": "ログイン",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "login-error.dc.html": {
+   "x": 1410,
+   "y": 5247,
+   "w": 390,
+   "h": 860,
+   "title": "ログイン（失敗したとき）",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "order-new-error.dc.html": {
+   "x": 0,
+   "y": 6527,
+   "w": 390,
+   "h": 1215,
+   "title": "注文の入力（入力エラーのとき）",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "order-edit-error.dc.html": {
+   "x": 470,
+   "y": 6527,
+   "w": 390,
+   "h": 880,
+   "title": "個数の変更（入力エラーのとき）",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "cancel-dialog.dc.html": {
+   "x": 940,
+   "y": 6527,
+   "w": 390,
+   "h": 879,
+   "title": "注文のキャンセル（確認ダイアログ）",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "order-cancelled.dc.html": {
+   "x": 1410,
+   "y": 6527,
+   "w": 390,
+   "h": 860,
+   "title": "注文詳細（キャンセルした後）",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "bento-soldout.dc.html": {
+   "x": 1880,
+   "y": 6527,
+   "w": 390,
+   "h": 1694,
+   "title": "献立の詳細（売り切れのとき）",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "menu-empty.dc.html": {
+   "x": 2350,
+   "y": 6527,
+   "w": 390,
+   "h": 860,
+   "title": "献立一覧（献立のない日）",
+   "page": "user-sp",
+   "is_interactive": true
+  },
+  "pc-menu.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 816,
+   "title": "献立一覧",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-bento.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 1448,
+   "title": "献立の詳細",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-order-new.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 1050,
+   "title": "注文の入力",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-order-new-dialog.dc.html": {
+   "x": 4080,
+   "y": 0,
+   "w": 1280,
+   "h": 1050,
+   "title": "注文の入力（確認ダイアログ）",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-orders.dc.html": {
+   "x": 0,
+   "y": 1868,
+   "w": 1280,
+   "h": 965,
+   "title": "マイページ",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-order-detail.dc.html": {
+   "x": 1360,
+   "y": 1868,
+   "w": 1280,
+   "h": 912,
+   "title": "注文詳細（注文の直後・締切前）",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-order-edit.dc.html": {
+   "x": 2720,
+   "y": 1868,
+   "w": 1280,
+   "h": 816,
+   "title": "個数の変更（edit）",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-order-edit-dialog.dc.html": {
+   "x": 4080,
+   "y": 1868,
+   "w": 1280,
+   "h": 816,
+   "title": "個数の変更（確認ダイアログ）",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-order-closed.dc.html": {
+   "x": 5440,
+   "y": 1868,
+   "w": 1280,
+   "h": 816,
+   "title": "注文詳細（定期注文由来・締切後）",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-order-received.dc.html": {
+   "x": 6800,
+   "y": 1868,
+   "w": 1280,
+   "h": 816,
+   "title": "注文詳細（受取済）",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-review-new.dc.html": {
+   "x": 8160,
+   "y": 1868,
+   "w": 1280,
+   "h": 816,
+   "title": "評価の投稿（new）",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-subscriptions.dc.html": {
+   "x": 0,
+   "y": 3253,
+   "w": 1280,
+   "h": 816,
+   "title": "定期注文設定の一覧",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-subscription-form.dc.html": {
+   "x": 1360,
+   "y": 3253,
+   "w": 1280,
+   "h": 1197,
+   "title": "定期注文設定の登録・編集（「利用する」を選んだとき）",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-subscription-form-dialog.dc.html": {
+   "x": 2720,
+   "y": 3253,
+   "w": 1280,
+   "h": 1197,
+   "title": "定期注文設定の登録・編集（確認ダイアログ）",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-subscription-form-stop.dc.html": {
+   "x": 4080,
+   "y": 3253,
+   "w": 1280,
+   "h": 1043,
+   "title": "定期注文設定の登録・編集（「停止する」を選んだとき）",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-subscriptions-stopped.dc.html": {
+   "x": 5440,
+   "y": 3253,
+   "w": 1280,
+   "h": 816,
+   "title": "定期注文設定の一覧（停止を保存した後）",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-signup.dc.html": {
+   "x": 0,
+   "y": 4870,
+   "w": 1280,
+   "h": 816,
+   "title": "利用者登録",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-signup-error.dc.html": {
+   "x": 1360,
+   "y": 4870,
+   "w": 1280,
+   "h": 829,
+   "title": "利用者登録（入力エラーのとき）",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-login.dc.html": {
+   "x": 2720,
+   "y": 4870,
+   "w": 1280,
+   "h": 816,
+   "title": "ログイン",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-login-error.dc.html": {
+   "x": 4080,
+   "y": 4870,
+   "w": 1280,
+   "h": 816,
+   "title": "ログイン（失敗したとき）",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-order-new-error.dc.html": {
+   "x": 0,
+   "y": 6119,
+   "w": 1280,
+   "h": 1129,
+   "title": "注文の入力（入力エラーのとき）",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-order-edit-error.dc.html": {
+   "x": 1360,
+   "y": 6119,
+   "w": 1280,
+   "h": 816,
+   "title": "個数の変更（入力エラーのとき）",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-cancel-dialog.dc.html": {
+   "x": 2720,
+   "y": 6119,
+   "w": 1280,
+   "h": 855,
+   "title": "注文のキャンセル（確認ダイアログ）",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-order-cancelled.dc.html": {
+   "x": 4080,
+   "y": 6119,
+   "w": 1280,
+   "h": 816,
+   "title": "注文詳細（キャンセルした後）",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-bento-soldout.dc.html": {
+   "x": 5440,
+   "y": 6119,
+   "w": 1280,
+   "h": 1424,
+   "title": "献立の詳細（売り切れのとき）",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "pc-menu-empty.dc.html": {
+   "x": 6800,
+   "y": 6119,
+   "w": 1280,
+   "h": 816,
+   "title": "献立一覧（献立のない日）",
+   "page": "user-pc",
+   "is_interactive": true
+  },
+  "admin-login.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 816,
+   "title": "管理者ログイン",
+   "page": "admin-pc",
+   "is_interactive": true
+  },
+  "admin-orders.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 816,
+   "title": "注文の一覧",
+   "page": "admin-pc",
+   "is_interactive": true
+  },
+  "admin-order.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 816,
+   "title": "注文の詳細",
+   "page": "admin-pc",
+   "is_interactive": true
+  },
+  "admin-order-status-dialog.dc.html": {
+   "x": 4080,
+   "y": 0,
+   "w": 1280,
+   "h": 816,
+   "title": "注文の詳細（ステータス変更の確認ダイアログ）",
+   "page": "admin-pc",
+   "is_interactive": true
+  },
+  "admin-list.dc.html": {
+   "x": 5440,
+   "y": 0,
+   "w": 1280,
+   "h": 1448,
+   "title": "製造・配達リスト",
+   "page": "admin-pc",
+   "is_interactive": true
+  },
+  "admin-generate.dc.html": {
+   "x": 6800,
+   "y": 0,
+   "w": 1280,
+   "h": 816,
+   "title": "定期注文の生成",
+   "page": "admin-pc",
+   "is_interactive": true
+  },
+  "admin-menus.dc.html": {
+   "x": 0,
+   "y": 1868,
+   "w": 1280,
+   "h": 816,
+   "title": "日別献立の一覧",
+   "page": "admin-pc",
+   "is_interactive": true
+  },
+  "admin-menu-form.dc.html": {
+   "x": 1360,
+   "y": 1868,
+   "w": 1280,
+   "h": 816,
+   "title": "日別献立の登録・編集",
+   "page": "admin-pc",
+   "is_interactive": true
+  },
+  "admin-bentos.dc.html": {
+   "x": 2720,
+   "y": 1868,
+   "w": 1280,
+   "h": 816,
+   "title": "弁当の一覧",
+   "page": "admin-pc",
+   "is_interactive": true
+  },
+  "admin-bentos-delete-dialog.dc.html": {
+   "x": 4080,
+   "y": 1868,
+   "w": 1280,
+   "h": 816,
+   "title": "弁当の一覧（削除の確認ダイアログ）",
+   "page": "admin-pc",
+   "is_interactive": true
+  },
+  "admin-bentos-delete-error.dc.html": {
+   "x": 5440,
+   "y": 1868,
+   "w": 1280,
+   "h": 816,
+   "title": "弁当の一覧（削除を拒否したとき）",
+   "page": "admin-pc",
+   "is_interactive": true
+  },
+  "admin-bento-form.dc.html": {
+   "x": 6800,
+   "y": 1868,
+   "w": 1280,
+   "h": 921,
+   "title": "弁当の登録・編集",
+   "page": "admin-pc",
+   "is_interactive": true
+  },
+  "admin-areas.dc.html": {
+   "x": 0,
+   "y": 3209,
+   "w": 1280,
+   "h": 816,
+   "title": "配達エリアの一覧",
+   "page": "admin-pc",
+   "is_interactive": true
+  },
+  "admin-area-form.dc.html": {
+   "x": 1360,
+   "y": 3209,
+   "w": 1280,
+   "h": 816,
+   "title": "配達エリアの登録・編集",
+   "page": "admin-pc",
+   "is_interactive": true
+  },
+  "admin-users.dc.html": {
+   "x": 2720,
+   "y": 3209,
+   "w": 1280,
+   "h": 1062,
+   "title": "利用者の一覧",
+   "page": "admin-pc",
+   "is_interactive": true
+  },
+  "admin-user.dc.html": {
+   "x": 4080,
+   "y": 3209,
+   "w": 1280,
+   "h": 816,
+   "title": "利用者の詳細（請求）",
+   "page": "admin-pc",
+   "is_interactive": true
+  },
+  "admin-m-login.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 860,
+   "title": "管理者ログイン",
+   "page": "admin-sp",
+   "is_interactive": true
+  },
+  "admin-m-orders.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 860,
+   "title": "注文の一覧",
+   "page": "admin-sp",
+   "is_interactive": true
+  },
+  "admin-m-order.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 907,
+   "title": "注文の詳細",
+   "page": "admin-sp",
+   "is_interactive": true
+  },
+  "admin-m-order-status-dialog.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 907,
+   "title": "注文の詳細（ステータス変更の確認ダイアログ）",
+   "page": "admin-sp",
+   "is_interactive": true
+  },
+  "admin-m-list.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 2239,
+   "title": "製造・配達リスト",
+   "page": "admin-sp",
+   "is_interactive": true
+  },
+  "admin-m-generate.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 860,
+   "title": "定期注文の生成",
+   "page": "admin-sp",
+   "is_interactive": true
+  },
+  "admin-m-menus.dc.html": {
+   "x": 0,
+   "y": 2659,
+   "w": 390,
+   "h": 860,
+   "title": "日別献立の一覧",
+   "page": "admin-sp",
+   "is_interactive": true
+  },
+  "admin-m-menu-form.dc.html": {
+   "x": 470,
+   "y": 2659,
+   "w": 390,
+   "h": 860,
+   "title": "日別献立の登録・編集",
+   "page": "admin-sp",
+   "is_interactive": true
+  },
+  "admin-m-bentos.dc.html": {
+   "x": 940,
+   "y": 2659,
+   "w": 390,
+   "h": 860,
+   "title": "弁当の一覧",
+   "page": "admin-sp",
+   "is_interactive": true
+  },
+  "admin-m-bentos-delete-dialog.dc.html": {
+   "x": 1410,
+   "y": 2659,
+   "w": 390,
+   "h": 860,
+   "title": "弁当の一覧（削除の確認ダイアログ）",
+   "page": "admin-sp",
+   "is_interactive": true
+  },
+  "admin-m-bentos-delete-error.dc.html": {
+   "x": 1880,
+   "y": 2659,
+   "w": 390,
+   "h": 860,
+   "title": "弁当の一覧（削除を拒否したとき）",
+   "page": "admin-sp",
+   "is_interactive": true
+  },
+  "admin-m-bento-form.dc.html": {
+   "x": 2350,
+   "y": 2659,
+   "w": 390,
+   "h": 1026,
+   "title": "弁当の登録・編集",
+   "page": "admin-sp",
+   "is_interactive": true
+  },
+  "admin-m-areas.dc.html": {
+   "x": 0,
+   "y": 4105,
+   "w": 390,
+   "h": 860,
+   "title": "配達エリアの一覧",
+   "page": "admin-sp",
+   "is_interactive": true
+  },
+  "admin-m-area-form.dc.html": {
+   "x": 470,
+   "y": 4105,
+   "w": 390,
+   "h": 860,
+   "title": "配達エリアの登録・編集",
+   "page": "admin-sp",
+   "is_interactive": true
+  },
+  "admin-m-users.dc.html": {
+   "x": 940,
+   "y": 4105,
+   "w": 390,
+   "h": 1124,
+   "title": "利用者の一覧",
+   "page": "admin-sp",
+   "is_interactive": true
+  },
+  "admin-m-user.dc.html": {
+   "x": 1410,
+   "y": 4105,
+   "w": 390,
+   "h": 926,
+   "title": "利用者の詳細（請求）",
+   "page": "admin-sp",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "bento.dc.html",
+  "order-new.dc.html",
+  "order-new-dialog.dc.html",
+  "orders.dc.html",
+  "order-detail.dc.html",
+  "order-edit.dc.html",
+  "order-edit-dialog.dc.html",
+  "order-closed.dc.html",
+  "order-received.dc.html",
+  "review-new.dc.html",
+  "subscriptions.dc.html",
+  "subscription-form.dc.html",
+  "subscription-form-dialog.dc.html",
+  "subscription-form-stop.dc.html",
+  "subscriptions-stopped.dc.html",
+  "signup.dc.html",
+  "signup-error.dc.html",
+  "login.dc.html",
+  "login-error.dc.html",
+  "order-new-error.dc.html",
+  "order-edit-error.dc.html",
+  "cancel-dialog.dc.html",
+  "order-cancelled.dc.html",
+  "bento-soldout.dc.html",
+  "menu-empty.dc.html",
+  "pc-menu.dc.html",
+  "pc-bento.dc.html",
+  "pc-order-new.dc.html",
+  "pc-order-new-dialog.dc.html",
+  "pc-orders.dc.html",
+  "pc-order-detail.dc.html",
+  "pc-order-edit.dc.html",
+  "pc-order-edit-dialog.dc.html",
+  "pc-order-closed.dc.html",
+  "pc-order-received.dc.html",
+  "pc-review-new.dc.html",
+  "pc-subscriptions.dc.html",
+  "pc-subscription-form.dc.html",
+  "pc-subscription-form-dialog.dc.html",
+  "pc-subscription-form-stop.dc.html",
+  "pc-subscriptions-stopped.dc.html",
+  "pc-signup.dc.html",
+  "pc-signup-error.dc.html",
+  "pc-login.dc.html",
+  "pc-login-error.dc.html",
+  "pc-order-new-error.dc.html",
+  "pc-order-edit-error.dc.html",
+  "pc-cancel-dialog.dc.html",
+  "pc-order-cancelled.dc.html",
+  "pc-bento-soldout.dc.html",
+  "pc-menu-empty.dc.html",
+  "admin-login.dc.html",
+  "admin-orders.dc.html",
+  "admin-order.dc.html",
+  "admin-order-status-dialog.dc.html",
+  "admin-list.dc.html",
+  "admin-generate.dc.html",
+  "admin-menus.dc.html",
+  "admin-menu-form.dc.html",
+  "admin-bentos.dc.html",
+  "admin-bentos-delete-dialog.dc.html",
+  "admin-bentos-delete-error.dc.html",
+  "admin-bento-form.dc.html",
+  "admin-areas.dc.html",
+  "admin-area-form.dc.html",
+  "admin-users.dc.html",
+  "admin-user.dc.html",
+  "admin-m-login.dc.html",
+  "admin-m-orders.dc.html",
+  "admin-m-order.dc.html",
+  "admin-m-order-status-dialog.dc.html",
+  "admin-m-list.dc.html",
+  "admin-m-generate.dc.html",
+  "admin-m-menus.dc.html",
+  "admin-m-menu-form.dc.html",
+  "admin-m-bentos.dc.html",
+  "admin-m-bentos-delete-dialog.dc.html",
+  "admin-m-bentos-delete-error.dc.html",
+  "admin-m-bento-form.dc.html",
+  "admin-m-areas.dc.html",
+  "admin-m-area-form.dc.html",
+  "admin-m-users.dc.html",
+  "admin-m-user.dc.html"
+ ],
+ "notes": {
+  "user-sp-row1": {
+   "x": 0,
+   "y": -300,
+   "text": "献立から注文まで",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "user-sp"
+  },
+  "user-sp-row2": {
+   "x": 0,
+   "y": 1838,
+   "text": "マイページ・注文の変更・評価",
+   "kind": "title1",
+   "maxW": 3210,
+   "page": "user-sp"
+  },
+  "user-sp-row3": {
+   "x": 0,
+   "y": 3217,
+   "text": "定期注文",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "user-sp"
+  },
+  "user-sp-row4": {
+   "x": 0,
+   "y": 4947,
+   "text": "利用者登録・ログイン",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "user-sp"
+  },
+  "user-sp-row5": {
+   "x": 0,
+   "y": 6227,
+   "text": "入力エラー・キャンセル・売り切れ・献立のない日",
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "user-sp"
+  },
+  "user-pc-row1": {
+   "x": 0,
+   "y": -300,
+   "text": "献立から注文まで",
+   "kind": "title1",
+   "maxW": 5360,
+   "page": "user-pc"
+  },
+  "user-pc-row2": {
+   "x": 0,
+   "y": 1568,
+   "text": "マイページ・注文の変更・評価",
+   "kind": "title1",
+   "maxW": 9440,
+   "page": "user-pc"
+  },
+  "user-pc-row3": {
+   "x": 0,
+   "y": 2953,
+   "text": "定期注文",
+   "kind": "title1",
+   "maxW": 6720,
+   "page": "user-pc"
+  },
+  "user-pc-row4": {
+   "x": 0,
+   "y": 4570,
+   "text": "利用者登録・ログイン",
+   "kind": "title1",
+   "maxW": 5360,
+   "page": "user-pc"
+  },
+  "user-pc-row5": {
+   "x": 0,
+   "y": 5819,
+   "text": "入力エラー・キャンセル・売り切れ・献立のない日",
+   "kind": "title1",
+   "maxW": 8080,
+   "page": "user-pc"
+  },
+  "admin-pc-row1": {
+   "x": 0,
+   "y": -300,
+   "text": "ログインと日々の業務",
+   "kind": "title1",
+   "maxW": 8080,
+   "page": "admin-pc"
+  },
+  "admin-pc-row2": {
+   "x": 0,
+   "y": 1568,
+   "text": "日別献立と弁当",
+   "kind": "title1",
+   "maxW": 8080,
+   "page": "admin-pc"
+  },
+  "admin-pc-row3": {
+   "x": 0,
+   "y": 2909,
+   "text": "配達エリアと利用者",
+   "kind": "title1",
+   "maxW": 5360,
+   "page": "admin-pc"
+  },
+  "admin-sp-row1": {
+   "x": 0,
+   "y": -300,
+   "text": "ログインと日々の業務",
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "admin-sp"
+  },
+  "admin-sp-row2": {
+   "x": 0,
+   "y": 2359,
+   "text": "日別献立と弁当",
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "admin-sp"
+  },
+  "admin-sp-row3": {
+   "x": 0,
+   "y": 3805,
+   "text": "配達エリアと利用者",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "admin-sp"
+  }
+ },
+ "designSystems": []
+}

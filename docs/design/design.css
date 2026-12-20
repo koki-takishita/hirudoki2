@@ -1,0 +1,404 @@
+  :root {
+    --color-accent: #c9420d;      /* 差し色（ボタン・価格） */
+    --color-accent-dark: #b33a0b;
+    --color-text: #222;
+    --color-muted: #6b6b6b;
+    --color-border: #e5e5e5;
+    --color-bg: #fff;
+    --color-bg-sub: #f6f5f3;
+    --color-danger: #c92a2a;
+    --radius: 8px;
+    --space: 8px;
+    --font: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font); color: var(--color-text); background: #ddd; }
+
+  /* モック用：スマホの枠を横に並べる */
+  .stage { display: flex; flex-wrap: wrap; gap: 32px; padding: 32px; align-items: flex-start; }
+  .stage-label { font-size: 14px; font-weight: bold; margin: 0 0 8px; }
+  .phone { width: 375px; height: 760px; background: var(--color-bg); border-radius: 24px; overflow: hidden;
+           display: flex; flex-direction: column; box-shadow: 0 4px 24px rgba(0,0,0,.15); }
+  .phone-body { flex: 1; overflow-y: auto; }
+
+  /* ヘッダー */
+  .site-header { display: flex; justify-content: space-between; align-items: center;
+                 padding: 12px 16px; border-bottom: 1px solid var(--color-border); }
+  .site-logo { font-size: 20px; font-weight: bold; color: var(--color-accent); text-decoration: none; }
+  .site-header a.header-link { font-size: 13px; color: var(--color-muted); }
+
+  /* 下のタブバー */
+  .tab-bar { display: flex; border-top: 1px solid var(--color-border); background: var(--color-bg); }
+  .tab-bar a { flex: 1; text-align: center; padding: 10px 0 12px; font-size: 12px; color: var(--color-muted);
+               text-decoration: none; min-height: 48px; }
+  .tab-bar a.is-current { color: var(--color-accent); font-weight: bold; }
+  .tab-icon { display: block; font-size: 18px; }
+
+  /* 提供日のタブ */
+  .date-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px; background: var(--color-bg-sub); }
+  .date-tab { flex: 0 0 auto; min-width: 56px; padding: 6px 10px; border-radius: var(--radius); text-align: center;
+              background: var(--color-bg); border: 1px solid var(--color-border); text-decoration: none; color: var(--color-text); }
+  .date-tab small { display: block; font-size: 11px; color: var(--color-muted); }
+  .date-tab strong { font-size: 16px; }
+  .date-tab.is-current { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+  .date-tab.is-current small { color: #fff; }
+
+  /* 弁当タイプの絞り込み */
+  .type-filter { display: flex; gap: 6px; overflow-x: auto; padding: 12px 16px 4px; }
+  .type-chip { flex: 0 0 auto; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--color-border);
+               font-size: 13px; color: var(--color-text); text-decoration: none; }
+  .type-chip.is-current { border-color: var(--color-text); background: var(--color-text); color: #fff; }
+
+  /* 献立一覧の絞り込み（提供日と弁当タイプのセレクト） */
+  .menu-filter { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; padding: 12px 16px 14px; background: var(--color-bg-sub); }
+  .menu-filter .field { margin: 0; min-width: 0; }
+  .menu-filter .btn-secondary { grid-column: 1 / -1; margin-top: 0; min-height: 44px; padding: 10px; }
+
+  .section-title { font-size: 15px; margin: 12px 16px 8px; }
+  .deadline-note { font-size: 12px; color: var(--color-muted); margin: 0 16px 8px; }
+  .empty-note { font-size: 14px; color: var(--color-muted); margin: 32px 16px; text-align: center; }
+  .menu-card-price { color: var(--color-accent); font-weight: bold; font-size: 16px; }
+  .menu-card-price small { font-size: 11px; font-weight: normal; color: var(--color-muted); }
+  .menu-card-stock { font-size: 12px; color: var(--color-muted); }
+
+  .type-badge { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 4px;
+                background: var(--color-bg-sub); color: var(--color-muted); }
+
+  /* 弁当詳細 */
+  .back-link { display: inline-block; margin: 12px 16px 0; font-size: 13px; color: var(--color-muted); }
+  .detail-image { aspect-ratio: 4 / 3; margin-top: 8px; background: linear-gradient(135deg, #f3d9b1, #e8b77d);
+                  display: flex; align-items: center; justify-content: center; font-size: 64px; }
+  .detail-body { padding: 16px; }
+  .detail-name { font-size: 20px; margin: 6px 0; }
+  .detail-price { font-size: 22px; color: var(--color-accent); font-weight: bold; }
+  .detail-price small { font-size: 12px; color: var(--color-muted); font-weight: normal; }
+  .detail-desc { font-size: 14px; line-height: 1.7; color: #444; }
+  .rating-summary { font-size: 14px; }
+  .stars { color: #b35c00; letter-spacing: 1px; }
+
+  /* 注文フォーム */
+  .order-box { margin: 16px; padding: 16px; border-radius: var(--radius); background: var(--color-bg-sub); }
+  .order-box h2 { font-size: 16px; margin: 0 0 4px; }
+  .order-meta { margin: 8px 0 16px; padding: 4px 12px; background: var(--color-bg); border-radius: 6px;
+                border: 1px solid var(--color-border); }
+  .order-meta div { display: flex; justify-content: space-between; padding: 8px 0; }
+  .order-meta div + div { border-top: 1px solid var(--color-border); }
+  .order-meta dt { font-size: 13px; color: var(--color-muted); }
+  .order-meta dd { margin: 0; font-size: 15px; font-weight: bold; }
+  .order-meta dd.is-deadline { color: var(--color-accent); }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; }
+  .field select, .field input[type=text] { width: 100%; font-size: 16px; padding: 10px; min-height: 44px;
+           border: 1px solid #ccc; border-radius: 6px; background: #fff; }
+  /* ブラウザ標準の矢印は枠の右端に付くので消し、Material Icons の arrow_drop_down を内側に置く */
+  .field select { appearance: none; -webkit-appearance: none; padding-right: 40px;
+           background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23555'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 8px center / 24px 24px; }
+  .qty { display: flex; gap: 8px; }
+  .qty label { flex: 1; }
+  .qty input { position: absolute; opacity: 0; }
+  .qty span { display: block; text-align: center; padding: 10px 0; border: 1px solid #ccc; border-radius: 6px;
+              background: #fff; font-size: 16px; min-height: 44px; }
+  .qty input:checked + span { border-color: var(--color-accent); background: #fff4ee; color: var(--color-accent); font-weight: bold; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--color-border); }
+  .total strong { font-size: 20px; }
+  .btn-primary { display: block; width: 100%; padding: 14px; font-size: 16px; font-weight: bold; border: 0; border-radius: var(--radius);
+                 background: var(--color-accent); color: #fff; min-height: 48px; }
+  .payment-note { font-size: 12px; color: var(--color-muted); margin: 8px 0 0; text-align: center; }
+
+  .reviews { padding: 0 16px 24px; }
+  .reviews h2 { font-size: 16px; }
+  .review { border-top: 1px solid var(--color-border); padding: 10px 0; font-size: 14px; }
+  .review p { margin: 4px 0 0; line-height: 1.6; }
+
+/* 共通の部品 */
+a.btn-primary { text-align: center; text-decoration: none; }
+.btn-secondary { display: block; width: 100%; padding: 12px; margin-top: 8px; font-size: 15px; font-weight: bold;
+                 border: 1px solid #ccc; border-radius: var(--radius); background: #fff; color: var(--color-text);
+                 min-height: 48px; text-align: center; text-decoration: none; }
+.btn-danger-outline { display: block; width: 100%; padding: 12px; margin-top: 8px; font-size: 15px; border: 1px solid var(--color-danger);
+                      border-radius: var(--radius); background: #fff; color: var(--color-danger); min-height: 48px; }
+.help { font-size: 12px; color: var(--color-muted); margin: 6px 0 0; }
+.page-title { font-size: 18px; margin: 12px 16px 4px; }
+.detail-list { margin: 0 0 16px; padding: 4px 12px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 6px; }
+.detail-list div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; font-size: 14px; }
+.detail-list div + div { border-top: 1px solid var(--color-border); }
+.detail-list dt { color: var(--color-muted); flex: 0 0 auto; }
+.detail-list dd { margin: 0; text-align: right; font-weight: bold; }
+.detail-list .is-total dd { font-size: 18px; }
+.detail-list .is-discount dd { color: #1864ab; }
+.order-summary { display: flex; gap: 12px; align-items: center; margin: 12px 16px 0; }
+.order-summary-thumb { flex: 0 0 64px; height: 64px; border-radius: 6px; background: linear-gradient(135deg, #f3d9b1, #e8b77d);
+                       display: flex; align-items: center; justify-content: center; font-size: 28px; }
+.order-summary-name { font-size: 15px; font-weight: bold; margin: 0 0 4px; }
+.order-summary-price { font-size: 16px; font-weight: bold; color: var(--color-accent); }
+.order-summary-price small { font-size: 11px; font-weight: normal; color: var(--color-muted); }
+.order-row-sub { font-size: 12px; color: var(--color-muted); }
+
+.status { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-right: 4px; font-weight: bold; }
+.status-ordered   { background: #fff4ee; color: var(--color-accent); }
+.status-received  { background: #ebfbee; color: #237032; }
+.status-cancelled { background: #f1f3f5; color: var(--color-muted); }
+.badge-subscription { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 4px; background: #e7f5ff; color: #1864ab; }
+
+/* 完了メッセージ */
+.flash { margin: 12px 16px 0; padding: 12px; border-radius: var(--radius); background: #ebfbee; color: #237032; font-size: 14px; }
+
+/* 注文詳細 */
+.phone-body > .detail-list, .container > .detail-list { margin: 12px 16px; }
+.actions { margin: 0 16px 24px; }
+.deadline-banner { margin: 12px 16px 0; padding: 10px 12px; border-radius: 6px; background: #fff4ee; color: var(--color-accent); font-size: 13px; font-weight: bold; }
+.closed-banner { margin: 12px 16px 0; padding: 10px 12px; border-radius: 6px; background: #f1f3f5; color: var(--color-muted); font-size: 13px; }
+
+/* 評価フォーム */
+.star-input { display: flex; gap: 6px; margin-bottom: 4px; }
+.star-input span { flex: 1; text-align: center; font-size: 26px; color: #b35c00; padding: 4px 0; min-height: 44px;
+                   border: 1px solid #ccc; border-radius: 6px; background: #fff; }
+.star-input span.is-off { color: #8f8f8f; }
+.field textarea { width: 100%; font-size: 16px; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-family: inherit; }
+
+.plan-note { width: 375px; font-size: 13px; line-height: 1.6; margin: 8px 0 0; }
+.menu-card-foot { display: flex; justify-content: space-between; align-items: baseline; }
+
+/* 献立一覧：写真が左の行 */
+.menu-rows { padding: 0 16px 16px; }
+.menu-row { display: flex; gap: 12px; padding: 12px 0; text-decoration: none; color: inherit; border-top: 1px solid var(--color-border); }
+.menu-row:last-child { border-bottom: 1px solid var(--color-border); }
+.menu-row-image { flex: 0 0 104px; height: 78px; border-radius: 6px; background: linear-gradient(135deg, #f3d9b1, #e8b77d);
+                  display: flex; align-items: center; justify-content: center; font-size: 34px; }
+.menu-row-main { flex: 1; min-width: 0; }
+.menu-row-name { font-size: 15px; font-weight: bold; margin: 3px 0 4px; line-height: 1.4; }
+.menu-row.is-sold-out .menu-row-image { filter: grayscale(1); opacity: .6; }
+.menu-row.is-sold-out .menu-card-stock { color: var(--color-danger); font-weight: bold; }
+.order-card { display: flex; gap: 12px; align-items: center; margin: 0 16px 8px; padding: 12px; text-decoration: none; color: inherit;
+              border: 1px solid var(--color-border); border-radius: var(--radius); }
+.order-card-thumb { flex: 0 0 64px; height: 64px; border-radius: 6px; background: linear-gradient(135deg, #f3d9b1, #e8b77d);
+                    display: flex; align-items: center; justify-content: center; font-size: 28px; }
+.order-card-main { flex: 1; min-width: 0; }
+.order-card-date { font-size: 12px; color: var(--color-muted); margin: 0 0 2px; }
+.order-card-name { font-size: 14px; font-weight: bold; margin: 0 0 4px; line-height: 1.4; }
+.order-card-foot { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--color-muted); }
+.order-card-foot b { font-size: 15px; color: var(--color-text); }
+.order-card.is-cancelled .order-card-name, .order-card.is-cancelled .order-card-foot b { color: var(--color-muted); text-decoration: line-through; }
+
+/* ページ送り */
+.pagination { display: flex; justify-content: space-between; align-items: center; margin: 8px 16px 24px; font-size: 14px; }
+.pagination-link { padding: 10px 14px; min-height: 44px; border: 1px solid var(--color-border); border-radius: var(--radius);
+                   color: var(--color-text); text-decoration: none; }
+.pagination-link { background: var(--color-bg-sub); border-color: #ccc; font-weight: bold; }
+.pagination-link.is-disabled { background: none; border-color: var(--color-border); color: #aaa; font-weight: normal; }
+.pagination-current { color: var(--color-muted); }
+
+/* 定期注文設定 */
+.lead { font-size: 13px; line-height: 1.7; color: var(--color-muted); margin: 4px 16px 12px; }
+.sub-list { margin: 0 16px 24px; border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; }
+.sub-row { display: flex; gap: 12px; align-items: center; padding: 12px; text-decoration: none; color: inherit; }
+.sub-row + .sub-row { border-top: 1px solid var(--color-border); }
+.sub-day { flex: 0 0 44px; height: 44px; border-radius: 50%; background: var(--color-bg-sub); font-weight: bold;
+           display: flex; align-items: center; justify-content: center; }
+.sub-main { flex: 1; min-width: 0; }
+.sub-title { font-size: 15px; font-weight: bold; margin: 0 0 2px; }
+.sub-address { font-size: 12px; color: var(--color-muted); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sub-action { font-size: 13px; color: var(--color-accent); font-weight: bold; white-space: nowrap; }
+.sub-row.is-inactive .sub-title { color: var(--color-muted); }
+.sub-row.is-empty .sub-title { color: var(--color-muted); font-weight: normal; }
+.status-active { background: #ebfbee; color: #237032; }
+.status-inactive { background: #f1f3f5; color: var(--color-muted); }
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.choice input { position: absolute; opacity: 0; }
+.choice span { display: block; text-align: center; padding: 10px 0; border: 1px solid #ccc; border-radius: 6px; background: #fff;
+               font-size: 16px; min-height: 44px; }
+.choice input:checked + span { border-color: var(--color-accent); background: #fff4ee; color: var(--color-accent); font-weight: bold; }
+.confirm-summary { font-size: 16px; line-height: 1.7; margin: 0 0 12px; }
+.confirm-summary b { color: var(--color-accent); }
+.notice-list { margin: 0 0 16px; padding: 12px 12px 12px 30px; font-size: 13px; line-height: 1.7; color: #444;
+               background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 6px; }
+.notice-list li + li { margin-top: 6px; }
+.notice-list ul { margin: 4px 0 0; padding-left: 18px; }
+.notice-list ul li + li { margin-top: 0; }
+
+.choice small { display: block; font-size: 12px; font-weight: normal; color: var(--color-muted); }
+.choice input:checked + span small { color: var(--color-accent); }
+.choice.is-large span { padding: 12px 0; font-size: 17px; }
+.form-divider { border: 0; border-top: 1px solid var(--color-border); margin: 4px 0 16px; }
+/* 注文の入力・個数の変更の小計と合計。3個分を書いておき、選んだ個数の分だけを出す（切り替えは :has。JS は使わない） */
+.order-total .is-total { align-items: baseline; }
+.order-total .is-total dt { color: var(--color-text); font-weight: bold; }
+.order-total .is-total dd { font-size: 22px; color: var(--color-accent); }
+.order-total .amount-1, .order-total .amount-2, .order-total .amount-3 { display: none; }
+.order-box:has(.qty label:nth-child(1) input:checked) .amount-1,
+.order-box:has(.qty label:nth-child(2) input:checked) .amount-2,
+.order-box:has(.qty label:nth-child(3) input:checked) .amount-3 { display: inline; }
+/* 保存ボタンのすぐ上に置く注意書き。定期注文設定は、選んだほう（利用する／停止する）の注意だけを出す */
+.notice-title { font-size: 13px; font-weight: bold; margin: 0 0 6px; }
+.flash-link { color: inherit; font-weight: bold; }
+.notice-switch .notice-stop { display: none; }
+.notice-switch:has(.choice-stop:checked) .notice-stop { display: block; }
+.notice-switch:has(.choice-stop:checked) .notice-use { display: none; }
+.text-link { display: block; margin: 0 0 16px; font-size: 14px; font-weight: bold; color: var(--color-accent); }
+
+/* 登録・ログイン */
+.header-links { display: flex; gap: 14px; }
+.field input[type=password] { width: 100%; font-size: 16px; padding: 10px; min-height: 44px; border: 1px solid #ccc; border-radius: 6px; background: #fff; }
+.field input.is-invalid { border-color: var(--color-danger); background: #fff5f5; }
+.field-error { font-size: 13px; color: var(--color-danger); font-weight: bold; margin: 6px 0 0; }
+.error-summary { margin: 0 0 16px; padding: 10px 12px; border-radius: 6px; background: #fff5f5; border: 1px solid var(--color-danger);
+                 color: var(--color-danger); font-size: 14px; font-weight: bold; }
+.form-footer { text-align: center; font-size: 14px; margin: 0 16px 24px; color: var(--color-muted); }
+.form-footer a { color: var(--color-accent); font-weight: bold; }
+.password-field { position: relative; }
+.password-field input { padding-right: 52px; }
+.password-toggle { position: absolute; top: 0; right: 0; width: 48px; height: 44px; border: 0; background: none; color: var(--color-muted);
+                   display: flex; align-items: center; justify-content: center; }
+.password-toggle[aria-pressed=true] { color: var(--color-accent); }
+
+/* エラー・キャンセル */
+.phone { position: relative; }
+.order-meta dd.is-closed { color: var(--color-danger); }
+.btn-primary:disabled { background: #e5e5e5; color: #555; }
+.dialog-backdrop { position: absolute; inset: 0; z-index: 5; background: rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; }
+.dialog { width: 270px; background: #f2f2f2; border-radius: 14px; text-align: center; overflow: hidden; }
+.dialog p { margin: 0; padding: 20px 16px; font-size: 15px; font-weight: bold; }
+.dialog-buttons { display: flex; border-top: 1px solid #ccc; }
+.dialog-buttons span, .dialog-buttons a { flex: 1; padding: 11px 0; font-size: 16px; color: #0b5fcc; text-decoration: none; }
+.dialog-buttons span + span, .dialog-buttons a + a { border-left: 1px solid #ccc; }
+
+/* PC 幅（実装ではメディアクエリで切り替える。モックでは .desktop の枠の中に書く） */
+.plan-note.is-wide { width: 1100px; }
+.desktop { width: 1100px; height: 720px; background: var(--color-bg); border-radius: 10px; overflow: hidden; position: relative;
+           display: flex; flex-direction: column; box-shadow: 0 4px 24px rgba(0,0,0,.15); }
+.desktop .site-header { height: 60px; padding: 0 var(--content-inset); }
+.desktop .site-logo { font-size: 22px; }
+.desktop .header-link { font-size: 14px; }
+.desktop .tab-bar { position: absolute; top: 0; left: calc(var(--content-inset) + 110px); height: 60px; border: 0; background: none; gap: 4px; }
+.desktop .tab-bar a { flex: 0 0 auto; min-height: 0; padding: 0 16px; font-size: 15px; line-height: 60px; }
+.desktop .tab-bar a.is-current { box-shadow: inset 0 -3px 0 var(--color-accent); }
+.desktop .tab-icon { display: none; }
+.desktop .phone-body { flex: 1; overflow-y: auto; background: var(--color-bg); }
+/* PC：本文の幅はどの画面も同じ（720px）。ヘッダーの中身も同じ幅に揃える */
+.desktop { --content-inset: calc((100% - 752px) / 2 + 16px); }
+.desktop .container { max-width: 752px; margin: 0 auto; padding: 16px 0 40px; }
+.desktop .page-title { font-size: 22px; margin-top: 8px; }
+.desktop .section-title { font-size: 18px; }
+
+/* PC：献立一覧は4品を横に並べ、写真を上にする */
+.desktop .date-tabs { border-radius: var(--radius); margin: 0 16px; }
+/* PC：絞り込みは、セレクト2つとボタンを1行に並べる */
+.desktop .menu-filter { grid-template-columns: 220px 220px auto; justify-content: start; align-items: end; border-radius: var(--radius); margin: 0 16px; }
+.desktop .menu-filter .btn-secondary { grid-column: auto; width: auto; padding: 10px 24px; }
+.desktop .menu-rows { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.desktop .menu-row, .desktop .menu-row:last-child { flex-direction: column; gap: 0; padding: 0; border: 1px solid var(--color-border);
+                                                    border-radius: var(--radius); overflow: hidden; }
+.desktop .menu-row-image { flex: none; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 0; font-size: 52px; }
+.desktop .menu-row-main { padding: 10px 12px 12px; }
+.desktop .menu-row .menu-card-foot { flex-direction: column; gap: 2px; }
+
+/* PC：弁当詳細は左に写真、右に情報と注文のボタン */
+.desktop .container.is-bento { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+.desktop .is-bento .back-link { grid-column: 1 / -1; justify-self: start; margin-bottom: 12px; }
+.desktop .is-bento .detail-image { grid-column: 1; grid-row: 2 / span 2; margin: 0 0 0 16px; border-radius: var(--radius); }
+.desktop .is-bento .detail-body { grid-column: 2; grid-row: 2; padding-top: 0; }
+.desktop .is-bento .detail-name { font-size: 26px; }
+.desktop .is-bento .order-box { grid-column: 2; grid-row: 3; margin-top: 0; }
+.desktop .is-bento .reviews { grid-column: 1 / -1; margin-top: 32px; }
+
+/* 管理画面（PC が主。スマホでは崩れず操作できればよい） */
+.is-admin { --admin-side: #2d2a26; }
+.desktop.is-admin { flex-direction: row; }
+.admin-side { background: var(--admin-side); color: #fff; display: flex; flex-direction: column; }
+.desktop .admin-side { flex: 0 0 200px; padding: 16px 0; }
+.admin-logo { font-size: 18px; font-weight: bold; padding: 0 20px 16px; }
+.admin-logo small { font-size: 12px; font-weight: normal; opacity: .7; margin-left: 4px; }
+.admin-nav { display: flex; flex-direction: column; }
+.admin-nav-link { color: #ddd; text-decoration: none; font-size: 14px; padding: 10px 20px; min-height: 44px; display: flex; align-items: center; }
+.admin-nav-link.is-current { background: rgba(255,255,255,.12); color: #fff; font-weight: bold; box-shadow: inset 3px 0 0 var(--color-accent); }
+.admin-logout { margin-top: auto; padding: 10px 20px; color: #bbb; font-size: 13px; }
+.admin-main { flex: 1; min-width: 0; overflow-y: auto; padding: 24px 28px 40px; background: var(--color-bg); }
+.admin-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.admin-head h1 { font-size: 20px; margin: 0; }
+.admin-sub { font-size: 16px; margin: 24px 0 8px; }
+.admin-back { display: inline-block; font-size: 13px; color: var(--color-muted); margin-bottom: 8px; }
+.admin-btn { display: inline-block; text-align: center; padding: 10px 16px; min-height: 44px; font-size: 14px; font-weight: bold; border: 1px solid #bbb; border-radius: 6px;
+             background: #fff; color: var(--color-text); text-decoration: none; white-space: nowrap; }
+.admin-btn.is-primary { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+.table-scroll { overflow-x: auto; border: 1px solid var(--color-border); border-radius: 6px; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.admin-table th { text-align: left; font-size: 12px; color: var(--color-muted); background: var(--color-bg-sub); padding: 8px 12px; white-space: nowrap; }
+.admin-table { min-width: 640px; }
+.admin-table td { padding: 10px 12px; border-top: 1px solid var(--color-border); }
+.admin-table td.is-num, .admin-table td.is-nowrap, .admin-table td:last-child { white-space: nowrap; }
+.admin-table .is-num { text-align: right; }
+.admin-table td a { color: var(--color-accent); font-weight: bold; margin-right: 12px; }
+.admin-link-danger { border: 0; background: none; padding: 0; font-size: 14px; font-weight: bold; color: var(--color-danger); text-decoration: underline; }
+.admin-thumb { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 6px; font-size: 20px;
+               background: linear-gradient(135deg, #f3d9b1, #e8b77d); }
+.admin-thumb.is-large { width: 96px; height: 72px; font-size: 36px; }
+.admin-form { max-width: 520px; }
+.admin-form textarea { width: 100%; font-size: 16px; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-family: inherit; }
+.admin-form.is-inline { display: flex; align-items: flex-end; gap: 12px; margin-top: 20px; }
+.admin-form.is-inline .field { margin: 0; flex: 0 0 240px; }
+.admin-image { display: flex; align-items: center; gap: 16px; }
+.admin-filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-bottom: 16px; }
+.admin-filter .field { margin: 0; flex: 0 0 200px; }
+.admin-filter .help { position: absolute; white-space: nowrap; }
+.admin-filter:has(.help) { margin-bottom: 44px; }
+.field input[type=date], .field input[type=month] { width: 100%; font-size: 16px; padding: 9px 10px; min-height: 44px; border: 1px solid #ccc; border-radius: 6px; background: #fff; font-family: inherit; }
+.admin-result { margin-top: 28px; }
+.admin-result h2 { font-size: 16px; margin: 0 0 8px; }
+.admin-result-count, .admin-bill { font-size: 15px; margin: 0 0 12px; }
+.admin-result-count b, .admin-bill b { font-size: 20px; }
+.admin-detail { max-width: 640px; margin: 0; }
+.is-admin .pagination { margin: 16px 0 0; }
+.reviews .pagination { margin: 0; padding-top: 16px; border-top: 1px solid var(--color-border); }
+.flash.is-error { background: #fff5f5; color: var(--color-danger); border: 1px solid var(--color-danger); margin: 0 0 16px; font-weight: bold; }
+
+/* 管理画面：スマホ幅ではサイドバーを上の横スクロールにする */
+.phone.is-admin .admin-side { flex: 0 0 auto; }
+.phone.is-admin .admin-logo { padding: 10px 16px 0; font-size: 16px; }
+.phone.is-admin .admin-nav { flex-direction: row; overflow-x: auto; }
+.phone.is-admin .admin-nav-link { flex: 0 0 auto; padding: 8px 14px; white-space: nowrap; }
+.phone.is-admin .admin-nav-link.is-current { box-shadow: inset 0 -3px 0 var(--color-accent); }
+.phone.is-admin .admin-logout { display: none; }
+.phone.is-admin .admin-main { padding: 16px 16px 32px; }
+
+/* 管理画面：ログイン */
+.admin-main.is-login { display: flex; align-items: center; justify-content: center; background: var(--color-bg-sub); }
+.admin-login { width: 100%; max-width: 360px; padding: 24px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius); }
+.admin-login-logo { font-size: 20px; font-weight: bold; text-align: center; margin-bottom: 16px; }
+.admin-login-logo small { font-size: 12px; font-weight: normal; color: var(--color-muted); }
+.admin-btn.is-block { display: block; width: 100%; }
+
+/* 管理画面：スマホ幅では絞り込みとフォームを縦に積む */
+.phone.is-admin .admin-head { flex-wrap: wrap; }
+.phone.is-admin .admin-filter .field { flex: 1 1 100%; }
+.phone.is-admin .admin-filter .help { position: static; white-space: normal; }
+.phone.is-admin .admin-filter:has(.help) { margin-bottom: 16px; }
+.phone.is-admin .admin-filter .admin-btn { flex: 1 1 100%; }
+.phone.is-admin .admin-form.is-inline { flex-direction: column; align-items: stretch; }
+.phone.is-admin .admin-form.is-inline .field { flex: none; }
+.phone.is-admin .admin-form .admin-btn { display: block; width: 100%; }
+.phone.is-admin .admin-image { flex-wrap: wrap; }
+.phone.is-admin .admin-image input { max-width: 100%; }
+
+/* マイページ：登録情報と注文履歴の見出し */
+.mypage-heading { font-size: 15px; margin: 16px 16px 8px; }
+.desktop .mypage-heading { font-size: 18px; }
+.detail-list.account-list { margin: 0 16px 8px; }
+
+/* 押せる大きさ（44px 以上）をそろえる */
+.type-chip { display: inline-flex; align-items: center; min-height: 44px; }
+.back-link, .admin-back { display: inline-flex; align-items: center; min-height: 44px; }
+.back-link { margin-top: 0; }
+.admin-back { margin-bottom: 0; }
+.site-header { padding-top: 4px; padding-bottom: 4px; }
+.site-header a.header-link, .site-logo { display: inline-flex; align-items: center; min-height: 44px; }
+.admin-table td a, .admin-link-danger { display: inline-block; padding: 12px 8px; margin: -12px 4px -12px -8px; }
+a.btn-secondary, a.btn-danger-outline { text-align: center; text-decoration: none; }
+
+/* ここから下は Design のキャンバス用 */
+body { background: #fff; }
+.phone { width: 390px; border-radius: 0; box-shadow: none; }
+.desktop { width: 1280px; border-radius: 0; box-shadow: none; }
+.tab-icon { display: block; width: 24px; height: 24px; margin: 0 auto 2px; fill: currentColor; }
+.eye-icon { width: 22px; height: 22px; fill: currentColor; }
+.detail-image, .order-summary-thumb, .menu-row-image, .order-card-thumb, .admin-thumb { background: #efe9df; color: #8a7d69; }
+.photo-icon { width: 36%; min-width: 20px; max-width: 56px; height: auto; fill: currentColor; }

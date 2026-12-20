@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>日別献立の一覧</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./design.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="desktop is-admin" style="width: 1280px; height: 816px">
+      <aside class="admin-side">
+        <div class="admin-logo">ひるどき <small>管理</small></div>
+        <nav class="admin-nav"><a class="admin-nav-link" href="admin-orders.dc.html">注文</a><a class="admin-nav-link" href="admin-list.dc.html">製造・配達リスト</a><a class="admin-nav-link" href="admin-generate.dc.html">定期注文の生成</a><a class="admin-nav-link is-current" href="admin-menus.dc.html">日別献立</a><a class="admin-nav-link" href="admin-bentos.dc.html">弁当</a><a class="admin-nav-link" href="admin-areas.dc.html">配達エリア</a><a class="admin-nav-link" href="admin-users.dc.html">利用者</a></nav>
+        <a class="admin-logout" href="admin-login.dc.html">ログアウト</a>
+      </aside>
+      <main class="admin-main">
+        <div class="admin-head"><h1>日別献立</h1><a class="admin-btn is-primary" href="admin-menu-form.dc.html">＋ 献立を登録する</a></div>
+        <form class="admin-filter">
+          <div class="field"><label for="m-date">提供日</label><input id="m-date" type="date"></div>
+          <button class="admin-btn" type="button">絞り込む</button>
+        </form>
+        <div class="table-scroll">
+          <table class="admin-table"><thead><tr><th>提供日</th><th>弁当</th><th>弁当タイプ</th><th class="is-num">提供数上限</th><th class="is-num">注文数</th><th class="is-num">残数</th><th>操作</th></tr></thead><tbody><tr><td>12月4日（金）</td><td>鶏の照り焼き弁当</td><td>和食</td><td class="is-num">20</td><td class="is-num">2</td><td class="is-num">18</td><td><a href="admin-menu-form.dc.html">編集</a><button class="admin-link-danger" type="button">削除</button></td></tr><tr><td>12月4日（金）</td><td>ナポリタン弁当</td><td>洋食</td><td class="is-num">20</td><td class="is-num">0</td><td class="is-num">20</td><td><a href="admin-menu-form.dc.html">編集</a><button class="admin-link-danger" type="button">削除</button></td></tr><tr><td>12月3日（木）</td><td>鮭の塩焼き弁当</td><td>和食</td><td class="is-num">20</td><td class="is-num">8</td><td class="is-num">12</td><td><a href="admin-menu-form.dc.html">編集</a><button class="admin-link-danger" type="button">削除</button></td></tr><tr><td>12月3日（木）</td><td>デミグラスハンバーグ弁当</td><td>洋食</td><td class="is-num">20</td><td class="is-num">17</td><td class="is-num">3</td><td><a href="admin-menu-form.dc.html">編集</a><button class="admin-link-danger" type="button">削除</button></td></tr><tr><td>12月3日（木）</td><td>油淋鶏と焼売の中華弁当</td><td>中華</td><td class="is-num">20</td><td class="is-num">22</td><td class="is-num">0</td><td><a href="admin-menu-form.dc.html">編集</a><button class="admin-link-danger" type="button">削除</button></td></tr><tr><td>12月3日（木）</td><td>十六穀米と蒸し鶏のヘルシー弁当</td><td>ヘルシー</td><td class="is-num">20</td><td class="is-num">1</td><td class="is-num">19</td><td><a href="admin-menu-form.dc.html">編集</a><button class="admin-link-danger" type="button">削除</button></td></tr></tbody></table>
+        </div>
+        <nav class="pagination" aria-label="ページ"><span class="pagination-link is-disabled">‹ 前へ</span><span class="pagination-current">1 / 8 ページ</span><a class="pagination-link" href="#">次へ ›</a></nav>
+      </main>
+    </div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":816}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -94,7 +94,8 @@ end
 | `app/views/admin/bentos/edit.html.erb` | 見出し ？Q62、フォーム | なし | なし | LY-5 |
 | `app/views/admin/bentos/_form.html.erb` | 弁当名、説明、弁当タイプ、価格、販売フラグ（ラジオボタン：販売中／非販売）、表示順、画像、送信ボタン ？Q62 | エラーは各項目の下。文言は 既定と、3 の表の画像の文言 | ラベルは欄の上、欄は幅 100%（U-6） | F-1、F-3、U-2、U-6、U-8、V-5 |
 
-使う共通 partial・CSS の部品（ベースで作ったもの）：`application/_field_errors`（V-5）、`application/_flash`（FL-4）、`.field`（U-6）、`.button`（U-2）、`.button-danger`（F-5）
+\1
+デザイン（見た目と「？」の文言の元。出すものは上の表が決め、表に無い要素は作らずに止まる。クラス名の読み替えは `docs/base.md` の 8-2）：`docs/design/admin-bentos.dc.html`、`docs/design/admin-bento-form.dc.html`、`docs/design/admin-bentos-delete-error.dc.html`、`docs/design/admin-m-bentos.dc.html`、`docs/design/admin-m-bento-form.dc.html`、`docs/design/admin-m-bentos-delete-error.dc.html`
 
 ## 5. rspec
 

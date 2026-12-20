@@ -78,7 +78,8 @@ end
 | `app/views/admin/users/index.html.erb` | 見出し ？Q84、利用者の一覧。各行に出す項目は ？Q85（仕様書に項目の記載が無い）。氏名を参照へのリンクにする（U-13） | 0件：？Q84 | ？Q85（U-3 か U-4 か決まらない） | L-5、U-5、U-13、LY-5、LY-6、？Q85 |
 | `app/views/admin/users/show.html.erb` | 見出し ？Q84、利用者の内容（出す項目は ？Q85）、月の指定フォーム（入力欄の種類は ？Q86、表示ボタン ？Q84）、その月の請求金額 | 月の指定が無いとき・不正なとき：？Q86 | ？Q85（並びがパターン集から決まらない） | L-2、U-5、U-6、B-7、LY-5、？Q85 |
 
-使う共通 partial・CSS の部品（ベースで作ったもの）：`.field`（U-6）、`.button`（U-2）
+\1
+デザイン（見た目と「？」の文言の元。出すものは上の表が決め、表に無い要素は作らずに止まる。クラス名の読み替えは `docs/base.md` の 8-2）：`docs/design/admin-users.dc.html`、`docs/design/admin-user.dc.html`、`docs/design/admin-m-users.dc.html`、`docs/design/admin-m-user.dc.html`
 
 ## 5. rspec
 

@@ -79,7 +79,8 @@ resources :daily_menus, only: %i[index show]
 | `app/views/daily_menus/index.html.erb` | 見出し ？Q37、絞り込みフォーム（提供日、弁当タイプ、絞り込みボタン ？Q37）、献立の一覧（弁当名・弁当タイプ・価格・画像・残数）。弁当名か カード全体を詳細へのリンクにする（U-13）。注文へのリンクは ？Q42 | 0件：？Q37。画像が無い弁当：同じ大きさの「画像なし」の枠 | ？Q39（U-3 か U-4 か決まらない） | L-2、L-5、U-8、U-13、B-7、LY-5、？Q39 |
 | `app/views/daily_menus/show.html.erb` | 見出し（弁当名）、説明、弁当タイプ、価格（税抜）、画像（1枚）、平均評価、投稿された評価の一覧（出す項目と並び順は ？Q41）。注文へのリンクは ？Q42 | 評価が0件：？Q41。画像が無い：同じ大きさの「画像なし」の枠 | ？Q39（並びがパターン集から決まらない） | U-5、U-8、B-7、LY-5、？Q39 |
 
-使う共通 partial・CSS の部品（ベースで作ったもの）：なし
+\1
+デザイン（見た目と「？」の文言の元。出すものは上の表が決め、表に無い要素は作らずに止まる。クラス名の読み替えは `docs/base.md` の 8-2）：`docs/design/Main.dc.html`、`docs/design/menu-empty.dc.html`、`docs/design/bento.dc.html`、`docs/design/bento-soldout.dc.html`、`docs/design/pc-menu.dc.html`、`docs/design/pc-menu-empty.dc.html`、`docs/design/pc-bento.dc.html`、`docs/design/pc-bento-soldout.dc.html`
 
 ## 5. rspec
 

@@ -1,3 +1,4 @@
-.pagination { display: flex; align-items: center; justify-content: center; gap: var(--space-4); margin-top: var(--space-6); }
-.pagination-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); }
+.pagination { display: flex; align-items: center; justify-content: space-between; margin-top: var(--space-4); font-size: var(--font-size-medium); }
+.pagination-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--color-border-strong); border-radius: var(--radius); background: var(--color-bg-sub); font-weight: bold; color: var(--color-text); text-decoration: none; }
+.pagination-link-disabled { border-color: var(--color-border); background: none; font-weight: normal; color: var(--color-disabled); }
 .pagination-current { color: var(--color-muted); }
